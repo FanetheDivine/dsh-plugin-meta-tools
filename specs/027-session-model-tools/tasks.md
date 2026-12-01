@@ -83,12 +83,39 @@
 
 ---
 
+## Phase 6: User Story 3 - 列出预设的名称与 id (Priority: P2)
+
+**Goal**: AI 一次取得宿主全部预设的 `id` 与 `name`，损坏项附带原因。
+
+**Independent Test**: 调用 `list_presets`，结果与宿主名册一致；损坏项带 `broken`。
+
+- [x] T027 在 `src/constants.ts` 增加 `PRESET_TOOL_NAMES = ['list_presets']` 与 `TOOL_CONFIG_KEYS.list_presets`；在 `src/config.ts` 增加默认开启的 `list_presets` 开关。
+- [x] T028 [US3] 新增 `src/preset-tools.ts` 的 `buildListPresetsTool`：每次执行经 `ctx.get('agentPresets')` 读取名册，返回 `{ presets: [{ id, name, broken? }] }`，名称为空时用 id；服务缺失与读取失败各返回可理解错误；输出 `{ type: 'json' }`。
+- [x] T029 [US3] 在 `src/index.ts` 的 `sessionController` 组按 `current.list_presets` 注册与注销工具。
+- [x] T030 [US3] 在 `src/client/config-form.ts`、`config-page.tsx`、`locales.ts` 增加“列出预设”开关与中英文文案。
+- [x] T031 [P] [US3] 新增 `tests/preset-tools.test.ts`：名册顺序、名称回退、broken 保留、空名册、服务缺失、读取失败、渲染与取消。
+- [x] T032 [P] [US3] 更新 `tests/contract.test.ts`、`tests/plugin.test.ts`、`tests/config.test.ts`、`tests/config-form.test.ts`、`tests/client.test.ts` 的 14 工具/开关断言。
+- [x] T033 [US3] 更新 `README.md`、`docs/how-it-works.md` 的列预设能力、工具行与配置键。
+- [x] T034 [US3] 提交阶段 6：`git add ... && git commit -m "feat(027): 增加 list_presets 元工具"`。
+
+---
+
+## Phase 7: 文档与门禁收尾
+
+- [x] T035 [P] 更新 `docs/development.md` 测试表与 `CHANGELOG.md` 条目。
+- [x] T036 运行 `pnpm format && pnpm check` 与 `pnpm full-check`。
+- [x] T037 提交阶段 7：`git add docs CHANGELOG.md tests specs/027-session-model-tools/tasks.md && git commit -m "docs(027): 补列预设文档与验收记录"`。
+
+---
+
 ## Dependencies & Execution Order
 
 - Phase 1 无依赖。
 - Phase 2 依赖 Phase 1，阻塞两个用户故事。
 - Phase 3 与 Phase 4 依赖 Phase 2；两者修改同一文件，按顺序执行。
 - Phase 5 依赖两个故事完成。
+- Phase 6 依赖 Phase 2；与 Phase 5 独立。
+- Phase 7 依赖全部故事完成。
 
 ## Notes
 

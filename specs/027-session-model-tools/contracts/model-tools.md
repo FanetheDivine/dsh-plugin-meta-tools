@@ -75,6 +75,36 @@
 
 **渲染**：`session <id> now uses <provider>/<model>`；有 effort 时追加 `(<effort>)`。
 
+## list_presets
+
+**名称**：`list_presets`
+
+**说明**：列出宿主名册中的全部预设，供 AI 把用户说的预设名称映射到 `session_create` 接受的 id。
+
+**参数**：无。
+
+**结果**：
+
+```json
+{
+  "presets": [
+    { "id": "sa-dispatch", "name": "SA-调度会话" },
+    { "id": "broken-preset", "name": "broken-preset", "broken": "missing persona" }
+  ]
+}
+```
+
+**错误**：
+
+| 条件 | 结果 |
+| --- | --- |
+| `agentPresets` 未挂载 | `Preset roster is unavailable: the agentPresets service is not mounted.` |
+| `list()` 失败 | `Could not read the preset roster: <宿主原因>` |
+
+**开关**：`list_presets`，默认 `true`。
+
+**渲染**：JSON 文本。
+
 ## 兼容性
 
 - 工具名、参数名与结果字段与 lark-bridge `sa-dispatch` 的实现一致。

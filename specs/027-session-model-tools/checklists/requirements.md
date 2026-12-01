@@ -41,11 +41,19 @@
 - [x] CHK017 成功标准可度量，且不依赖实现细节。 [Measurability, Spec §Success Criteria]
 - [x] CHK018 关闭工具后的可见性变化有验收口径。 [Testability, Spec §SC-003]
 
+## 列预设
+
+- [x] CHK021 列预设返回 `id` 与 `name`，顺序与名册一致。 [Completeness, Spec §FR-015]
+- [x] CHK022 不可用预设照常返回并附带 `broken` 原因。 [Completeness, Spec §FR-017]
+- [x] CHK023 缺少名称时回退为 id。 [Edge Case, Spec §FR-016]
+- [x] CHK024 预设服务缺失与名册读取失败均有错误口径。 [Error Handling, Spec §FR-018]
+- [x] CHK025 列预设开关默认开启并放入“管理会话”。 [Consistency, Spec §FR-019]
+
 ## 待确认项
 
-- [x] CHK019 D-001 至 D-006 已全部确认，规格无待决项。 [Open Decision, Spec §Clarifications]
+- [x] CHK019 D-001 至 D-008 已全部确认，规格无待决项。 [Open Decision, Spec §Clarifications]
 - [x] CHK020 配置页分组、默认开关与交付边界均已记录。 [Traceability, Spec §FR-012, §Assumptions]
 
 ## Notes
 
-- 全部 20 项通过，规格进入完整审查。
+- 全部 25 项通过，规格进入完整审查。

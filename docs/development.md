@@ -96,13 +96,14 @@ dsh plugin add dsh-plugin-meta-tools
 | 文件 | 覆盖内容 |
 | --- | --- |
 | `tests/plugin.test.ts` | 入口契约、开关注册与注销、可选服务缺失与晚到、热重载 |
-| `tests/config.test.ts` | 十三个开关与默认配置键的默认值、严格校验、冻结与实时读取 |
+| `tests/config.test.ts` | 十四个开关与默认配置键的默认值、严格校验、冻结与实时读取 |
 | `tests/workspace-tools.test.ts` | 四个工作区工具的成功、错误与渲染 |
 | `tests/session-tools.test.ts` | `session_list` 的筛选、分页、标题查询、调用方排除与 subagent 归并 |
 | `tests/session-log.test.ts` | `session_get` 的会话树、JSONL 内容、临时目录与落盘屏障 |
 | `tests/session-ops.test.ts` | 新建、停止、发送提醒、置顶与归档 |
 | `tests/model-tools.test.ts` | `list_models` 的目录遍历、跳过与取消，`session_model` 的路由校验、切换与归档标记 |
-| `tests/contract.test.ts` | 十三个工具的名称、说明、参数与输出 schema |
+| `tests/preset-tools.test.ts` | `list_presets` 的名册顺序、名称回退、损坏项、服务缺失与读取失败 |
+| `tests/contract.test.ts` | 十四个工具的名称、说明、参数与输出 schema |
 | `tests/config-form.test.ts` | 配置页草稿、保存、恢复默认与卸载 |
 | `tests/model-defaults.test.ts` | 默认模型目录、草稿选择、错误状态与卸载 |
 | `tests/preset-defaults.test.ts` | 默认预设名册、草稿选择、不可用与重试状态 |

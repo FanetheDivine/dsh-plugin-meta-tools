@@ -6,6 +6,7 @@
 | --- | --- | --- | --- |
 | `list_models` | boolean，volatile | `true` | 是否向 AI 注册 `list_models` |
 | `session_switch_model` | boolean，volatile | `true` | 是否向 AI 注册 `session_model` |
+| `list_presets` | boolean，volatile | `true` | 是否向 AI 注册 `list_presets` |
 
 - 两个键是严格校验的合法键，未知键、非布尔值继续报错。
 - `session_model` 仍是“新建会话默认模型”的字符串配置，与本功能的开关无关。
@@ -74,3 +75,24 @@
 | 切换模型 | 只改目标会话的路由；进行中的回合保持原路由 |
 | 切换已归档会话 | 路由写入被记录的会话；恢复后生效 |
 | 列目录遇到单个失败 | 不中断；失败项进入 `skipped` |
+## 工具：list_presets
+
+| 项 | 内容 |
+| --- | --- |
+| 参数 | 无 |
+| 结果 | `presets[]` |
+| 依赖 | `agentPresets`；缺失或读取失败时执行报错 |
+
+`presets[]`：
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | string | 预设 id，供 `session_create.agent_preset` 使用 |
+| `name` | string | 显示名称；名册没有名称时等于 id |
+| `broken` | string，可选 | 不可用原因；存在时该预设不能用于新建会话 |
+
+校验顺序：
+
+1. 读取 `ctx.agentPresets`；缺失时返回 `Preset roster is unavailable: the agentPresets service is not mounted.`。
+2. 调 `list()`；失败时返回 `Could not read the preset roster: <原因>`。
+3. 按名册顺序映射为 `{ id, name, broken? }`。
