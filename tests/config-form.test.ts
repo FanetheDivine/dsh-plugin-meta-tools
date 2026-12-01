@@ -1,4 +1,4 @@
-// 配置页草稿模型测试：十一个开关的草稿、保存写操作、恢复默认、放弃与卸载。
+// 配置页草稿模型测试：十四个开关的草稿、保存写操作、恢复默认、放弃与卸载。
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -8,10 +8,10 @@ import {
   ROW_ID,
   ROW_KEY,
 } from '../src/client/config-form.ts';
-import { TOOL_NAMES } from '../src/constants.ts';
+import { TOOL_CONFIG_KEY_NAMES } from '../src/constants.ts';
 import { makeConfigFormScope } from './helpers.ts';
 
-/** 十一个开关全开。 */
+/** 十四个开关全开。 */
 const ALL_ON: ConfigFields = {
   workspace_list: true,
   workspace_create: true,
@@ -19,6 +19,14 @@ const ALL_ON: ConfigFields = {
   workspace_rename: true,
   session_list: true,
   session_get: true,
+  session_create: true,
+  session_stop: true,
+  session_send: true,
+  session_pin: true,
+  session_archive: true,
+  list_models: true,
+  session_switch_model: true,
+  list_presets: true,
   session_provider: '',
   session_model: '',
   session_effort: '',
@@ -44,9 +52,9 @@ describe('配置页常量', () => {
 });
 
 describe('配置页草稿', () => {
-  it('十一个开关默认开启，起初不脏', () => {
+  it('十四个开关默认开启，起初不脏', () => {
     const current = setup().state();
-    for (const tool of TOOL_NAMES) expect(current[tool].text).toBe('true');
+    for (const field of TOOL_CONFIG_KEY_NAMES) expect(current[field].text).toBe('true');
     expect(current.dirty).toBe(false);
     expect(current.invalid).toBe(false);
     expect(current.available).toBe(true);
@@ -65,6 +73,13 @@ describe('配置页草稿', () => {
     expect(state().session_get.text).toBe('false');
     expect(state().dirty).toBe(true);
     expect(state().invalid).toBe(false);
+  });
+
+  it('模型工具开关使用独立配置键', () => {
+    const { form, state } = setup();
+    form.inject().edit('session_switch_model', 'false');
+    expect(state().session_switch_model.text).toBe('false');
+    expect(state().session_model.text).toBe('');
   });
 
   it('默认模型的三个字段随草稿保存与放弃', async () => {

@@ -3,7 +3,15 @@
  * apply 读取配置、按可用服务建立四个工具组，并在配置热重载时重建注册。
  */
 import { type PluginConfig, readConfig, sessionModelSelection, sessionPreset } from './config.ts';
-import { PLUGIN_LABEL, TOOL_NAMES, type ToolName, WORKSPACE_TOOL_NAMES } from './constants.ts';
+import {
+  PLUGIN_LABEL,
+  TOOL_CONFIG_KEYS,
+  TOOL_NAMES,
+  type ToolName,
+  WORKSPACE_TOOL_NAMES,
+} from './constants.ts';
+import { buildListModelsTool, buildSessionModelTool } from './model-tools.ts';
+import { buildListPresetsTool } from './preset-tools.ts';
 import { buildSessionLogTool } from './session-log.ts';
 import {
   buildSessionArchiveTool,
@@ -16,6 +24,7 @@ import { buildSessionTool } from './session-tools.ts';
 import type {
   AgentPresetsLike,
   Context,
+  LlmCatalogLike,
   LlmLike,
   SessionControllerLike,
   SessionQueryLike,
@@ -33,7 +42,7 @@ export const inject = ['tools'];
 
 /** 当前开启的工具名。 */
 function enabledTools(config: Readonly<PluginConfig>): ToolName[] {
-  return TOOL_NAMES.filter((tool) => config[tool]);
+  return TOOL_NAMES.filter((tool) => config[TOOL_CONFIG_KEYS[tool]]);
 }
 
 /**
@@ -137,6 +146,31 @@ export function apply(ctx: Context, config?: unknown): void {
       }
       if (current.session_send) {
         disposers.push(scoped.tools.register(buildSessionSendTool({ sessionController })));
+      }
+      if (current.list_models) {
+        const catalog = scoped.get('llm') as LlmCatalogLike | undefined;
+        disposers.push(
+          scoped.tools.register(
+            buildListModelsTool({
+              ctx: scoped,
+              ...(catalog === undefined ? {} : { llm: catalog }),
+            }),
+          ),
+        );
+      }
+      if (current.session_switch_model) {
+        disposers.push(
+          scoped.tools.register(
+            buildSessionModelTool({
+              ctx: scoped,
+              sessionController,
+              ...(llm === undefined ? {} : { llm }),
+            }),
+          ),
+        );
+      }
+      if (current.list_presets) {
+        disposers.push(scoped.tools.register(buildListPresetsTool({ ctx: scoped })));
       }
     };
     groups.push(sync);

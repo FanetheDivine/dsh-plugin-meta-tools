@@ -18,12 +18,12 @@ describe('模块契约', () => {
 });
 
 describe('apply 接线', () => {
-  it('默认配置打印十一个开启的工具', () => {
+  it('默认配置打印十四个开启的工具', () => {
     const ctx = makeCtx();
     apply(ctx, {});
     const infos = ctx._loggerCalls.filter((call) => call.level === 'info');
     expect(String(infos[0]?.args[0])).toContain(
-      'enabled=workspace_list,workspace_create,workspace_remove,workspace_rename,session_list,session_get,session_create,session_stop,session_send,session_pin,session_archive',
+      'enabled=workspace_list,workspace_create,workspace_remove,workspace_rename,session_list,session_get,session_create,session_stop,session_send,session_pin,session_archive,list_models,session_model,list_presets',
     );
   });
 
@@ -61,7 +61,7 @@ describe('apply 接线', () => {
     expect(ctx._activeToolNames()).toHaveLength(6);
   });
 
-  it('三个服务齐备时注册全部十一个工具', () => {
+  it('三个服务齐备时注册全部十四个工具', () => {
     const ctx = makeCtx();
     ctx._setService('workspaceRegistry', {});
     ctx._setService('sessionQuery', {});
@@ -79,7 +79,53 @@ describe('apply 接线', () => {
       'session_create',
       'session_stop',
       'session_send',
+      'list_models',
+      'session_model',
+      'list_presets',
     ]);
+  });
+
+  it('list_models 随开关注册、注销与恢复', () => {
+    const ctx = makeCtx();
+    const config = { list_models: volatile(true) };
+    ctx._setService('sessionController', {});
+    apply(ctx, config);
+    expect(ctx._activeToolNames()).toContain('list_models');
+    config.list_models.set(false);
+    ctx._emit('loader/volatile-update');
+    expect(ctx._activeToolNames()).not.toContain('list_models');
+    config.list_models.set(true);
+    ctx._emit('loader/volatile-update');
+    expect(ctx._activeToolNames()).toContain('list_models');
+  });
+
+  it('session_model 随独立开关注册、注销与恢复', () => {
+    const ctx = makeCtx();
+    const config = { session_switch_model: volatile(true) };
+    ctx._setService('sessionController', {});
+    apply(ctx, config);
+    expect(ctx._activeToolNames()).toContain('session_model');
+    config.session_switch_model.set(false);
+    ctx._emit('loader/volatile-update');
+    expect(ctx._activeToolNames()).not.toContain('session_model');
+    expect(ctx._activeToolNames()).toContain('list_models');
+    config.session_switch_model.set(true);
+    ctx._emit('loader/volatile-update');
+    expect(ctx._activeToolNames()).toContain('session_model');
+  });
+
+  it('list_presets 随开关注册、注销与恢复', () => {
+    const ctx = makeCtx();
+    const config = { list_presets: volatile(true) };
+    ctx._setService('sessionController', {});
+    apply(ctx, config);
+    expect(ctx._activeToolNames()).toContain('list_presets');
+    config.list_presets.set(false);
+    ctx._emit('loader/volatile-update');
+    expect(ctx._activeToolNames()).not.toContain('list_presets');
+    config.list_presets.set(true);
+    ctx._emit('loader/volatile-update');
+    expect(ctx._activeToolNames()).toContain('list_presets');
   });
 
   it('缺少会话控制服务时不注册三个控制工具', () => {

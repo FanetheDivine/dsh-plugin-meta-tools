@@ -48,6 +48,12 @@ export const zh = {
   'config.session_pin.description': '置顶或取消置顶会话。',
   'config.session_archive.label': '归档会话',
   'config.session_archive.description': '归档或恢复会话；运行中的会话需先停止。',
+  'config.list_models.label': '列出模型',
+  'config.list_models.description': '列出宿主可用的模型与推理等级，供新建或切换会话时选择。',
+  'config.session_model.label': '切换会话模型',
+  'config.session_model.description': '切换一个会话使用的模型，从会话的下一步生效。',
+  'config.list_presets.label': '列出预设',
+  'config.list_presets.description': '列出宿主可用的预设名称与 id，供新建会话时选择。',
   'config.unavailable': '插件配置不可用。',
   'config.readOnly': '此部署以只读方式保存设置。',
   'config.saveFailed': '此部署未接受这些值，已保留以便修改。',
@@ -102,6 +108,15 @@ export const en: Record<MetaToolsKey, string> = {
   'config.session_archive.label': 'Archive sessions',
   'config.session_archive.description':
     'Archive or restore a session; a running session must be stopped first.',
+  'config.list_models.label': 'List models',
+  'config.list_models.description':
+    'List the models and reasoning efforts the host offers, for creating or switching sessions.',
+  'config.session_model.label': 'Switch session model',
+  'config.session_model.description':
+    'Switch the model one session uses, effective from its next step.',
+  'config.list_presets.label': 'List presets',
+  'config.list_presets.description':
+    'List the available presets with their names and ids for creating sessions.',
   'config.unavailable': 'Plugin settings are unavailable.',
   'config.readOnly': 'This deployment stores settings read-only.',
   'config.saveFailed':

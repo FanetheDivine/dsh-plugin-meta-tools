@@ -186,6 +186,107 @@ export interface LlmLike {
   resolveCallConfig(config: Readonly<ModelSelection>, signal?: AbortSignal): Promise<unknown>;
 }
 
+/** 宿主名册中的一个 provider。 */
+export interface LlmProviderLike {
+  /** provider id。 */
+  readonly id: string;
+}
+
+/** 宿主目录中的一个 model。 */
+export interface LlmModelLike {
+  /** model id。 */
+  readonly id: string;
+}
+
+/** 一条路由的元数据中本插件读取的推理等级。 */
+export interface LlmModelInfoLike {
+  /** 该路由支持的推理等级；缺省表示不声明。 */
+  readonly reasoning?: {
+    /** 可选等级列表。 */
+    readonly efforts: readonly { readonly id: string }[];
+  };
+}
+
+/** 模型目录服务（`ctx.llm`）中本插件用到的部分。 */
+export interface LlmCatalogLike {
+  /** 已注册 provider，按注册顺序。 */
+  listProviders(): readonly LlmProviderLike[];
+  /** 某 provider 当前可列出的 model。 */
+  listModels(provider: string): Promise<readonly LlmModelLike[]>;
+  /** 某精确路由的元数据，含支持的推理等级。 */
+  resolveModelInfo(
+    provider: string,
+    model: string,
+    signal?: AbortSignal,
+  ): Promise<LlmModelInfoLike>;
+}
+
+/** 一个模型条目：model id 与该路由支持的 effort id。 */
+export interface ModelEntryView {
+  /** model id。 */
+  model: string;
+  /** 支持的 reasoning effort id。 */
+  efforts: string[];
+}
+
+/** 一个 provider 条目及其下的模型。 */
+export interface ProviderCatalogView {
+  /** provider id。 */
+  provider: string;
+  /** 该 provider 下的模型。 */
+  models: ModelEntryView[];
+}
+
+/** 目录中读取失败的部分；`model` 缺省表示整个 provider 失败。 */
+export interface SkippedModelView {
+  /** 失败所属 provider。 */
+  provider: string;
+  /** 失败所属 model；缺省表示 provider 级失败。 */
+  model?: string;
+  /** 失败原因。 */
+  error: string;
+}
+
+/** `list_models` 的结果。 */
+export interface ModelCatalogView {
+  /** 成功读取的 provider 与模型。 */
+  providers: ProviderCatalogView[];
+  /** 读取失败的部分。 */
+  skipped: SkippedModelView[];
+}
+
+/** 一个预设条目：id、显示名称与可选不可用原因。 */
+export interface PresetEntryView {
+  /** 预设 id，供 `session_create.agent_preset` 使用。 */
+  id: string;
+  /** 显示名称；名册没有名称时等于 id。 */
+  name: string;
+  /** 不可用原因；存在时不能用于新建会话。 */
+  broken?: string;
+}
+
+/** `list_presets` 的结果。 */
+export interface PresetListView {
+  /** 按名册顺序排列的预设。 */
+  presets: PresetEntryView[];
+}
+
+/** `session_model` 的结果。 */
+export interface ModelSwitchView {
+  /** 目标会话 id。 */
+  sessionId: string;
+  /** 新 provider。 */
+  provider: string;
+  /** 新 model。 */
+  model: string;
+  /** 新 effort；未提供时省略。 */
+  effort?: string;
+  /** 切换前的路由；读取不到时省略。 */
+  previous?: ModelSelection;
+  /** 该会话是否已归档。 */
+  archived: boolean;
+}
+
 /** 新建会话的请求。 */
 export interface SessionCreateRequestLike {
   readonly sessionId?: string;

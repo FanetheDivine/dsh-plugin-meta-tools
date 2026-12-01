@@ -13,7 +13,7 @@ import { SettingsForm, Switch } from '@deepseek-ai/dsh-client-ui-primitives';
 import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots';
 import type { ComponentProps, CSSProperties } from 'react';
 
-import { TOOL_GROUPS, type ToolGroup, type ToolName } from '../constants.ts';
+import { TOOL_CONFIG_KEYS, TOOL_GROUPS, type ToolGroup, type ToolName } from '../constants.ts';
 import type { ConfigPageInjected } from './config-form.ts';
 import type { MetaToolsKey, NS } from './locales.ts';
 import type { ModelDefaultsInjected } from './model-defaults.ts';
@@ -41,6 +41,9 @@ const TOOL_TEXT = {
   session_send: ['config.session_send.label', 'config.session_send.description'],
   session_pin: ['config.session_pin.label', 'config.session_pin.description'],
   session_archive: ['config.session_archive.label', 'config.session_archive.description'],
+  list_models: ['config.list_models.label', 'config.list_models.description'],
+  session_model: ['config.session_model.label', 'config.session_model.description'],
+  list_presets: ['config.list_presets.label', 'config.list_presets.description'],
 } as const satisfies Record<ToolName, readonly [MetaToolsKey, MetaToolsKey]>;
 
 /** 每个分组的标题键。 */
@@ -80,7 +83,7 @@ export const renderModelSlot: ComponentProps<typeof ModelSelect>['renderSlot'] =
 /**
  * 渲染本插件在“插件”页的行配置。
  * @param props - 视图名、已暂存的表单，以及编辑、保存与放弃动作。
- * @returns `page` 按分组渲染十一个开关，`summary` 渲染该行缺失描述时的一行文案。
+ * @returns `page` 按分组渲染十三个开关，`summary` 渲染该行缺失描述时的一行文案。
  */
 export function ConfigPage(props: ConfigPageProps) {
   const { t } = props;
@@ -122,16 +125,17 @@ export function ConfigPage(props: ConfigPageProps) {
           {TOOL_GROUPS[group].map((tool) => {
             const [labelKey, descriptionKey] = TOOL_TEXT[tool];
             const label = t(labelKey);
+            const field = TOOL_CONFIG_KEYS[tool];
             return (
               <div key={tool} data-dsh-meta-tools-config={tool} style={rowStyle}>
                 <code style={toolNameStyle}>{tool}</code>
                 <span style={labelStyle}>{label}</span>
                 <Switch
-                  checked={state[tool].text === 'true'}
+                  checked={state[field].text === 'true'}
                   disabled={disabled}
                   label={label}
                   onChange={(next) => {
-                    props.edit(tool, next ? 'true' : 'false');
+                    props.edit(field, next ? 'true' : 'false');
                   }}
                 />
                 <p style={descriptionStyle}>{t(descriptionKey)}</p>
