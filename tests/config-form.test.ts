@@ -1,4 +1,4 @@
-// 配置页草稿模型测试：十三个开关的草稿、保存写操作、恢复默认、放弃与卸载。
+// 配置页草稿模型测试：十四个开关的草稿、保存写操作、恢复默认、放弃与卸载。
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -11,7 +11,7 @@ import {
 import { TOOL_CONFIG_KEY_NAMES } from '../src/constants.ts';
 import { makeConfigFormScope } from './helpers.ts';
 
-/** 十三个开关全开。 */
+/** 十四个开关全开。 */
 const ALL_ON: ConfigFields = {
   workspace_list: true,
   workspace_create: true,
@@ -26,6 +26,7 @@ const ALL_ON: ConfigFields = {
   session_archive: true,
   list_models: true,
   session_switch_model: true,
+  list_presets: true,
   session_provider: '',
   session_model: '',
   session_effort: '',
@@ -51,7 +52,7 @@ describe('配置页常量', () => {
 });
 
 describe('配置页草稿', () => {
-  it('十三个开关默认开启，起初不脏', () => {
+  it('十四个开关默认开启，起初不脏', () => {
     const current = setup().state();
     for (const field of TOOL_CONFIG_KEY_NAMES) expect(current[field].text).toBe('true');
     expect(current.dirty).toBe(false);

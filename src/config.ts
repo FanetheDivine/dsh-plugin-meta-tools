@@ -1,5 +1,5 @@
 /**
- * 插件配置：十三个工具开关、三个默认模型字符串、一个默认预设字符串、默认值与严格校验。
+ * 插件配置：十四个工具开关、三个默认模型字符串、一个默认预设字符串、默认值与严格校验。
  * 导出 Config、PluginConfig、DEFAULT_CONFIG、resolveConfig、readConfig、sessionModelSelection 与 sessionPreset。
  */
 import { ReasoningEffortId } from '@deepseek-ai/dsh-llm';
@@ -44,6 +44,8 @@ export interface Config {
   list_models: Volatile<boolean>;
   /** 是否注册 session_model；`session_model` 已被默认模型占用。 */
   session_switch_model: Volatile<boolean>;
+  /** 是否注册 list_presets。 */
+  list_presets: Volatile<boolean>;
   /** 新增会话的默认 provider；与 session_model 同时为空或同时非空。 */
   session_provider: Volatile<string>;
   /** 新增会话的默认模型；与 session_provider 同时为空或同时非空。 */
@@ -72,6 +74,7 @@ export const Config: Schema<Config> = Schema.object({
   session_archive: Schema.boolean().default(DEFAULT_SWITCH).volatile(),
   list_models: Schema.boolean().default(DEFAULT_SWITCH).volatile(),
   session_switch_model: Schema.boolean().default(DEFAULT_SWITCH).volatile(),
+  list_presets: Schema.boolean().default(DEFAULT_SWITCH).volatile(),
   session_provider: Schema.string().default('').volatile(),
   session_model: Schema.string().default('').volatile(),
   session_effort: Schema.string().default('').volatile(),
@@ -83,7 +86,7 @@ export type PluginConfig = { [K in ToolConfigKey]: boolean } & {
   [K in SessionDefaultConfigKey]: string;
 };
 
-/** 默认配置：十三个工具全部开启。 */
+/** 默认配置：十四个工具全部开启。 */
 export const DEFAULT_CONFIG: Readonly<PluginConfig> = Object.freeze({
   workspace_list: DEFAULT_SWITCH,
   workspace_create: DEFAULT_SWITCH,
@@ -98,6 +101,7 @@ export const DEFAULT_CONFIG: Readonly<PluginConfig> = Object.freeze({
   session_archive: DEFAULT_SWITCH,
   list_models: DEFAULT_SWITCH,
   session_switch_model: DEFAULT_SWITCH,
+  list_presets: DEFAULT_SWITCH,
   session_provider: '',
   session_model: '',
   session_effort: '',

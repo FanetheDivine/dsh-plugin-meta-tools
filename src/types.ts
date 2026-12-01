@@ -255,6 +255,22 @@ export interface ModelCatalogView {
   skipped: SkippedModelView[];
 }
 
+/** 一个预设条目：id、显示名称与可选不可用原因。 */
+export interface PresetEntryView {
+  /** 预设 id，供 `session_create.agent_preset` 使用。 */
+  id: string;
+  /** 显示名称；名册没有名称时等于 id。 */
+  name: string;
+  /** 不可用原因；存在时不能用于新建会话。 */
+  broken?: string;
+}
+
+/** `list_presets` 的结果。 */
+export interface PresetListView {
+  /** 按名册顺序排列的预设。 */
+  presets: PresetEntryView[];
+}
+
 /** `session_model` 的结果。 */
 export interface ModelSwitchView {
   /** 目标会话 id。 */

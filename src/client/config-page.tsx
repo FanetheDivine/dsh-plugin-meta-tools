@@ -43,6 +43,7 @@ const TOOL_TEXT = {
   session_archive: ['config.session_archive.label', 'config.session_archive.description'],
   list_models: ['config.list_models.label', 'config.list_models.description'],
   session_model: ['config.session_model.label', 'config.session_model.description'],
+  list_presets: ['config.list_presets.label', 'config.list_presets.description'],
 } as const satisfies Record<ToolName, readonly [MetaToolsKey, MetaToolsKey]>;
 
 /** 每个分组的标题键。 */

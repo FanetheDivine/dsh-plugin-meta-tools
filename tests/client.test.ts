@@ -37,10 +37,10 @@ function translate(dict: Record<string, string>): TranslateNS<typeof NS> {
     );
 }
 
-/** 十三个开关的字段状态。 */
+/** 十四个开关的字段状态。 */
 type SwitchFieldStates = { [K in ToolConfigKey]: SettingsFieldState };
 
-/** 十三个开关的默认字段状态。 */
+/** 十四个开关的默认字段状态。 */
 function fieldStates(text = 'true'): SwitchFieldStates {
   return Object.fromEntries(
     TOOL_CONFIG_KEY_NAMES.map((field) => [field, { text, overridden: false, invalid: false }]),
@@ -146,14 +146,14 @@ describe('字典', () => {
     expect(Object.values(en).every((text) => text.trim() !== '')).toBe(true);
   });
 
-  it('十三个工具都有单行标签', () => {
+  it('十四个工具都有单行标签', () => {
     for (const tool of TOOL_NAMES) {
       expect((zh as Record<string, string>)[`config.${tool}.label`]).toBeTruthy();
       expect((en as Record<string, string>)[`config.${tool}.label`]).toBeTruthy();
     }
   });
 
-  it('十三个工具都有一句说明', () => {
+  it('十四个工具都有一句说明', () => {
     for (const tool of TOOL_NAMES) {
       expect((zh as Record<string, string>)[`config.${tool}.description`]).toBeTruthy();
       expect((en as Record<string, string>)[`config.${tool}.description`]).toBeTruthy();
@@ -167,7 +167,7 @@ describe('字典', () => {
     }
   });
 
-  it('十三个标签按能力清单排列', () => {
+  it('十四个标签按能力清单排列', () => {
     const labels = TOOL_NAMES.map((tool) => (zh as Record<string, string>)[`config.${tool}.label`]);
     expect(labels).toEqual([
       '查看工作区',
@@ -183,6 +183,7 @@ describe('字典', () => {
       '归档会话',
       '列出模型',
       '切换会话模型',
+      '列出预设',
     ]);
   });
 
@@ -206,7 +207,7 @@ describe('配置页', () => {
     expect(en['config.summary']).toContain('meta tools');
   });
 
-  it('page 先渲染默认模型，再按三组渲染十三个开关、标签、说明与保存按钮', () => {
+  it('page 先渲染默认模型，再按三组渲染十四个开关、标签、说明与保存按钮', () => {
     const html = renderConfigPage('page', zh);
     const groups = [...html.matchAll(/data-dsh-meta-tools-group="(\w+)"/g)].map((m) => m[1]);
     expect(groups).toEqual(['sessionModel', ...Object.keys(TOOL_GROUPS)]);
@@ -233,8 +234,8 @@ describe('配置页', () => {
     }
     expect(html).toContain('<h3');
     expect(html).toContain('grid-template-columns:minmax(120px, 180px) minmax(0, 240px) 36px');
-    expect(html.match(/role="switch"/g)).toHaveLength(13);
-    expect(html.match(/aria-checked="true"/g)).toHaveLength(13);
+    expect(html.match(/role="switch"/g)).toHaveLength(14);
+    expect(html.match(/aria-checked="true"/g)).toHaveLength(14);
     expect(html).toContain('保存');
   });
 
@@ -265,7 +266,7 @@ describe('配置页', () => {
     state.session_get = { text: 'false', overridden: false, invalid: false };
     const html = renderConfigPage('page', zh, state);
     expect(html.match(/aria-checked="false"/g)).toHaveLength(1);
-    expect(html.match(/aria-checked="true"/g)).toHaveLength(12);
+    expect(html.match(/aria-checked="true"/g)).toHaveLength(13);
   });
 
   it('page 渲染英文文案', () => {
@@ -280,7 +281,7 @@ describe('配置页', () => {
   it('只读时禁用开关并显示只读提示', () => {
     const html = renderConfigPage('page', zh, pageState({ writable: false }));
     expect(html).toContain('此部署以只读方式保存设置。');
-    expect(html.match(/<button[^>]*role="switch"[^>]*disabled/g)).toHaveLength(13);
+    expect(html.match(/<button[^>]*role="switch"[^>]*disabled/g)).toHaveLength(14);
   });
 
   it('命名空间未下发时显示不可用文案', () => {

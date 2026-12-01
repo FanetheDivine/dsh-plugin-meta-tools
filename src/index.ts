@@ -11,6 +11,7 @@ import {
   WORKSPACE_TOOL_NAMES,
 } from './constants.ts';
 import { buildListModelsTool, buildSessionModelTool } from './model-tools.ts';
+import { buildListPresetsTool } from './preset-tools.ts';
 import { buildSessionLogTool } from './session-log.ts';
 import {
   buildSessionArchiveTool,
@@ -167,6 +168,9 @@ export function apply(ctx: Context, config?: unknown): void {
             }),
           ),
         );
+      }
+      if (current.list_presets) {
+        disposers.push(scoped.tools.register(buildListPresetsTool({ ctx: scoped })));
       }
     };
     groups.push(sync);

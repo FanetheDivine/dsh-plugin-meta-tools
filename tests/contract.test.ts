@@ -1,6 +1,7 @@
-// 工具契约测试：十三个工具的名称、说明、参数与输出 schema。
+// 工具契约测试：十四个工具的名称、说明、参数与输出 schema。
 import { describe, expect, it } from 'vitest';
 import { buildListModelsTool, buildSessionModelTool } from '../src/model-tools.ts';
+import { buildListPresetsTool } from '../src/preset-tools.ts';
 import { buildSessionLogTool } from '../src/session-log.ts';
 import {
   buildSessionArchiveTool,
@@ -38,6 +39,8 @@ const DESCRIPTIONS: Record<string, string> = {
     'List every provider and model currently available to a DSH (DeepSeek Harness) session, with the reasoning efforts each route supports. Use the result to pick provider, model, and effort for session_create or session_model. Takes no parameters.',
   session_model:
     "Switch the model of one DSH (DeepSeek Harness) session, including a task session or this session. The new route applies from the session's next step; the request already in flight keeps its model. Validate the route with list_models first unless the user named provider and model.",
+  list_presets:
+    'List every agent preset available to a DSH (DeepSeek Harness) session, with the id to pass to session_create.agent_preset and the display name. An unavailable preset keeps its id and name and adds the reason. Takes no parameters.',
   session_stop:
     'Cancel the current turn of one DSH (DeepSeek Harness) session without dropping its pending messages.',
   session_send:
@@ -63,9 +66,10 @@ const REQUIRED: Record<string, string[] | undefined> = {
   session_archive: ['session_id'],
   list_models: undefined,
   session_model: ['provider', 'model'],
+  list_presets: undefined,
 };
 
-/** 构造十三个工具定义。 */
+/** 构造十四个工具定义。 */
 function definitions() {
   const ctx = makeCtx();
   const registry = {} as WorkspaceRegistryLike;
@@ -85,6 +89,7 @@ function definitions() {
     session_archive: buildSessionArchiveTool({ registry }),
     list_models: buildListModelsTool({ ctx }),
     session_model: buildSessionModelTool({ ctx, sessionController }),
+    list_presets: buildListPresetsTool({ ctx }),
   };
 }
 

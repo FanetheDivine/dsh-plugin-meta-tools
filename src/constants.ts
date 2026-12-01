@@ -1,4 +1,4 @@
-/** 共享常量：插件标识、十三个工具名、工具名到配置键的映射、三个模型配置键、能力分组与结果上限。 */
+/** 共享常量：插件标识、十四个工具名、工具名到配置键的映射、三个模型配置键、能力分组与结果上限。 */
 
 /** 错误消息、日志与行 id 使用的插件标识。 */
 export const PLUGIN_LABEL = 'dsh-plugin-meta-tools';
@@ -27,12 +27,16 @@ export const SESSION_NAVIGATION_TOOL_NAMES = ['session_pin', 'session_archive'] 
 /** 会话模型工具名：模型目录与模型切换。 */
 export const MODEL_TOOL_NAMES = ['list_models', 'session_model'] as const;
 
+/** 预设工具名：列出宿主预设。 */
+export const PRESET_TOOL_NAMES = ['list_presets'] as const;
+
 /** 全部会话工具名。 */
 export const SESSION_TOOL_NAMES = [
   ...SESSION_READ_TOOL_NAMES,
   ...SESSION_CONTROL_TOOL_NAMES,
   ...SESSION_NAVIGATION_TOOL_NAMES,
   ...MODEL_TOOL_NAMES,
+  ...PRESET_TOOL_NAMES,
 ] as const;
 
 /** 全部工具名。 */
@@ -59,6 +63,7 @@ export const TOOL_CONFIG_KEYS = {
   session_archive: 'session_archive',
   list_models: 'list_models',
   session_model: 'session_switch_model',
+  list_presets: 'list_presets',
 } as const satisfies Record<ToolName, string>;
 
 /** 配置开关键联合类型。 */
@@ -97,6 +102,7 @@ export const TOOL_GROUPS = {
     ...SESSION_CONTROL_TOOL_NAMES,
     ...SESSION_NAVIGATION_TOOL_NAMES,
     ...MODEL_TOOL_NAMES,
+    ...PRESET_TOOL_NAMES,
   ],
 } as const satisfies Record<string, readonly ToolName[]>;
 
