@@ -156,7 +156,7 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 - 所有界面文案来自 `src/client/locales.ts`；中文字典是键集事实源，英文字典必须同键，组件只通过 `t(key)` 读取。
 - 元数据资源 `locale/*.json` 供宿主在插件未激活时读取标题与描述；两处的完整规范见 [i18n.md](./i18n.md)。
 - `plugins.row.config` 槽位的键是 `<包名>#<行 id>`，当前两者相同。
-- 表单由 `SettingsFormModel` 暂存十一个开关、三个默认模型字段与一个默认预设字段，`SettingsForm` 与 `Switch` 渲染，只在保存时写一次。
+- 表单由 `SettingsFormModel` 暂存十三个开关、三个默认模型字段与一个默认预设字段，`SettingsForm` 与 `Switch` 渲染，只在保存时写一次。
 - 默认模型复用官方 `ModelSelect` 与 `ModelCatalogDirectory`；`ModelDefaults` 把目录、表单草稿与连接事件投影到同一个快照存储。
 - 默认预设由 `PresetDefaults` 读取 `ctx.remote.agentPresets`，`PresetSelect` 用官方 `Menu` 渲染触发器与浮窗；首项“跟随宿主默认”写回空值。
 - 模型标签通过选择器扩展点在名称前显示 provider，额外选项扩展点返回空内容，因此配置页不提供团队协作开关。

@@ -13,7 +13,12 @@ import { type ConfigFormState, ROW_ID, ROW_KEY } from '../src/client/config-form
 import { ConfigPage, renderModelSlot } from '../src/client/config-page.tsx';
 import { apply, inject } from '../src/client/index.ts';
 import { en, NS, zh } from '../src/client/locales.ts';
-import { TOOL_CONFIG_KEY_NAMES, TOOL_GROUPS, TOOL_NAMES, type ToolConfigKey } from '../src/constants.ts';
+import {
+  TOOL_CONFIG_KEY_NAMES,
+  TOOL_GROUPS,
+  TOOL_NAMES,
+  type ToolConfigKey,
+} from '../src/constants.ts';
 import { makeClientCtx } from './helpers.ts';
 
 vi.mock('@deepseek-ai/dsh-client-ui-model-selection/src/client/ModelSelect.tsx', async () => {

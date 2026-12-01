@@ -9,8 +9,8 @@ import type {
   ModelCatalogView,
   ModelSelection,
   ModelSwitchView,
-  SessionControllerLike,
   SessionAgentResultLike,
+  SessionControllerLike,
 } from '../src/types.ts';
 import { makeCtx } from './helpers.ts';
 
@@ -19,10 +19,7 @@ function makeLlm() {
   const listProviders = vi.fn(() => [{ id: 'deepseek' }, { id: 'acme' }]);
   const listModels = vi.fn(async (provider: string) =>
     provider === 'deepseek'
-      ? [
-          { id: 'deepseek-chat' },
-          { id: 'deepseek-reasoner' },
-        ]
+      ? [{ id: 'deepseek-chat' }, { id: 'deepseek-reasoner' }]
       : [{ id: 'alpha' }],
   );
   const resolveModelInfo = vi.fn(async (provider: string, model: string) => ({
@@ -148,7 +145,11 @@ describe('session_model', () => {
   it('切换指定会话并返回新旧路由', async () => {
     const deps = makeSwitch({ provider: 'deepseek', model: 'deepseek-chat' });
     const ctx = makeCtx();
-    const tool = buildSessionModelTool({ ctx, sessionController: deps.sessionController, llm: deps.llm });
+    const tool = buildSessionModelTool({
+      ctx,
+      sessionController: deps.sessionController,
+      llm: deps.llm,
+    });
     const value = (await tool.execute(
       { session_id: 's1', provider: 'acme', model: 'alpha', effort: 'high' },
       execCaller(),
@@ -209,7 +210,9 @@ describe('session_model', () => {
       llm: deps.llm,
     });
     await expect(
-      tool.execute({ provider: 'acme', model: 'alpha' }, { signal: new AbortController().signal } as never),
+      tool.execute({ provider: 'acme', model: 'alpha' }, {
+        signal: new AbortController().signal,
+      } as never),
     ).rejects.toThrow('session_id must name a session, or be omitted for the calling session');
   });
 
@@ -229,7 +232,10 @@ describe('session_model', () => {
 
   it('缺少 llm 服务时返回可理解的错误', async () => {
     const deps = makeSwitch();
-    const tool = buildSessionModelTool({ ctx: makeCtx(), sessionController: deps.sessionController });
+    const tool = buildSessionModelTool({
+      ctx: makeCtx(),
+      sessionController: deps.sessionController,
+    });
     await expect(
       tool.execute({ session_id: 's1', provider: 'acme', model: 'alpha' }, execCaller()),
     ).rejects.toThrow('Model selection is unavailable: the llm service is not mounted.');
@@ -266,9 +272,16 @@ describe('session_model', () => {
 
   it('渲染新路由文案', () => {
     const deps = makeSwitch();
-    const tool = buildSessionModelTool({ ctx: makeCtx(), sessionController: deps.sessionController });
+    const tool = buildSessionModelTool({
+      ctx: makeCtx(),
+      sessionController: deps.sessionController,
+    });
     expect(
-      tool.output.render({}, { sessionId: 's1', provider: 'acme', model: 'alpha', effort: 'high' } as never, {} as never),
+      tool.output.render(
+        {},
+        { sessionId: 's1', provider: 'acme', model: 'alpha', effort: 'high' } as never,
+        {} as never,
+      ),
     ).toEqual([{ type: 'text', text: 'session s1 now uses acme/alpha (high)' }]);
   });
 });

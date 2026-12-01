@@ -93,7 +93,11 @@ export type SessionDefaultConfigKey = (typeof SESSION_DEFAULT_CONFIG_KEYS)[numbe
 export const TOOL_GROUPS = {
   workspace: WORKSPACE_TOOL_NAMES,
   sessionRead: SESSION_READ_TOOL_NAMES,
-  sessionManage: [...SESSION_CONTROL_TOOL_NAMES, ...SESSION_NAVIGATION_TOOL_NAMES, ...MODEL_TOOL_NAMES],
+  sessionManage: [
+    ...SESSION_CONTROL_TOOL_NAMES,
+    ...SESSION_NAVIGATION_TOOL_NAMES,
+    ...MODEL_TOOL_NAMES,
+  ],
 } as const satisfies Record<string, readonly ToolName[]>;
 
 /** 能力分组键。 */
