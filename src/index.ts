@@ -10,6 +10,7 @@ import {
   type ToolName,
   WORKSPACE_TOOL_NAMES,
 } from './constants.ts';
+import { buildListModelsTool } from './model-tools.ts';
 import { buildSessionLogTool } from './session-log.ts';
 import {
   buildSessionArchiveTool,
@@ -22,6 +23,7 @@ import { buildSessionTool } from './session-tools.ts';
 import type {
   AgentPresetsLike,
   Context,
+  LlmCatalogLike,
   LlmLike,
   SessionControllerLike,
   SessionQueryLike,
@@ -143,6 +145,17 @@ export function apply(ctx: Context, config?: unknown): void {
       }
       if (current.session_send) {
         disposers.push(scoped.tools.register(buildSessionSendTool({ sessionController })));
+      }
+      if (current.list_models) {
+        const catalog = scoped.get('llm') as LlmCatalogLike | undefined;
+        disposers.push(
+          scoped.tools.register(
+            buildListModelsTool({
+              ctx: scoped,
+              ...(catalog === undefined ? {} : { llm: catalog }),
+            }),
+          ),
+        );
       }
     };
     groups.push(sync);

@@ -61,7 +61,7 @@ describe('apply 接线', () => {
     expect(ctx._activeToolNames()).toHaveLength(6);
   });
 
-  it('三个服务齐备时注册全部十一个工具', () => {
+  it('三个服务齐备时注册全部十二个工具', () => {
     const ctx = makeCtx();
     ctx._setService('workspaceRegistry', {});
     ctx._setService('sessionQuery', {});
@@ -79,7 +79,22 @@ describe('apply 接线', () => {
       'session_create',
       'session_stop',
       'session_send',
+      'list_models',
     ]);
+  });
+
+  it('list_models 随开关注册、注销与恢复', () => {
+    const ctx = makeCtx();
+    const config = { list_models: volatile(true) };
+    ctx._setService('sessionController', {});
+    apply(ctx, config);
+    expect(ctx._activeToolNames()).toContain('list_models');
+    config.list_models.set(false);
+    ctx._emit('loader/volatile-update');
+    expect(ctx._activeToolNames()).not.toContain('list_models');
+    config.list_models.set(true);
+    ctx._emit('loader/volatile-update');
+    expect(ctx._activeToolNames()).toContain('list_models');
   });
 
   it('缺少会话控制服务时不注册三个控制工具', () => {

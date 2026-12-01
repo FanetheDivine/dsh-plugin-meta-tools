@@ -38,7 +38,7 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 1. `readConfig` 读取配置的当前值。
 2. 为 `workspaceRegistry` 建立工具组：四个工作区工具、置顶与归档。
 3. 为 `sessionQuery` 建立工具组：`session_list` 与 `session_get`。
-4. 为 `sessionController` 建立工具组：新建、停止与发送。
+4. 为 `sessionController` 建立工具组：新建、停止、发送与模型目录。
 5. 监听 `loader/volatile-update`，配置变化后重新读取并同步全部工具组。
 
 ### 配置解析
@@ -51,7 +51,7 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 
 ### 配置键
 
-- 十一个工具开关键与工具名相同，类型为布尔，默认 `true`。
+- 十三个工具开关键，类型为布尔，默认 `true`；`list_models` 与工具同名，`session_switch_model` 对应 `session_model`，原因见“工具契约”的命名例外。
 - `session_provider`、`session_model`、`session_effort` 是新增会话的默认模型字符串，默认空字符串；provider 与 model 必须成对配置，effort 依赖完整路由。
 - `session_preset` 是新增会话的默认预设，默认空字符串；空值表示跟随宿主“新任务默认预设”。
 - 全部字段标记 `.volatile()`：在“插件”页的行配置页保存后，插件不重启，工具按新配置同步。
@@ -84,6 +84,7 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 | `session_send` | `session_id`、`text` | `delivered` 与会话 id |
 | `session_pin` | `session_id`、`remove?` | `pinned` 与会话 id |
 | `session_archive` | `session_id`、`remove?`、`stop_activity?` | `archived` 与会话 id |
+| `list_models` | 无 | 每个 provider 下的模型与该路由支持的推理等级；读取失败项单独列出 |
 
 ## 工具行为
 
@@ -129,10 +130,11 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 - subagent 的专用消息路由使用其他来源，本插件拒绝通过该路由投递会话消息。
 - `session_pin` 调 `pinSession` / `unpinSession`；`session_archive` 调 `archiveSession` / `unarchiveSession`。
 - 归档运行中的会话需要 `stopActivity: true`，否则注册表拒绝。
+- `list_models` 依次调用 `llm.listProviders`、`listModels` 与 `resolveModelInfo`，收集每个模型的 `reasoning.efforts`。单个 provider 或模型读取失败时记入 `skipped`，其余照常返回；`llm` 缺失时执行报错。
 
 ## 工具契约
 
-- 十一个工具的名称、参数、说明、错误与返回 MUST 与 `tests/contract.test.ts` 保持一致。
+- 十三个工具的名称、参数、说明、错误与返回 MUST 与 `tests/contract.test.ts` 保持一致。
 - 配置开关 MUST 与工具名一一对应；新增工具时 MUST 同时增加同名开关、文档与测试。
 - 修改工具契约 MUST 在 spec 中说明兼容性影响。
 - 移除或重命名工具 MUST 先获得用户确认。
