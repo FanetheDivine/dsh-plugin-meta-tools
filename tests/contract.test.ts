@@ -65,7 +65,7 @@ const REQUIRED: Record<string, string[] | undefined> = {
   session_model: ['provider', 'model'],
 };
 
-/** 构造十一个工具定义。 */
+/** 构造十三个工具定义。 */
 function definitions() {
   const ctx = makeCtx();
   const registry = {} as WorkspaceRegistryLike;
