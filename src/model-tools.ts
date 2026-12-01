@@ -110,6 +110,7 @@ export function buildListModelsTool(deps: ModelCatalogDeps): ToolDefinition {
     },
   });
 }
+
 /** 构建 session_model 工具定义。 */
 export function buildSessionModelTool(deps: SessionModelDeps): ToolDefinition {
   const { ctx, sessionController, llm } = deps;
