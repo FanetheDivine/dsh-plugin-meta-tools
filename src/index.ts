@@ -3,7 +3,13 @@
  * apply 读取配置、按可用服务建立四个工具组，并在配置热重载时重建注册。
  */
 import { type PluginConfig, readConfig, sessionModelSelection, sessionPreset } from './config.ts';
-import { PLUGIN_LABEL, TOOL_NAMES, type ToolName, WORKSPACE_TOOL_NAMES } from './constants.ts';
+import {
+  PLUGIN_LABEL,
+  TOOL_CONFIG_KEYS,
+  TOOL_NAMES,
+  type ToolName,
+  WORKSPACE_TOOL_NAMES,
+} from './constants.ts';
 import { buildSessionLogTool } from './session-log.ts';
 import {
   buildSessionArchiveTool,
@@ -33,7 +39,7 @@ export const inject = ['tools'];
 
 /** 当前开启的工具名。 */
 function enabledTools(config: Readonly<PluginConfig>): ToolName[] {
-  return TOOL_NAMES.filter((tool) => config[tool]);
+  return TOOL_NAMES.filter((tool) => config[TOOL_CONFIG_KEYS[tool]]);
 }
 
 /**

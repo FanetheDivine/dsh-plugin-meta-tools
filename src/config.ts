@@ -1,5 +1,5 @@
 /**
- * 插件配置：十一个工具开关、三个默认模型字符串、一个默认预设字符串、默认值与严格校验。
+ * 插件配置：十三个工具开关、三个默认模型字符串、一个默认预设字符串、默认值与严格校验。
  * 导出 Config、PluginConfig、DEFAULT_CONFIG、resolveConfig、readConfig、sessionModelSelection 与 sessionPreset。
  */
 import { ReasoningEffortId } from '@deepseek-ai/dsh-llm';
@@ -10,8 +10,8 @@ import {
   PLUGIN_LABEL,
   SESSION_DEFAULT_CONFIG_KEYS,
   type SessionDefaultConfigKey,
-  TOOL_NAMES,
-  type ToolName,
+  TOOL_CONFIG_KEY_NAMES,
+  type ToolConfigKey,
 } from './constants.ts';
 import type { ModelSelection, Volatile } from './types.ts';
 import { isRecord } from './utils.ts';
@@ -40,6 +40,10 @@ export interface Config {
   session_pin: Volatile<boolean>;
   /** 是否注册 session_archive。 */
   session_archive: Volatile<boolean>;
+  /** 是否注册 list_models。 */
+  list_models: Volatile<boolean>;
+  /** 是否注册 session_model；`session_model` 已被默认模型占用。 */
+  session_switch_model: Volatile<boolean>;
   /** 新增会话的默认 provider；与 session_model 同时为空或同时非空。 */
   session_provider: Volatile<string>;
   /** 新增会话的默认模型；与 session_provider 同时为空或同时非空。 */
@@ -66,6 +70,8 @@ export const Config: Schema<Config> = Schema.object({
   session_send: Schema.boolean().default(DEFAULT_SWITCH).volatile(),
   session_pin: Schema.boolean().default(DEFAULT_SWITCH).volatile(),
   session_archive: Schema.boolean().default(DEFAULT_SWITCH).volatile(),
+  list_models: Schema.boolean().default(DEFAULT_SWITCH).volatile(),
+  session_switch_model: Schema.boolean().default(DEFAULT_SWITCH).volatile(),
   session_provider: Schema.string().default('').volatile(),
   session_model: Schema.string().default('').volatile(),
   session_effort: Schema.string().default('').volatile(),
@@ -73,11 +79,11 @@ export const Config: Schema<Config> = Schema.object({
 }) as unknown as Schema<Config>;
 
 /** 配置项的实时取值：工具开关、默认模型字符串与默认预设字符串。 */
-export type PluginConfig = { [K in ToolName]: boolean } & {
+export type PluginConfig = { [K in ToolConfigKey]: boolean } & {
   [K in SessionDefaultConfigKey]: string;
 };
 
-/** 默认配置：十一个工具全部开启。 */
+/** 默认配置：十三个工具全部开启。 */
 export const DEFAULT_CONFIG: Readonly<PluginConfig> = Object.freeze({
   workspace_list: DEFAULT_SWITCH,
   workspace_create: DEFAULT_SWITCH,
@@ -90,14 +96,16 @@ export const DEFAULT_CONFIG: Readonly<PluginConfig> = Object.freeze({
   session_send: DEFAULT_SWITCH,
   session_pin: DEFAULT_SWITCH,
   session_archive: DEFAULT_SWITCH,
+  list_models: DEFAULT_SWITCH,
+  session_switch_model: DEFAULT_SWITCH,
   session_provider: '',
   session_model: '',
   session_effort: '',
   session_preset: '',
 });
 
-/** 合法的配置键：工具名与默认配置字段。 */
-const CONFIG_KEYS = new Set<string>([...TOOL_NAMES, ...SESSION_DEFAULT_CONFIG_KEYS]);
+/** 合法的配置键：工具开关键与默认配置字段。 */
+const CONFIG_KEYS = new Set<string>([...TOOL_CONFIG_KEY_NAMES, ...SESSION_DEFAULT_CONFIG_KEYS]);
 
 /** 把缺省或 null 的输入转为空对象。 */
 function normalizeConfigInput(raw: unknown): Record<string, unknown> {
@@ -113,7 +121,7 @@ export function resolveConfig(raw?: unknown): Readonly<PluginConfig> {
     if (!CONFIG_KEYS.has(key)) throw new Error(`${PLUGIN_LABEL}: unknown config key "${key}"`);
   }
   const config: Record<string, boolean | string> = { ...DEFAULT_CONFIG };
-  for (const name of TOOL_NAMES) {
+  for (const name of TOOL_CONFIG_KEY_NAMES) {
     const value = input[name];
     if (value === undefined || value === null) continue;
     if (typeof value !== 'boolean') {

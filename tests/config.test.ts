@@ -1,4 +1,4 @@
-// 配置测试：十一个开关的默认值、严格校验、冻结与实时读取。
+// 配置测试：十三个开关的默认值、严格校验、冻结与实时读取。
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -9,10 +9,14 @@ import {
   sessionModelSelection,
   sessionPreset,
 } from '../src/config.ts';
-import { PLUGIN_LABEL, SESSION_DEFAULT_CONFIG_KEYS, TOOL_NAMES } from '../src/constants.ts';
+import {
+  PLUGIN_LABEL,
+  SESSION_DEFAULT_CONFIG_KEYS,
+  TOOL_CONFIG_KEY_NAMES,
+} from '../src/constants.ts';
 import { volatile } from './helpers.ts';
 
-/** 十一个键的完整配置。 */
+/** 十三个开关与四个默认配置字段的完整配置。 */
 const ALL_ON = {
   workspace_list: true,
   workspace_create: true,
@@ -25,6 +29,8 @@ const ALL_ON = {
   session_send: true,
   session_pin: true,
   session_archive: true,
+  list_models: true,
+  session_switch_model: true,
   session_provider: '',
   session_model: '',
   session_effort: '',
@@ -32,10 +38,10 @@ const ALL_ON = {
 };
 
 describe('默认值', () => {
-  it('十一个工具默认开启', () => {
+  it('十三个工具默认开启', () => {
     expect(resolveConfig({})).toEqual(ALL_ON);
     expect(DEFAULT_CONFIG).toEqual(ALL_ON);
-    expect([...TOOL_NAMES, ...SESSION_DEFAULT_CONFIG_KEYS]).toEqual(Object.keys(ALL_ON));
+    expect([...TOOL_CONFIG_KEY_NAMES, ...SESSION_DEFAULT_CONFIG_KEYS]).toEqual(Object.keys(ALL_ON));
   });
 
   it('整份配置留空（undefined/null）时全部用默认值', () => {
@@ -142,6 +148,8 @@ describe('Config schema', () => {
     const parsed = Config({});
     expect(parsed.session_get.get()).toBe(true);
     expect(parsed.workspace_rename.get()).toBe(true);
+    expect(parsed.list_models.get()).toBe(true);
+    expect(parsed.session_switch_model.get()).toBe(true);
     expect(parsed.session_preset.get()).toBe('');
   });
 

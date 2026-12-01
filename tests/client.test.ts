@@ -13,7 +13,7 @@ import { type ConfigFormState, ROW_ID, ROW_KEY } from '../src/client/config-form
 import { ConfigPage, renderModelSlot } from '../src/client/config-page.tsx';
 import { apply, inject } from '../src/client/index.ts';
 import { en, NS, zh } from '../src/client/locales.ts';
-import { TOOL_GROUPS, TOOL_NAMES } from '../src/constants.ts';
+import { TOOL_CONFIG_KEY_NAMES, TOOL_GROUPS, TOOL_NAMES, type ToolConfigKey } from '../src/constants.ts';
 import { makeClientCtx } from './helpers.ts';
 
 vi.mock('@deepseek-ai/dsh-client-ui-model-selection/src/client/ModelSelect.tsx', async () => {
@@ -32,13 +32,13 @@ function translate(dict: Record<string, string>): TranslateNS<typeof NS> {
     );
 }
 
-/** 十一个开关的字段状态。 */
-type SwitchFieldStates = { [K in (typeof TOOL_NAMES)[number]]: SettingsFieldState };
+/** 十三个开关的字段状态。 */
+type SwitchFieldStates = { [K in ToolConfigKey]: SettingsFieldState };
 
-/** 十一个开关的默认字段状态。 */
+/** 十三个开关的默认字段状态。 */
 function fieldStates(text = 'true'): SwitchFieldStates {
   return Object.fromEntries(
-    TOOL_NAMES.map((tool) => [tool, { text, overridden: false, invalid: false }]),
+    TOOL_CONFIG_KEY_NAMES.map((field) => [field, { text, overridden: false, invalid: false }]),
   ) as SwitchFieldStates;
 }
 
@@ -141,14 +141,14 @@ describe('字典', () => {
     expect(Object.values(en).every((text) => text.trim() !== '')).toBe(true);
   });
 
-  it('十一个工具都有单行标签', () => {
+  it('十三个工具都有单行标签', () => {
     for (const tool of TOOL_NAMES) {
       expect((zh as Record<string, string>)[`config.${tool}.label`]).toBeTruthy();
       expect((en as Record<string, string>)[`config.${tool}.label`]).toBeTruthy();
     }
   });
 
-  it('十一个工具都有一句说明', () => {
+  it('十三个工具都有一句说明', () => {
     for (const tool of TOOL_NAMES) {
       expect((zh as Record<string, string>)[`config.${tool}.description`]).toBeTruthy();
       expect((en as Record<string, string>)[`config.${tool}.description`]).toBeTruthy();
@@ -162,7 +162,7 @@ describe('字典', () => {
     }
   });
 
-  it('十一段标签按能力清单排列', () => {
+  it('十三个标签按能力清单排列', () => {
     const labels = TOOL_NAMES.map((tool) => (zh as Record<string, string>)[`config.${tool}.label`]);
     expect(labels).toEqual([
       '查看工作区',
@@ -176,6 +176,8 @@ describe('字典', () => {
       '向会话发消息',
       '置顶会话',
       '归档会话',
+      '列出模型',
+      '切换会话模型',
     ]);
   });
 
@@ -199,7 +201,7 @@ describe('配置页', () => {
     expect(en['config.summary']).toContain('meta tools');
   });
 
-  it('page 先渲染默认模型，再按三组渲染十一个开关、标签、说明与保存按钮', () => {
+  it('page 先渲染默认模型，再按三组渲染十三个开关、标签、说明与保存按钮', () => {
     const html = renderConfigPage('page', zh);
     const groups = [...html.matchAll(/data-dsh-meta-tools-group="(\w+)"/g)].map((m) => m[1]);
     expect(groups).toEqual(['sessionModel', ...Object.keys(TOOL_GROUPS)]);
@@ -226,8 +228,8 @@ describe('配置页', () => {
     }
     expect(html).toContain('<h3');
     expect(html).toContain('grid-template-columns:minmax(120px, 180px) minmax(0, 240px) 36px');
-    expect(html.match(/role="switch"/g)).toHaveLength(11);
-    expect(html.match(/aria-checked="true"/g)).toHaveLength(11);
+    expect(html.match(/role="switch"/g)).toHaveLength(13);
+    expect(html.match(/aria-checked="true"/g)).toHaveLength(13);
     expect(html).toContain('保存');
   });
 
@@ -258,7 +260,7 @@ describe('配置页', () => {
     state.session_get = { text: 'false', overridden: false, invalid: false };
     const html = renderConfigPage('page', zh, state);
     expect(html.match(/aria-checked="false"/g)).toHaveLength(1);
-    expect(html.match(/aria-checked="true"/g)).toHaveLength(10);
+    expect(html.match(/aria-checked="true"/g)).toHaveLength(12);
   });
 
   it('page 渲染英文文案', () => {
@@ -273,7 +275,7 @@ describe('配置页', () => {
   it('只读时禁用开关并显示只读提示', () => {
     const html = renderConfigPage('page', zh, pageState({ writable: false }));
     expect(html).toContain('此部署以只读方式保存设置。');
-    expect(html.match(/<button[^>]*role="switch"[^>]*disabled/g)).toHaveLength(11);
+    expect(html.match(/<button[^>]*role="switch"[^>]*disabled/g)).toHaveLength(13);
   });
 
   it('命名空间未下发时显示不可用文案', () => {

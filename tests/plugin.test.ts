@@ -18,12 +18,12 @@ describe('模块契约', () => {
 });
 
 describe('apply 接线', () => {
-  it('默认配置打印十一个开启的工具', () => {
+  it('默认配置打印十三个开启的工具', () => {
     const ctx = makeCtx();
     apply(ctx, {});
     const infos = ctx._loggerCalls.filter((call) => call.level === 'info');
     expect(String(infos[0]?.args[0])).toContain(
-      'enabled=workspace_list,workspace_create,workspace_remove,workspace_rename,session_list,session_get,session_create,session_stop,session_send,session_pin,session_archive',
+      'enabled=workspace_list,workspace_create,workspace_remove,workspace_rename,session_list,session_get,session_create,session_stop,session_send,session_pin,session_archive,list_models,session_model',
     );
   });
 

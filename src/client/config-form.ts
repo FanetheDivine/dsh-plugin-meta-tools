@@ -16,8 +16,8 @@ import { SettingsFormModel, settingsTextField } from '@deepseek-ai/dsh-client-ui
 import {
   SESSION_DEFAULT_CONFIG_KEYS,
   type SessionDefaultConfigKey,
-  TOOL_NAMES,
-  type ToolName,
+  TOOL_CONFIG_KEY_NAMES,
+  type ToolConfigKey,
 } from '../constants.ts';
 
 /** 插件在“插件”页的配置页键：`<包名>#<行 id>`。 */
@@ -26,8 +26,8 @@ export const ROW_KEY = 'dsh-plugin-meta-tools#dsh-plugin-meta-tools';
 /** 行 id。同时是宿主配置的条目 id 与表单命名空间。 */
 export const ROW_ID = 'dsh-plugin-meta-tools';
 
-/** 配置页可编辑的十一个开关与三个默认模型字符串。 */
-export type ConfigFields = { [K in ToolName]: boolean } & {
+/** 配置页可编辑的十三个开关与三个默认模型字符串。 */
+export type ConfigFields = { [K in ToolConfigKey]: boolean } & {
   [K in SessionDefaultConfigKey]: string;
 };
 
@@ -43,7 +43,7 @@ export interface ConfigPageInjected extends SettingsFormActions {
 }
 
 /** 单个工具开关的字段定义：草稿只有 `true` 与 `false`。 */
-function switchSpec(field: ToolName): SettingsFieldSpec {
+function switchSpec(field: ToolConfigKey): SettingsFieldSpec {
   return {
     field,
     format: (value) => (value === false ? 'false' : 'true'),
@@ -54,12 +54,12 @@ function switchSpec(field: ToolName): SettingsFieldSpec {
 
 /** 全部字段定义：先开关，后默认模型字符串。 */
 const FIELD_SPECS: SettingsFieldSpec[] = [
-  ...TOOL_NAMES.map(switchSpec),
+  ...TOOL_CONFIG_KEY_NAMES.map(switchSpec),
   ...SESSION_DEFAULT_CONFIG_KEYS.map((field) => settingsTextField(field)),
 ];
 
 /**
- * 暂存十一个开关的编辑，保存时一次写入宿主配置。
+ * 暂存十三个开关的编辑，保存时一次写入宿主配置。
  * 保留模式：离开配置页丢弃草稿，写入只发生在保存。
  */
 export class PluginConfigForm {
@@ -71,7 +71,7 @@ export class PluginConfigForm {
     this.form = new SettingsFormModel(scope, FIELD_SPECS);
     this.state = this.form.bind(() => {
       const fields = {} as Record<keyof ConfigFields, SettingsFieldState>;
-      for (const field of [...TOOL_NAMES, ...SESSION_DEFAULT_CONFIG_KEYS]) {
+      for (const field of [...TOOL_CONFIG_KEY_NAMES, ...SESSION_DEFAULT_CONFIG_KEYS]) {
         fields[field] = this.form.field(field);
       }
       return { ...this.form.shell(), ...fields };
