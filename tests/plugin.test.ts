@@ -61,7 +61,7 @@ describe('apply 接线', () => {
     expect(ctx._activeToolNames()).toHaveLength(6);
   });
 
-  it('三个服务齐备时注册全部十二个工具', () => {
+  it('三个服务齐备时注册全部十三个工具', () => {
     const ctx = makeCtx();
     ctx._setService('workspaceRegistry', {});
     ctx._setService('sessionQuery', {});
@@ -80,6 +80,7 @@ describe('apply 接线', () => {
       'session_stop',
       'session_send',
       'list_models',
+      'session_model',
     ]);
   });
 
@@ -95,6 +96,21 @@ describe('apply 接线', () => {
     config.list_models.set(true);
     ctx._emit('loader/volatile-update');
     expect(ctx._activeToolNames()).toContain('list_models');
+  });
+
+  it('session_model 随独立开关注册、注销与恢复', () => {
+    const ctx = makeCtx();
+    const config = { session_switch_model: volatile(true) };
+    ctx._setService('sessionController', {});
+    apply(ctx, config);
+    expect(ctx._activeToolNames()).toContain('session_model');
+    config.session_switch_model.set(false);
+    ctx._emit('loader/volatile-update');
+    expect(ctx._activeToolNames()).not.toContain('session_model');
+    expect(ctx._activeToolNames()).toContain('list_models');
+    config.session_switch_model.set(true);
+    ctx._emit('loader/volatile-update');
+    expect(ctx._activeToolNames()).toContain('session_model');
   });
 
   it('缺少会话控制服务时不注册三个控制工具', () => {

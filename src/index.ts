@@ -10,7 +10,7 @@ import {
   type ToolName,
   WORKSPACE_TOOL_NAMES,
 } from './constants.ts';
-import { buildListModelsTool } from './model-tools.ts';
+import { buildListModelsTool, buildSessionModelTool } from './model-tools.ts';
 import { buildSessionLogTool } from './session-log.ts';
 import {
   buildSessionArchiveTool,
@@ -153,6 +153,17 @@ export function apply(ctx: Context, config?: unknown): void {
             buildListModelsTool({
               ctx: scoped,
               ...(catalog === undefined ? {} : { llm: catalog }),
+            }),
+          ),
+        );
+      }
+      if (current.session_switch_model) {
+        disposers.push(
+          scoped.tools.register(
+            buildSessionModelTool({
+              ctx: scoped,
+              sessionController,
+              ...(llm === undefined ? {} : { llm }),
             }),
           ),
         );

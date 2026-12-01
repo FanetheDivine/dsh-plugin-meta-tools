@@ -1,6 +1,6 @@
 // 工具契约测试：十三个工具的名称、说明、参数与输出 schema。
 import { describe, expect, it } from 'vitest';
-import { buildListModelsTool } from '../src/model-tools.ts';
+import { buildListModelsTool, buildSessionModelTool } from '../src/model-tools.ts';
 import { buildSessionLogTool } from '../src/session-log.ts';
 import {
   buildSessionArchiveTool,
@@ -36,6 +36,8 @@ const DESCRIPTIONS: Record<string, string> = {
     'Create a DSH (DeepSeek Harness) session, optionally in a workspace or directory, with an agent preset, an optional provider/model/effort selection, a title, and a first prompt. The preset defaults to the plugin default when the host offers it, otherwise to the deployment default. Returns the new session id.',
   list_models:
     'List every provider and model currently available to a DSH (DeepSeek Harness) session, with the reasoning efforts each route supports. Use the result to pick provider, model, and effort for session_create or session_model. Takes no parameters.',
+  session_model:
+    "Switch the model of one DSH (DeepSeek Harness) session, including a task session or this session. The new route applies from the session's next step; the request already in flight keeps its model. Validate the route with list_models first unless the user named provider and model.",
   session_stop:
     'Cancel the current turn of one DSH (DeepSeek Harness) session without dropping its pending messages.',
   session_send:
@@ -60,6 +62,7 @@ const REQUIRED: Record<string, string[] | undefined> = {
   session_pin: ['session_id'],
   session_archive: ['session_id'],
   list_models: undefined,
+  session_model: ['provider', 'model'],
 };
 
 /** 构造十一个工具定义。 */
@@ -81,6 +84,7 @@ function definitions() {
     session_pin: buildSessionPinTool({ registry }),
     session_archive: buildSessionArchiveTool({ registry }),
     list_models: buildListModelsTool({ ctx }),
+    session_model: buildSessionModelTool({ ctx, sessionController }),
   };
 }
 

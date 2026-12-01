@@ -38,7 +38,7 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 1. `readConfig` 读取配置的当前值。
 2. 为 `workspaceRegistry` 建立工具组：四个工作区工具、置顶与归档。
 3. 为 `sessionQuery` 建立工具组：`session_list` 与 `session_get`。
-4. 为 `sessionController` 建立工具组：新建、停止、发送与模型目录。
+4. 为 `sessionController` 建立工具组：新建、停止、发送、模型目录与模型切换。
 5. 监听 `loader/volatile-update`，配置变化后重新读取并同步全部工具组。
 
 ### 配置解析
@@ -85,6 +85,7 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 | `session_pin` | `session_id`、`remove?` | `pinned` 与会话 id |
 | `session_archive` | `session_id`、`remove?`、`stop_activity?` | `archived` 与会话 id |
 | `list_models` | 无 | 每个 provider 下的模型与该路由支持的推理等级；读取失败项单独列出 |
+| `session_model` | `session_id?`、`provider`、`model`、`effort?` | `sessionId`、新路由、可选 `previous` 与 `archived` |
 
 ## 工具行为
 
@@ -131,6 +132,7 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 - `session_pin` 调 `pinSession` / `unpinSession`；`session_archive` 调 `archiveSession` / `unarchiveSession`。
 - 归档运行中的会话需要 `stopActivity: true`，否则注册表拒绝。
 - `list_models` 依次调用 `llm.listProviders`、`listModels` 与 `resolveModelInfo`，收集每个模型的 `reasoning.efforts`。单个 provider 或模型读取失败时记入 `skipped`，其余照常返回；`llm` 缺失时执行报错。
+- `session_model` 先校验 provider/model 与可选 effort，再经 `llm.resolveCallConfig` 校验路由；通过后解析目标 Agent，读取 `agent.model.current()`，调用 `agent.model.select` 写入新路由。省略 `session_id` 时切换调用方会话；归档集合在每次调用时从注册表读取，结果用 `archived` 标明。
 
 ## 工具契约
 
