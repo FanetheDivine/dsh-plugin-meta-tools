@@ -138,6 +138,7 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 
 - 十三个工具的名称、参数、说明、错误与返回 MUST 与 `tests/contract.test.ts` 保持一致。
 - 配置开关 MUST 与工具名一一对应；新增工具时 MUST 同时增加同名开关、文档与测试。
+- 唯一例外是 `session_model`：默认模型配置已占用同名键，开关使用 `session_switch_model`。
 - 修改工具契约 MUST 在 spec 中说明兼容性影响。
 - 移除或重命名工具 MUST 先获得用户确认。
 
