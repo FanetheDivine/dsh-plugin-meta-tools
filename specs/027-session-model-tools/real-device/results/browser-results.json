@@ -1,0 +1,33 @@
+[
+  {
+    "label": "C1 对话冒烟：list_models 工具卡片与回复",
+    "status": "PASS",
+    "detail": {
+      "toolCard": "list_models"
+    }
+  },
+  {
+    "label": "C2 插件页：被测插件已安装且启用",
+    "status": "PASS",
+    "detail": {
+      "plugin": "dsh-plugin-meta-tools",
+      "display": "元工具",
+      "enabled": true
+    }
+  },
+  {
+    "label": "C3 配置页：14 个开关与三个模型工具标签",
+    "status": "PASS",
+    "detail": {
+      "switches": 14
+    }
+  },
+  {
+    "label": "C4 关闭“列出预设”后工具消失，重新开启后恢复",
+    "status": "PASS",
+    "detail": {
+      "hotReload": true,
+      "pid": "29388"
+    }
+  }
+]

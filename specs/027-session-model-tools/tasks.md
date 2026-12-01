@@ -79,7 +79,12 @@
 - [x] T025 运行 `pnpm full-check`，确认构建与 `test:dist` 通过。
 - [x] T026 提交阶段 5：`git add docs/development.md CHANGELOG.md tests/contract.test.ts specs/027-session-model-tools/tasks.md && git commit -m "docs(027): 补模型工具文档与验收记录"`。
 
-**后续可选**：在真实宿主执行 `quickstart.md` 的人工场景并补充 `real-device-report.md`。本轮以 `pnpm full-check` 与 233 个单元测试作为验收。
+## Phase 8: 实机测试
+
+- [x] T038 在真实宿主运行后端用例：装载、list_models、list_presets、session_model、无效路由与开关热更新，10/10 通过。
+- [x] T039 运行浏览器用例：对话工具卡片、插件页、配置页 14 个开关、开关热更新，4/4 通过。
+- [x] T040 写入 `real-device-report.md`，归档结果 JSON 与截图。
+- [x] T041 提交阶段 8：`git add specs/027-session-model-tools && git commit -m "docs(027): 实机测试报告"`。
 
 ---
 
