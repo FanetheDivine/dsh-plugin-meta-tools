@@ -77,7 +77,7 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 | `workspace_create` | `path`、`title?` | `created`、工作区视图与可选说明 |
 | `workspace_remove` | `workspace_id` | `removed`、被移除的 id 与路径 |
 | `workspace_rename` | `workspace_id`、`title` | 更新后的工作区视图 |
-| `session_list` | `workspace_id?`、`cwd?`、`query?`、`limit?`、`titles?`、`include_archived?` | 会话总数、本页摘要与可选说明 |
+| `session_list` | `workspace_id?`、`cwd?`、`session_id?`、`title?`、`limit?`、`titles?`、`include_archived?` | 会话总数、本页摘要与可选说明 |
 | `session_get` | `session_id` | 临时目录、主会话文件、全部文件与 subagent 数 |
 | `session_create` | `workspace_id?`、`cwd?`、`agent_preset?`、`provider?`、`model?`、`effort?`、`title?`、`prompt?` | 新会话 id、预设、标题与是否已投递首条消息 |
 | `session_stop` | `session_id` | `accepted` 与会话 id |
@@ -100,7 +100,8 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 
 - `session_list` 读取 `ctx.sessionQuery.listSessions`，按工作区、目录与归档状态过滤。
 - 记录沿父链归并到主会话，同一主会话只出现一行；调用方会话被排除。
-- `query` 对折叠标题做大小写不敏感的子串匹配；标题扫描上限 200。
+- `session_id` 对会话 id 做大小写不敏感的子串匹配；命中 subagent 时列出主会话。
+- `title` 对折叠标题做大小写不敏感的子串匹配；标题扫描上限 200，按 `session_id` 过滤后的候选计算。
 - 标题由 `readTitleSnapshots` 批量折叠；单个失败被忽略，整批失败附 `note`。
 
 ### 会话日志导出

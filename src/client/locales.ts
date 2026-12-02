@@ -35,7 +35,7 @@ export const zh = {
   'config.workspace_rename.label': '重命名工作区',
   'config.workspace_rename.description': '修改工作区在侧栏显示的标题。',
   'config.session_list.label': '查找会话',
-  'config.session_list.description': '按工作区、目录或标题列出会话。',
+  'config.session_list.description': '按工作区、目录、标题或会话 id 列出会话。',
   'config.session_get.label': '读取会话日志',
   'config.session_get.description': '把会话及其 subagent 的日志复制到临时目录供 AI 阅读。',
   'config.session_create.label': '新建会话',
@@ -91,7 +91,7 @@ export const en: Record<MetaToolsKey, string> = {
   'config.workspace_rename.label': 'Rename workspaces',
   'config.workspace_rename.description': 'Change the title a workspace shows in the sidebar.',
   'config.session_list.label': 'Find sessions',
-  'config.session_list.description': 'List sessions by workspace, folder, or title.',
+  'config.session_list.description': 'List sessions by workspace, folder, title, or session id.',
   'config.session_get.label': 'Read session logs',
   'config.session_get.description':
     'Copy the logs of a session and its subagents to a temporary folder for AI to read.',
