@@ -173,12 +173,12 @@ describe('session_list', () => {
     expect(value.sessions).toHaveLength(1);
   });
 
-  it('query 大小写不敏感匹配标题并排除调用方会话', async () => {
+  it('title 大小写不敏感匹配标题并排除调用方会话', async () => {
     const { build, readTitleSnapshots } = setup({
       records: [makeRecord('s1', 3), makeRecord('s2', 2), makeRecord('s3', 1)],
       titles: { s1: 'Alpha task', s2: 'beta ALPHA', s3: 'gamma' },
     });
-    const value = (await build().execute({ query: 'ALPHA' }, execWith('s1'))) as {
+    const value = (await build().execute({ title: 'ALPHA' }, execWith('s1'))) as {
       total: number;
       sessions: Array<{ id: string }>;
     };
@@ -197,7 +197,7 @@ describe('session_list', () => {
       ],
       titles: { s1: 'main one', s2: 'Alpha main' },
     });
-    const value = (await build().execute({ query: 'alpha' }, execWith('s1'))) as {
+    const value = (await build().execute({ title: 'alpha' }, execWith('s1'))) as {
       total: number;
       sessions: Array<{ id: string }>;
     };
@@ -219,7 +219,7 @@ describe('session_list', () => {
   it('候选超过扫描上限时附说明并只扫描最新 200 个', async () => {
     const records = Array.from({ length: 201 }, (_value, index) => makeRecord(`s${index}`, index));
     const { build, readTitleSnapshots } = setup({ records, titles: {} });
-    const value = (await build().execute({ query: 'none' }, exec)) as { note?: string };
+    const value = (await build().execute({ title: 'none' }, exec)) as { note?: string };
     expect(readTitleSnapshots.mock.calls[0]?.[0]).toHaveLength(200);
     expect(value.note).toContain('scanned the newest 200 sessions');
   });
@@ -257,5 +257,75 @@ describe('session_list', () => {
     expect(text).toContain('第一 — s1');
     expect(text).toContain('D:\\a');
     expect(text).toContain('live');
+  });
+
+  it('session_id 片段大小写不敏感地匹配主会话', async () => {
+    const { build } = setup({ records: [makeRecord('ses_0F3A', 3), makeRecord('ses_77c1', 2)] });
+    const value = (await build().execute({ session_id: '0f3a' }, exec)) as {
+      total: number;
+      sessions: Array<{ id: string }>;
+    };
+    expect(value.total).toBe(1);
+    expect(value.sessions.map((session) => session.id)).toEqual(['ses_0F3A']);
+  });
+
+  it('session_id 片段命中 subagent 时列出主会话', async () => {
+    const { build } = setup({
+      records: [
+        makeRecord('root', 2),
+        makeRecord('child', 1, { parentId: 'root' }),
+        makeRecord('other', 3),
+      ],
+    });
+    const value = (await build().execute({ session_id: 'CHILD' }, exec)) as {
+      total: number;
+      sessions: Array<{ id: string }>;
+    };
+    expect(value.total).toBe(1);
+    expect(value.sessions.map((session) => session.id)).toEqual(['root']);
+  });
+
+  it('片段的空白值等同未提供', async () => {
+    const { build } = setup({
+      records: [makeRecord('s1', 1), makeRecord('s2', 2)],
+      titles: { s1: 'one', s2: 'two' },
+    });
+    const value = (await build().execute({ session_id: '   ', title: '  ' }, exec)) as {
+      total: number;
+    };
+    expect(value.total).toBe(2);
+  });
+
+  it('两个片段同时给出时取交集', async () => {
+    const { build } = setup({
+      records: [makeRecord('abc1', 3), makeRecord('abd2', 2), makeRecord('xyz3', 1)],
+      titles: { abc1: 'Login refactor', abd2: 'Login revert', xyz3: 'Login refactor' },
+    });
+    const value = (await build().execute({ session_id: 'ABC', title: 'REFACTOR' }, exec)) as {
+      total: number;
+      sessions: Array<{ id: string }>;
+    };
+    expect(value.total).toBe(1);
+    expect(value.sessions.map((session) => session.id)).toEqual(['abc1']);
+  });
+
+  it('session_id 先过滤，标题扫描只覆盖命中的会话', async () => {
+    const records = Array.from({ length: 200 }, (_value, index) =>
+      makeRecord(`bulk${index}`, index),
+    );
+    records.push(makeRecord('needle-target', 500));
+    const { build, readTitleSnapshots } = setup({ records, titles: {} });
+    const value = (await build().execute({ session_id: 'needle', title: 'x' }, exec)) as {
+      note?: string;
+    };
+    expect(readTitleSnapshots.mock.calls[0]?.[0]).toEqual(['needle-target']);
+    expect(value.note).toBeUndefined();
+  });
+
+  it('扫描上限说明提示用 session_id 收窄', async () => {
+    const records = Array.from({ length: 201 }, (_value, index) => makeRecord(`s${index}`, index));
+    const { build } = setup({ records, titles: {} });
+    const value = (await build().execute({ title: 'none' }, exec)) as { note?: string };
+    expect(value.note).toContain('session_id');
   });
 });

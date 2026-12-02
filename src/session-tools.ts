@@ -1,6 +1,6 @@
 /**
  * 会话列表工具：session_list。
- * 按工作区、目录或标题查询会话；排除调用方会话；subagent 归并到主会话。
+ * 按工作区、目录、会话 id 片段或标题片段查询会话；排除调用方会话；subagent 归并到主会话。
  */
 import { defineTool } from '@deepseek-ai/dsh-tools';
 
@@ -89,6 +89,24 @@ function groupByRoot(
   return roots;
 }
 
+/** 片段归一：裁掉前后空白并转小写；非字符串与空串都视为未提供。 */
+function needleOf(value: unknown): string {
+  return typeof value === 'string' ? value.trim().toLowerCase() : '';
+}
+
+/** id 片段命中的主会话集合；命中 subagent 时归并到它的主会话。 */
+function rootsMatchingId(
+  records: readonly SessionRecordLike[],
+  byId: ReadonlyMap<string, SessionRecordLike>,
+  needle: string,
+): Set<string> {
+  const roots = new Set<string>();
+  for (const record of records) {
+    if (record.header.id.toLowerCase().includes(needle)) roots.add(rootOf(record, byId).header.id);
+  }
+  return roots;
+}
+
 /** 批量折叠标题；整批失败变成说明文字。 */
 async function readTitles(
   sessionQuery: SessionQueryLike,
@@ -144,7 +162,7 @@ export function buildSessionTool(name: 'session_list', deps: SessionToolDeps): T
   return defineTool({
     name: 'session_list',
     description:
-      "List DSH (DeepSeek Harness) sessions newest first, with ids, titles, and working directories. Filter by workspace, working directory, or a case-insensitive substring of the title. The calling session is omitted; subagent sessions appear as their main session. Stored titles are folded from session logs, so a title read can touch each listed session's log.",
+      "List DSH (DeepSeek Harness) sessions newest first, with ids, titles, and working directories. Filter by workspace, working directory, a session id fragment, or a title fragment; both fragments match case-insensitively. The calling session is omitted; subagent sessions appear as their main session, and an id fragment that matches a subagent lists its main session. Stored titles are folded from session logs, so a title read can touch each listed session's log.",
     parameters: {
       workspace_id: {
         type: 'string',
@@ -154,7 +172,12 @@ export function buildSessionTool(name: 'session_list', deps: SessionToolDeps): T
         type: 'string',
         description: 'Only sessions whose recorded working directory equals this absolute path.',
       },
-      query: {
+      session_id: {
+        type: 'string',
+        description:
+          'Case-insensitive substring of a session id. Matches a main session or any of its subagent sessions.',
+      },
+      title: {
         type: 'string',
         description: 'Case-insensitive substring of the stored title. Omit to list every session.',
       },
@@ -164,7 +187,7 @@ export function buildSessionTool(name: 'session_list', deps: SessionToolDeps): T
       },
       titles: {
         type: 'boolean',
-        description: 'Read stored titles (default true). Always read when query is given.',
+        description: 'Read stored titles (default true). Always read when title is given.',
       },
       include_archived: {
         type: 'boolean',
@@ -212,16 +235,22 @@ export function buildSessionTool(name: 'session_list', deps: SessionToolDeps): T
       }
       candidates.sort((left, right) => right.header.createdAt - left.header.createdAt);
 
-      const query = typeof args.query === 'string' ? args.query.trim().toLowerCase() : '';
-      const wantsTitles = args.titles !== false || query !== '';
+      const idNeedle = needleOf(args.session_id);
+      if (idNeedle !== '') {
+        const matching = rootsMatchingId(all, byId, idNeedle);
+        candidates = candidates.filter((root) => matching.has(root.header.id));
+      }
+
+      const titleNeedle = needleOf(args.title);
+      const wantsTitles = args.titles !== false || titleNeedle !== '';
       let note: string | undefined;
       let titles = new Map<string, string>();
       let matched = candidates;
 
-      if (query !== '') {
+      if (titleNeedle !== '') {
         const scanned = candidates.slice(0, TITLE_SCAN_LIMIT);
         if (candidates.length > TITLE_SCAN_LIMIT) {
-          note = `Title matching scanned the newest ${TITLE_SCAN_LIMIT} sessions; add workspace_id or cwd to narrow the scan.`;
+          note = `Title matching scanned the newest ${TITLE_SCAN_LIMIT} sessions; add workspace_id, cwd, or session_id to narrow the scan.`;
         }
         const reading = await readTitles(
           sessionQuery,
@@ -233,7 +262,7 @@ export function buildSessionTool(name: 'session_list', deps: SessionToolDeps): T
           note = note === undefined ? reading.note : `${note} ${reading.note}`;
         matched = scanned.filter((root) => {
           const title = titles.get(root.header.id);
-          return title !== undefined && title.toLowerCase().includes(query);
+          return title !== undefined && title.toLowerCase().includes(titleNeedle);
         });
       } else if (wantsTitles) {
         const page = candidates.slice(0, clamp(args.limit, 20, 1, 100));

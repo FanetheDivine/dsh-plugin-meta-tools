@@ -30,7 +30,7 @@ const DESCRIPTIONS: Record<string, string> = {
   workspace_rename:
     'Change the display title of one registered DSH (DeepSeek Harness) workspace. Duplicate titles across workspaces are allowed; the directory path is unchanged.',
   session_list:
-    "List DSH (DeepSeek Harness) sessions newest first, with ids, titles, and working directories. Filter by workspace, working directory, or a case-insensitive substring of the title. The calling session is omitted; subagent sessions appear as their main session. Stored titles are folded from session logs, so a title read can touch each listed session's log.",
+    "List DSH (DeepSeek Harness) sessions newest first, with ids, titles, and working directories. Filter by workspace, working directory, a session id fragment, or a title fragment; both fragments match case-insensitively. The calling session is omitted; subagent sessions appear as their main session, and an id fragment that matches a subagent lists its main session. Stored titles are folded from session logs, so a title read can touch each listed session's log.",
   session_get:
     'Export one DSH (DeepSeek Harness) session log to a temporary directory and return the written file paths. The export contains the main session and one log per subagent session. Each file is JSONL: a header line followed by one event per line. Read the returned files to inspect the session.',
   session_create:
@@ -127,7 +127,8 @@ describe('工具契约', () => {
       type: 'string',
       description: 'Absolute path of an existing directory, for example C:\\projects\\app.',
     });
-    expect(property(tools.session_list, 'query')).toMatchObject({ type: 'string' });
+    expect(property(tools.session_list, 'session_id')).toMatchObject({ type: 'string' });
+    expect(property(tools.session_list, 'title')).toMatchObject({ type: 'string' });
     expect(property(tools.session_list, 'limit')).toMatchObject({
       type: 'integer',
       description: 'Maximum sessions to return, 1-100. Defaults to 20.',
