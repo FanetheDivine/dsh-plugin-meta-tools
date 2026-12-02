@@ -42,11 +42,11 @@
 
 **Independent Test**: `pnpm full-check` 通过，README 与 `docs/` 不再出现 `query` 参数。
 
-- [ ] T011 [P] 更新 `README.md` 的查找会话能力与标题检索限制说明
-- [ ] T012 [P] 更新 `docs/how-it-works.md` 的工具参数表与会话列表行为
-- [ ] T013 [P] 更新 `docs/known-risks.md` 的标题查询风险，参数名改为 `title`
-- [ ] T014 [P] 更新 `src/client/locales.ts` 的 `config.session_list.description` 中英文案
-- [ ] T015 更新 `CHANGELOG.md` 的最终措辞，运行 `pnpm full-check`
+- [x] T011 [P] 更新 `README.md` 的查找会话能力与标题检索限制说明
+- [x] T012 [P] 更新 `docs/how-it-works.md` 的工具参数表与会话列表行为
+- [x] T013 [P] 更新 `docs/known-risks.md` 的标题查询风险，参数名改为 `title`
+- [x] T014 [P] 更新 `src/client/locales.ts` 的 `config.session_list.description` 中英文案
+- [x] T015 更新 `CHANGELOG.md` 的最终措辞，运行 `pnpm full-check`
 
 **Commit**: `docs(028): 同步参数文档与配置页文案`
 
