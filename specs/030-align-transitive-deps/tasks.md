@@ -26,9 +26,9 @@
 
 **Commit**: `chore(030): 对齐传递依赖与 peers 版本`
 
-- [ ] T002 [US1] 更新 `pnpm-lock.yaml`：将 `@deepseek-ai/cordis-plugin-include` 与 `@deepseek-ai/cordis-plugin-group` 重新锁定至 `1.2.0`（满足 `~1.2.0`），移除 `@deepseek-ai/cosmokit@1.9.0` 统一为 `1.10.0`，保持 `package.json` 不变
-- [ ] T003 [US1] 运行 `pnpm install --frozen-lockfile`、`pnpm peers check`、`pnpm dedupe --check` 与锁文件审计，核验全部 `@deepseek-ai/*` 版本唯一且被 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude` 覆盖
-- [ ] T004 [US1] 运行 `pnpm check` 与 `pnpm full-check`，确认类型检查、lint、源码测试、构建与产物测试全部通过
+- [x] T002 [US1] 更新 `pnpm-lock.yaml`：将 `@deepseek-ai/cordis-plugin-include` 与 `@deepseek-ai/cordis-plugin-group` 重新锁定至 `1.2.0`（满足 `~1.2.0`），移除 `@deepseek-ai/cosmokit@1.9.0` 统一为 `1.10.0`，保持 `package.json` 不变
+- [x] T003 [US1] 运行 `pnpm install --frozen-lockfile`、`pnpm peers check`、`pnpm dedupe --check` 与锁文件审计，核验全部 `@deepseek-ai/*` 版本唯一且被 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude` 覆盖
+- [x] T004 [US1] 运行 `pnpm check` 与 `pnpm full-check`，确认类型检查、lint、源码测试、构建与产物测试全部通过
 
 ---
 
