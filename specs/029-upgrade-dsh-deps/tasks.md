@@ -26,9 +26,9 @@
 
 **Commit**: `chore(029): 对齐 DSH 0.3.0-rc.1 依赖清单`
 
-- [ ] T002 [P] [US1] 更新 `package.json`：`engines.node` 设为 `^24.22.3 || >=26.13.1`，全部 `@deepseek-ai/dsh-*` 设为 `0.3.0-rc.1` 并新增 `@deepseek-ai/dsh-api-settings-controller`，`cordis`/`cordis-plugin-loader`/`schemastery` 对齐 `~4.2.0`/`~1.2.0`/`~3.20.0`，`react`/`react-dom` 设为 `^19.3.1`，`@types/react`/`@types/react-dom` 设为 `~19.3.0`
-- [ ] T003 [P] [US1] 更新 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude`，列入全部直属 `@deepseek-ai/dsh-*@0.3.0-rc.1`
-- [ ] T004 [US1] 运行 `pnpm install` 同步更新 `pnpm-lock.yaml` 并验证全部依赖正常安装
+- [x] T002 [P] [US1] 更新 `package.json`：`engines.node` 设为 `^24.22.3 || >=26.13.1`，全部 `@deepseek-ai/dsh-*` 设为 `0.3.0-rc.1` 并新增 `@deepseek-ai/dsh-api-settings-controller`，`cordis`/`cordis-plugin-loader`/`schemastery` 对齐 `~4.2.0`/`~1.2.0`/`~3.20.0`，`react`/`react-dom` 设为 `^19.3.1`，`@types/react`/`@types/react-dom` 设为 `~19.3.0`
+- [x] T003 [P] [US1] 更新 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude`，列入全部直属 `@deepseek-ai/dsh-*@0.3.0-rc.1`
+- [x] T004 [US1] 运行 `pnpm install` 同步更新 `pnpm-lock.yaml` 并验证全部依赖正常安装
 
 ---
 
