@@ -6,8 +6,8 @@ import {
   IconChevronDownOutlineRegular,
   Menu,
   type MenuEntry,
-} from '@deepseek-ai/dsh-client-ui-primitives';
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots';
+} from '@deepseek-ai/dsh-client-ui-primitives/client';
+import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { NS } from './locales.ts';
 import type { PresetDefaultsInjected, PresetDefaultsState } from './preset-defaults.ts';

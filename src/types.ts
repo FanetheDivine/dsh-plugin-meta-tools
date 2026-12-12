@@ -31,7 +31,7 @@ export type ToolJsonValue =
   | ToolJsonValue[]
   | { [key: string]: ToolJsonValue };
 
-/** 工作区注册表暴露的单个工作区。字段与宿主 0.2.2-rc.5 一致。 */
+/** 工作区注册表暴露的单个工作区。字段与宿主 0.3.0-rc.1 一致。 */
 export interface WorkspaceLike {
   /** 稳定的注册 id。 */
   readonly id: string;

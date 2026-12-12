@@ -3,7 +3,7 @@ import type {
   SettingsFormPathOp,
   SettingsFormScope,
   SettingsFormScopeSnapshot,
-} from '@deepseek-ai/dsh-client-ui-primitives';
+} from '@deepseek-ai/dsh-client-ui-primitives/client';
 
 import type { Context } from '../src/types.ts';
 
@@ -238,8 +238,8 @@ export function makeClientCtx() {
         state._remoteEvents.push(event);
         return noop;
       },
-      session: {
-        modelCatalog: async () => ({
+      models: {
+        catalog: async () => ({
           ok: true,
           value: {
             default: { provider: 'deepseek', model: 'deepseek-chat' },

@@ -1,6 +1,6 @@
 // 预设选择器纯函数测试：触发文案、菜单顺序与不可用标注。
 
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots';
+import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client';
 import { describe, expect, it } from 'vitest';
 import type { NS } from '../src/client/locales.ts';
 import { zh } from '../src/client/locales.ts';

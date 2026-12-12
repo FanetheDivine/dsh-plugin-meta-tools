@@ -1,10 +1,10 @@
 // 前端入口接线测试：断言服务声明、字典与配置页槽位注册、双语文案与渲染结果。
 import type {} from '@deepseek-ai/dsh-client-locale/client';
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client';
-import type { SettingsFieldState } from '@deepseek-ai/dsh-client-ui-primitives';
+import type { SettingsFieldState } from '@deepseek-ai/dsh-client-ui-primitives/client';
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client';
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client';
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots';
+import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client';
 import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -85,6 +85,11 @@ function renderConfigPage(
     resetField: vi.fn(),
     save: vi.fn(),
     discard: vi.fn(),
+    useMobile: () => false,
+    useDocumentPortal:
+      () =>
+      ({ children }: { children?: unknown }) =>
+        children,
     modelDefaults: {},
     presetDefaults: {
       hooks: {
@@ -102,7 +107,14 @@ function renderConfigPage(
 
 describe('前端入口', () => {
   it('声明实际使用的客户端服务', () => {
-    expect(inject).toEqual(['slots', 'locale', 'configForms', 'remote', 'remote.session']);
+    expect(inject).toEqual([
+      'slots',
+      'locale',
+      'configForms',
+      'remote',
+      'remote.models',
+      'uiResponsive',
+    ]);
   });
 
   it('注册双语字典与面板配置页', () => {

@@ -8,9 +8,15 @@ import { ModelSelect } from '@deepseek-ai/dsh-client-ui-model-selection/src/clie
 import type { ModelLabelOwner } from '@deepseek-ai/dsh-client-ui-model-selection/src/client/slots.ts';
 // Type-only：拉取 plugins.row.config 与官方模型座槽位声明。
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client';
-import type { SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives';
-import { SettingsForm, Switch } from '@deepseek-ai/dsh-client-ui-primitives';
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots';
+import type { SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives/client';
+import { SettingsForm, Switch } from '@deepseek-ai/dsh-client-ui-primitives/client';
+import type {} from '@deepseek-ai/dsh-client-ui-renderer/client';
+import type {} from '@deepseek-ai/dsh-client-ui-responsive/client';
+import type {
+  InjectFace,
+  PropsLocale,
+  PropsRuntime,
+} from '@deepseek-ai/dsh-client-ui-slots/client';
 import type { ComponentProps, CSSProperties } from 'react';
 
 import { TOOL_CONFIG_KEYS, TOOL_GROUPS, type ToolGroup, type ToolName } from '../constants.ts';
@@ -106,6 +112,8 @@ export function ConfigPage(props: ConfigPageProps) {
               {...props.modelDefaults}
               locked={disabled}
               available={state.available}
+              useMobile={props.useMobile}
+              useDocumentPortal={props.useDocumentPortal}
               renderSlot={renderModelSlot}
             />
           </div>
