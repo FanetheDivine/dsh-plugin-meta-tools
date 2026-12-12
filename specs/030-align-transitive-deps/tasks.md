@@ -40,11 +40,11 @@
 
 **Commit**: `docs(030): 固化传递 peers 升级校验规范`
 
-- [ ] T005 [P] [US2] 修订 `.specify/memory/constitution.md`：按 `speckit-constitution` 规范将版本由 `2.0.1` 递增至 `2.1.0`，在原则 I 补充升级 DSH 依赖时 MUST 一并更新并校验 `pnpm-lock.yaml` 传递依赖与传递 `peerDependencies` 的硬约束，并移除临时 Sync Impact Report 或按仓库约定保留历史记录
-- [ ] T006 [P] [US2] 更新 `docs/known-risks.md` 的 `## 宿主版本` 小节，补充仅修改 `package.json` 运行 `pnpm install` 时可能遗留旧版传递 `peerDependencies` 的风险，并链接至宪章原则 I
-- [ ] T007 [P] [US2] 更新 `docs/development.md`，补充升级宿主依赖后核验传递 `peerDependencies` 与锁文件一致性的操作命令（`pnpm peers check` 等），并链接至宪章原则 I
-- [ ] T008 [P] [US2] 更新 `CHANGELOG.md`，追加本分支传递依赖对齐与升级规范完善的变更条目
-- [ ] T009 [US2] 在 `specs/030-align-transitive-deps/tasks.md` 标记已完成任务并运行 `pnpm format && pnpm check`、`pnpm full-check` 与 `pnpm peers check` 完成最终门禁验证
+- [x] T005 [P] [US2] 修订 `.specify/memory/constitution.md`：按 `speckit-constitution` 规范将版本由 `2.0.1` 递增至 `2.1.0`，在原则 I 补充升级 DSH 依赖时 MUST 一并更新并校验 `pnpm-lock.yaml` 传递依赖与传递 `peerDependencies` 的硬约束，并移除临时 Sync Impact Report 或按仓库约定保留历史记录
+- [x] T006 [P] [US2] 更新 `docs/known-risks.md` 的 `## 宿主版本` 小节，补充仅修改 `package.json` 运行 `pnpm install` 时可能遗留旧版传递 `peerDependencies` 的风险，并链接至宪章原则 I
+- [x] T007 [P] [US2] 更新 `docs/development.md`，补充升级宿主依赖后核验传递 `peerDependencies` 与锁文件一致性的操作命令（`pnpm peers check` 等），并链接至宪章原则 I
+- [x] T008 [P] [US2] 更新 `CHANGELOG.md`，追加本分支传递依赖对齐与升级规范完善的变更条目
+- [x] T009 [US2] 在 `specs/030-align-transitive-deps/tasks.md` 标记已完成任务并运行 `pnpm format && pnpm check`、`pnpm full-check` 与 `pnpm peers check` 完成最终门禁验证
 
 ---
 

@@ -80,6 +80,14 @@ dsh plugin add dsh-plugin-meta-tools
 
 代码质量门禁是 `pnpm full-check`；`pnpm check`、`test:code` 与 `test:dist` 用于局部验证。
 
+### 升级依赖校验
+
+升级宿主依赖后依次运行以下命令，规则见[宪章](../.specify/memory/constitution.md)原则 I：
+
+1. `pnpm peers check`：校验 `pnpm-lock.yaml` 中全部 `peerDependencies` 是否满足。
+2. `pnpm dedupe --check`：检查锁文件中是否存在可收敛的重复旧版本。
+3. 核对 `pnpm-lock.yaml` 中的 `@deepseek-ai/*` 条目，确认版本唯一并已列入 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude`。
+
 ## CI
 
 `.github/workflows/ci.yml` 有两个 job：

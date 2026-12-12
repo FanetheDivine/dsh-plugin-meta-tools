@@ -6,7 +6,8 @@
 - 插件依赖的版本应与运行它的 DSH 版本一致；当前固定为 0.3.0-rc.1。
 - `sessionController`、`workspaceRegistry` 与预设注册表接口按 0.3.0-rc.1 实现，升级宿主后需要重新运行 `pnpm check` 与实机验证。
 - `@deepseek-ai/dsh-*` 依赖未列入 `minimumReleaseAgeExclude` 时，`pnpm install` 失败。
-- 版本与列入规则见[宪章](../.specify/memory/constitution.md)原则 I。
+- 仅更新 `package.json` 并运行 `pnpm install` 时，`pnpm-lock.yaml` 可能保留旧版传递 `peerDependencies` 并引发子依赖多版本并存。
+- 版本、传递依赖校验与列入规则见[宪章](../.specify/memory/constitution.md)原则 I。
 
 ## 共享宿主实例
 
