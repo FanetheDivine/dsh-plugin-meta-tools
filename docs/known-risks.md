@@ -3,8 +3,8 @@
 ## 宿主版本
 
 - `@deepseek-ai/dsh-*` 处于 rc 阶段，接口可能在版本间变化。
-- 插件依赖的版本应与运行它的 DSH 版本一致；当前固定为 0.2.2-rc.5。
-- `sessionController`、`workspaceRegistry` 与预设注册表接口按 0.2.2-rc.5 实现，升级宿主后需要重新运行 `pnpm check` 与实机验证。
+- 插件依赖的版本应与运行它的 DSH 版本一致；当前固定为 0.3.0-rc.1。
+- `sessionController`、`workspaceRegistry` 与预设注册表接口按 0.3.0-rc.1 实现，升级宿主后需要重新运行 `pnpm check` 与实机验证。
 - `@deepseek-ai/dsh-*` 依赖未列入 `minimumReleaseAgeExclude` 时，`pnpm install` 失败。
 - 版本与列入规则见[宪章](../.specify/memory/constitution.md)原则 I。
 

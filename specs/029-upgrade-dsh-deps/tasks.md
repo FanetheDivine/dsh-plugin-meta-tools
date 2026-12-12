@@ -61,9 +61,9 @@
 
 **Commit**: `docs(029): 同步文档并记录 0.3.0-rc.1 实机测试报告`
 
-- [ ] T015 [P] [US3] 更新 `docs/development.md` 的 Node.js 版本要求与 `docs/known-risks.md` 的当前宿主版本说明
-- [ ] T016 [US3] 串行执行基于 `@deepseek-ai/dsh@0.3.0-rc.1` 的实机测试（环境搭建、后端装载/工具/热更新、Playwright 浏览器配置页/热更新、清理测试 profile 与进程），输出报告至 `specs/029-upgrade-dsh-deps/rdt-report.md`
-- [ ] T017 [US3] 复核 `CHANGELOG.md` 措辞并运行 `pnpm format && pnpm full-check` 确保最终门禁通过
+- [x] T015 [P] [US3] 更新 `docs/development.md` 的 Node.js 版本要求与 `docs/known-risks.md` 的当前宿主版本说明
+- [x] T016 [US3] 串行执行基于 `@deepseek-ai/dsh@0.3.0-rc.1` 的实机测试（环境搭建、后端装载/工具/热更新、Playwright 浏览器配置页/热更新、清理测试 profile 与进程），输出报告至 `specs/029-upgrade-dsh-deps/rdt-report.md`
+- [x] T017 [US3] 复核 `CHANGELOG.md` 措辞并运行 `pnpm format && pnpm full-check` 确保最终门禁通过
 
 ---
 
