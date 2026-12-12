@@ -6,12 +6,12 @@ import { createElement, Fragment } from 'react';
  * 与 dsh-client-store；vitest 能处理源码里的 CSS Module。
  */
 
-export { Switch } from '@deepseek-ai/dsh-client-ui-primitives/src/Switch.tsx';
-export type { SettingsFieldProps } from '@deepseek-ai/dsh-client-ui-primitives/src/settings-form/fields.tsx';
+export { Switch } from '@deepseek-ai/dsh-client-ui-primitives/src/client/Switch.tsx';
+export type { SettingsFieldProps } from '@deepseek-ai/dsh-client-ui-primitives/src/client/settings-form/fields.tsx';
 export {
   SettingsSecretField,
   SettingsValueField,
-} from '@deepseek-ai/dsh-client-ui-primitives/src/settings-form/fields.tsx';
+} from '@deepseek-ai/dsh-client-ui-primitives/src/client/settings-form/fields.tsx';
 export type {
   SettingsFieldSpec,
   SettingsFieldState,
@@ -22,17 +22,17 @@ export type {
   SettingsFormScopeSnapshot,
   SettingsFormShell,
   SettingsSecretSpec,
-} from '@deepseek-ai/dsh-client-ui-primitives/src/settings-form/form-model.ts';
+} from '@deepseek-ai/dsh-client-ui-primitives/src/client/settings-form/form-model.ts';
 export {
   SettingsFormModel,
   settingsNumberField,
   settingsTextField,
-} from '@deepseek-ai/dsh-client-ui-primitives/src/settings-form/form-model.ts';
+} from '@deepseek-ai/dsh-client-ui-primitives/src/client/settings-form/form-model.ts';
 export type {
   SettingsFormLabels,
   SettingsFormProps,
-} from '@deepseek-ai/dsh-client-ui-primitives/src/settings-form/SettingsForm.tsx';
-export { SettingsForm } from '@deepseek-ai/dsh-client-ui-primitives/src/settings-form/SettingsForm.tsx';
+} from '@deepseek-ai/dsh-client-ui-primitives/src/client/settings-form/SettingsForm.tsx';
+export { SettingsForm } from '@deepseek-ai/dsh-client-ui-primitives/src/client/settings-form/SettingsForm.tsx';
 
 /** 精简的 Menu 桩：渲染 anchor，打开时平铺菜单项，供配置页静态渲染断言。 */
 export interface MenuEntry {

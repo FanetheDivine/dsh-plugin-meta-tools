@@ -120,7 +120,12 @@ describe('前端产物（dist/client.js）', () => {
           },
         };
       }
-      if (id === '@deepseek-ai/dsh-client-ui-primitives') return primitivesStub;
+      if (
+        id === '@deepseek-ai/dsh-client-ui-primitives' ||
+        id === '@deepseek-ai/dsh-client-ui-primitives/client'
+      ) {
+        return primitivesStub;
+      }
       if (id === 'react/jsx-runtime') {
         return { Fragment: 'Fragment', jsx: jsxStub, jsxs: jsxStub };
       }
@@ -131,7 +136,8 @@ describe('前端产物（dist/client.js）', () => {
       'locale',
       'configForms',
       'remote',
-      'remote.session',
+      'remote.models',
+      'uiResponsive',
     ]);
 
     if (exported === undefined) throw new Error('产物工厂没有返回导出对象');

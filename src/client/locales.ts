@@ -125,7 +125,7 @@ export const en: Record<MetaToolsKey, string> = {
   'config.saving': 'Saving…',
 };
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** 本插件前端文案，键集取自中文字典。 */
     'dsh-plugin-meta-tools': MetaToolsKey;

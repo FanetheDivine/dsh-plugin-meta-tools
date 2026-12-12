@@ -8,7 +8,7 @@ import { makeClientCtx, makeConfigFormScope } from './helpers.ts';
 /** 构造配置页表单与默认模型目录。 */
 function setup(error = false) {
   const ctx = makeClientCtx();
-  const modelCatalog = vi.spyOn(ctx.remote.session, 'modelCatalog');
+  const modelCatalog = vi.spyOn(ctx.remote.models, 'catalog');
   if (error) modelCatalog.mockRejectedValue(new Error('catalog offline'));
   else
     modelCatalog.mockResolvedValue({
@@ -22,7 +22,6 @@ function setup(error = false) {
             name: 'DeepSeek',
             models: [
               {
-                provider: 'deepseek',
                 id: 'deepseek-chat',
                 name: 'DeepSeek Chat',
                 reasoning: {

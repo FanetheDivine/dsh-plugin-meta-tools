@@ -40,16 +40,16 @@
 
 **Commit**: `fix(029): 适配 0.3.0-rc.1 客户端接口与测试`
 
-- [ ] T005 [P] [US2] 更新 `tsdown.config.ts` 的 `PLATFORM_MODULES` 对齐 `@deepseek-ai/dsh-client-web@0.3.0-rc.1`，并将动态平台包 `/client` 子路径保持 external
-- [ ] T006 [P] [US2] 更新 `vitest.config.ts` 的别名配置，同时覆盖 `@deepseek-ai/dsh-client-ui-primitives` 与 `@deepseek-ai/dsh-client-ui-primitives/client`
-- [ ] T007 [P] [US2] 更新 `src/types.ts` 中宿主版本注释为 `0.3.0-rc.1`
-- [ ] T008 [P] [US2] 更新 `src/client/index.ts` 的 `inject` 为 `['slots', 'locale', 'configForms', 'remote', 'remote.models']`
-- [ ] T009 [P] [US2] 更新 `src/client/model-defaults.ts`，从 `@deepseek-ai/dsh-api-settings-controller/types` 导入 `ModelCatalogModel`
-- [ ] T010 [P] [US2] 更新 `src/client/locales.ts`、`src/client/config-form.ts` 与 `src/client/preset-select.tsx`，统一使用 `/client` 子路径导入与模块扩展
-- [ ] T011 [P] [US2] 更新 `src/client/config-page.tsx`，统一 `/client` 导入并向 `<ModelSelect />` 透传 `useMobile` 与 `useDocumentPortal`
-- [ ] T012 [P] [US2] 更新 `tests/support/primitives.ts` 中 `@deepseek-ai/dsh-client-ui-primitives/src/*` 为 `@deepseek-ai/dsh-client-ui-primitives/src/client/*`
-- [ ] T013 [P] [US2] 更新 `tests/helpers.ts`、`tests/model-defaults.test.ts`、`tests/client.test.ts` 与 `tests/client-bundle.test.ts`，对齐 `remote.models.catalog`、`inject` 断言、`ModelSelect` 标准 props 与 `/client` 模块桩
-- [ ] T014 [US2] 运行 `pnpm format && pnpm full-check` 修复并验证全部静态检查、源码测试、构建与产物测试通过
+- [x] T005 [P] [US2] 更新 `tsdown.config.ts` 的 `PLATFORM_MODULES` 对齐 `@deepseek-ai/dsh-client-web@0.3.0-rc.1`，并将动态平台包 `/client` 子路径保持 external
+- [x] T006 [P] [US2] 更新 `vitest.config.ts` 的别名配置，同时覆盖 `@deepseek-ai/dsh-client-ui-primitives` 与 `@deepseek-ai/dsh-client-ui-primitives/client`
+- [x] T007 [P] [US2] 更新 `src/types.ts` 中宿主版本注释为 `0.3.0-rc.1`
+- [x] T008 [P] [US2] 更新 `src/client/index.ts` 的 `inject` 为 `['slots', 'locale', 'configForms', 'remote', 'remote.models', 'uiResponsive']`
+- [x] T009 [P] [US2] 更新 `src/client/model-defaults.ts`，从 `@deepseek-ai/dsh-api-settings-controller/types` 导入 `ModelCatalogModel`
+- [x] T010 [P] [US2] 更新 `src/client/locales.ts`、`src/client/config-form.ts` 与 `src/client/preset-select.tsx`，统一使用 `/client` 子路径导入与模块扩展
+- [x] T011 [P] [US2] 更新 `src/client/config-page.tsx`，统一 `/client` 导入并向 `<ModelSelect />` 透传 `useMobile` 与 `useDocumentPortal`
+- [x] T012 [P] [US2] 更新 `tests/support/primitives.ts` 中 `@deepseek-ai/dsh-client-ui-primitives/src/*` 为 `@deepseek-ai/dsh-client-ui-primitives/src/client/*`
+- [x] T013 [P] [US2] 更新 `tests/helpers.ts`、`tests/model-defaults.test.ts`、`tests/client.test.ts` 与 `tests/client-bundle.test.ts`，对齐 `remote.models.catalog`、`inject` 断言、`ModelSelect` 标准 props 与 `/client` 模块桩
+- [x] T014 [US2] 运行 `pnpm format && pnpm full-check` 修复并验证全部静态检查、源码测试、构建与产物测试通过
 
 ---
 

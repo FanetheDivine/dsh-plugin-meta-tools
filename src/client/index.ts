@@ -8,6 +8,7 @@ import type {} from '@deepseek-ai/dsh-client-locale/client';
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client';
 // Type-only：拉取 ctx.slots 服务。
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client';
+import type {} from '@deepseek-ai/dsh-client-ui-responsive/client';
 // Type-only：拉取 ctx.configForms 服务。
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client';
 import { type ConfigFields, PluginConfigForm, ROW_ID, ROW_KEY } from './config-form.ts';
@@ -17,7 +18,7 @@ import { ModelDefaults } from './model-defaults.ts';
 import { PresetDefaults, type PresetRemoteLike } from './preset-defaults.ts';
 
 /** 需要宿主注入的客户端服务。 */
-export const inject = ['slots', 'locale', 'configForms', 'remote', 'remote.session'];
+export const inject = ['slots', 'locale', 'configForms', 'remote', 'remote.models', 'uiResponsive'];
 
 /** 插件在前端启用时调用：注册字典与面板配置页。 */
 export function apply(ctx: Context): void {
