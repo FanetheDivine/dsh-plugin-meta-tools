@@ -22,10 +22,10 @@
 
 ## Phase 3: skill 与 AGENTS 同步（US2、US3）
 
-- [ ] T009 同步 `.dsh/skills/` 下现有 11 个 `speckit-*/SKILL.md` 为模板当前内容，删除 hook 段与上游脚本调用，front matter 的 `author` 改为 `dsh-plugin-meta-tools`
-- [ ] T010 新增 `.dsh/skills/speckit-intake/SKILL.md`，内容与模板一致，`author` 为 `dsh-plugin-meta-tools`
-- [ ] T011 更新 `AGENTS.md`：同步主工作区约束、主流程表（步骤 1 为 `speckit-worktree-create`，末行为 `speckit-intake`）、issue 说明、提交规则与文档索引，保留本项目说明
-- [ ] T012 运行 `pnpm format && pnpm check`，提交 Phase 3
+- [x] T009 同步 `.dsh/skills/` 下现有 11 个 `speckit-*/SKILL.md` 为模板当前内容，删除 hook 段与上游脚本调用，front matter 的 `author` 改为 `dsh-plugin-meta-tools`
+- [x] T010 新增 `.dsh/skills/speckit-intake/SKILL.md`，内容与模板一致，`author` 为 `dsh-plugin-meta-tools`
+- [x] T011 更新 `AGENTS.md`：同步主工作区约束、主流程表（步骤 1 为 `speckit-worktree-create`，末行为 `speckit-intake`）、issue 说明、提交规则与文档索引，保留本项目说明
+- [x] T012 运行 `pnpm format && pnpm check`，提交 Phase 3
 
 ## Phase 4: 文档、变更记录与收尾验收（US4）
 
