@@ -16,9 +16,9 @@
 
 ## Phase 2: 前端 UI 风格原则（US1）
 
-- [ ] T006 更新 `.specify/constitution.md`：新增原则 `VI. 前端 UI 风格`，版本升至 `2.2.0`，更新 `Last Amended` 与 Sync Impact Report，保留既有原则与修订记录
-- [ ] T007 在 `docs/development.md` 的「前端构建」小节追加指向宪章原则 VI 的单行链接
-- [ ] T008 运行 `pnpm format && pnpm check`，提交 Phase 2
+- [x] T006 更新 `.specify/constitution.md`：新增原则 `VI. 前端 UI 风格`，版本升至 `2.2.0`，更新 `Last Amended` 与 Sync Impact Report，保留既有原则与修订记录
+- [x] T007 在 `docs/development.md` 的「前端构建」小节追加指向宪章原则 VI 的单行链接
+- [x] T008 运行 `pnpm format && pnpm check`，提交 Phase 2
 
 ## Phase 3: skill 与 AGENTS 同步（US2、US3）
 

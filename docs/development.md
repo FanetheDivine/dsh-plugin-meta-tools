@@ -55,6 +55,7 @@ dsh plugin add dsh-plugin-meta-tools
 - 浏览器组用 banner/footer/intro 包成 `window.__ModuleLoader__.load({ id, factory })` 闭包工厂。
 - `PLATFORM_MODULES` 列出宿主冻结模块表提供的模块，构建时保持 external。
 - 类型声明由 `tsc -p tsconfig.build.json` 生成到 `dist/`。
+- 前端 UI 风格与组件复用约束见[宪章](../.specify/constitution.md)原则 VI。
 
 ## 前端 UI 链接
 
