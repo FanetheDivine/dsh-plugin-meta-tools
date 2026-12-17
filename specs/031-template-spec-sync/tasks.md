@@ -8,11 +8,11 @@
 
 ## Phase 1: `.specify/` 打薄、脚本与测试
 
-- [ ] T001 用 `git mv` 移动 `.specify/memory/constitution.md` → `.specify/constitution.md`、`.specify/extensions/worktree/worktree-config.yml` → `.specify/worktree-config.yml`、`.specify/extensions/worktree/scripts/bash/*.sh` → `.specify/scripts/`，并用模板当前版本覆盖脚本与配置
-- [ ] T002 删除 `.specify/.gitignore`、`extensions.yml`、`extensions/`、`init-options.json`、`integration.json`、`integrations/`、`scripts/bash/`、`workflows/` 与 `memory/` 剩余文件
-- [ ] T003 [P] 用模板当前版本覆盖 `tests/worktree-extension.test.ts` 与 `tests/sync-main.test.ts`
-- [ ] T004 [P] 更新 `.gitignore`，删除 `.specify/extensions/*/.specify-dev/` 条目
-- [ ] T005 运行 `pnpm format && pnpm check`，确认脚本测试通过并提交 Phase 1
+- [x] T001 用 `git mv` 移动 `.specify/memory/constitution.md` → `.specify/constitution.md`、`.specify/extensions/worktree/worktree-config.yml` → `.specify/worktree-config.yml`、`.specify/extensions/worktree/scripts/bash/*.sh` → `.specify/scripts/`，并用模板当前版本覆盖脚本与配置
+- [x] T002 删除 `.specify/.gitignore`、`extensions.yml`、`extensions/`、`init-options.json`、`integration.json`、`integrations/`、`scripts/bash/`、`workflows/` 与 `memory/` 剩余文件
+- [x] T003 [P] 用模板当前版本覆盖 `tests/worktree-extension.test.ts` 与 `tests/sync-main.test.ts`
+- [x] T004 [P] 更新 `.gitignore`，删除 `.specify/extensions/*/.specify-dev/` 条目
+- [x] T005 运行 `pnpm format && pnpm check`，确认脚本测试通过并提交 Phase 1
 
 ## Phase 2: 前端 UI 风格原则（US1）
 
