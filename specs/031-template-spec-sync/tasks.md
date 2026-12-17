@@ -29,10 +29,10 @@
 
 ## Phase 4: 文档、变更记录与收尾验收（US4）
 
-- [ ] T013 更新 `docs/development.md`：宪章链接、Spec Kit 流程表、维护 Spec Kit 流程、维护 worktree 脚本与文件地图
-- [ ] T014 [P] 更新 `docs/how-it-works.md` 与 `docs/known-risks.md` 的宪章链接
-- [ ] T015 [P] 更新 `CHANGELOG.md` 记录本次同步
-- [ ] T016 运行 `pnpm format && pnpm full-check`，按 `quickstart.md` 逐项核对并提交 Phase 4
+- [x] T013 更新 `docs/development.md`：宪章链接、Spec Kit 流程表、维护 Spec Kit 流程、维护 worktree 脚本与文件地图
+- [x] T014 [P] 更新 `docs/how-it-works.md` 与 `docs/known-risks.md` 的宪章链接
+- [x] T015 [P] 更新 `CHANGELOG.md` 记录本次同步
+- [x] T016 运行 `pnpm format && pnpm full-check`，按 `quickstart.md` 逐项核对并提交 Phase 4
 
 ## Dependencies
 
