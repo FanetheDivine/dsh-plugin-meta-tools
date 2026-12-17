@@ -179,7 +179,7 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 | 宿主提供 | `devDependencies` | 由 `tsdown.config.ts` 的 `neverBundle` 保持 external |
 | 插件自备 | `dependencies` | 列入 `tsdown.config.ts` 的 `alwaysBundle`，打进 `dist`，由 `tests/package-pack.test.ts` 回归发布内容 |
 
-宿主依赖的版本规则见[宪章](../.specify/memory/constitution.md)原则 I。
+宿主依赖的版本规则见[宪章](../.specify/constitution.md)原则 I。
 
 ## 打包
 
