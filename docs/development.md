@@ -125,6 +125,7 @@ dsh plugin add dsh-plugin-meta-tools
 | `tests/release-archive.test.mjs` | CHANGELOG 归档计划 |
 | `tests/worktree-extension.test.ts` | worktree 脚本的创建、占号、改号、编号校验、复用、放弃清理与交付清理 |
 | `tests/sync-main.test.ts` | 主工作区 `main` 快进到 `origin/main`；`--prepare` 整理其他分支、未提交变更、未推送提交与 detached HEAD |
+| `tests/gui-up.test.ts` | 实机测试 `gui-up.sh` 的端口选择、占用回退、实际端口导出与失败退出 |
 | `tests/helpers.ts` | 模拟宿主与客户端 `ctx`，记录注册、事件、服务与日志 |
 | `tests/support/primitives.ts` | 把平台组件包解析到源码，避开已发布产物内联的依赖 |
 | `tests/support/dist-freshness.ts` | 产物新鲜度检查，产物缺失或过期时提示运行 `pnpm build` |

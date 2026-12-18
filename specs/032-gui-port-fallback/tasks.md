@@ -37,9 +37,9 @@ description: "Task list for 032-gui-port-fallback implementation"
 
 **Independent Test**: 审读 `.dsh/skills/real-device-test/SKILL.md`、`.dsh/skills/real-device-test/references/pitfalls.md` 与 `docs/development.md`，确认端口说明、测试列表与实际脚本一致，且 `pnpm full-check` 通过。
 
-- [ ] T004 [P] 更新 `.dsh/skills/real-device-test/SKILL.md` 与 `.dsh/skills/real-device-test/references/pitfalls.md`：环境变量表 `RDT_GUI_PORT` 说明改为期望端口与占用回退，实际端口以导出值为准；阶段 3 说明占用时使用系统分配端口；阶段 2 迭代与阶段 5 清理按导出的 `$RDT_GUI_PORT` 定位 GUI 进程号（保留 `src/client/locales.ts` 热更新步骤）；同步 `pitfalls.md` 第 14 行的占用处理说明
-- [ ] T005 [P] 更新 `docs/development.md` 测试表补充 `tests/gui-up.test.ts`，并在 `CHANGELOG.md` 补充本次变更条目
-- [ ] T006 运行 `pnpm format && pnpm full-check`，确认代码检查、构建与产物测试全部通过
+- [X] T004 [P] 更新 `.dsh/skills/real-device-test/SKILL.md` 与 `.dsh/skills/real-device-test/references/pitfalls.md`：环境变量表 `RDT_GUI_PORT` 说明改为期望端口与占用回退，实际端口以导出值为准；阶段 3 说明占用时使用系统分配端口；阶段 2 迭代与阶段 5 清理按导出的 `$RDT_GUI_PORT` 定位 GUI 进程号（保留 `src/client/locales.ts` 热更新步骤）；同步 `pitfalls.md` 第 14 行的占用处理说明
+- [X] T005 [P] 更新 `docs/development.md` 测试表补充 `tests/gui-up.test.ts`，并在 `CHANGELOG.md` 补充本次变更条目
+- [X] T006 运行 `pnpm format && pnpm full-check`，确认代码检查、构建与产物测试全部通过
 
 **Checkpoint**: 文档与脚本一致，全量门禁通过；本阶段形成 1 个实施 commit。
 
