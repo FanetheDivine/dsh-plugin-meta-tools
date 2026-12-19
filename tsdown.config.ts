@@ -24,6 +24,14 @@ const PLATFORM_MODULES = [
 /** 浏览器产物注册 id，必须与 package.json 的 name 一致。 */
 const CLIENT_ID = 'dsh-plugin-meta-tools';
 
+/** 宿主入口清单：键名对应 `dist/<name>.mjs`，值为源码路径。 */
+export const HOST_ENTRIES = {
+  index: 'src/index.ts',
+} as const satisfies Record<string, string>;
+
+/** 全部浏览器构建产物文件名。 */
+export const CLIENT_BUNDLE_FILES: readonly string[] = ['client.js'];
+
 /** 官方选择器样式注入到浏览器产物，避免额外的 CSS 文件。 */
 function inlineClientCss(): void {
   const cssFile = path.resolve('dist/client.css');
@@ -52,7 +60,7 @@ function inlineClientCss(): void {
 export default defineConfig([
   {
     name: 'dsh-plugin-meta-tools/host',
-    entry: ['src/index.ts'],
+    entry: { ...HOST_ENTRIES },
     outDir: 'dist',
     format: ['esm'],
     platform: 'node',
