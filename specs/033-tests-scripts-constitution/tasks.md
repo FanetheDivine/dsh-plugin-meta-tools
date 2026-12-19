@@ -80,11 +80,11 @@
 
 **Independent Test**: 逐文件核查宪章、模板、技能与文档无冲突、无失效路径/包名引用且遵守单一文档归属。
 
-- [ ] T022 [US4] 升级 `.specify/constitution.md` 至 v3.0.0：重构原则 II 为五项测试原则；升级原则 IV 交付门禁为 `pnpm format && pnpm run full-check`；新增原则 VII「脚本输出克制」；在 Governance 增加「Spec 阶段门禁」表；按 `AGENTS.md` 写作规范润色并保留本项目名称 `dsh-plugin-meta-tools`
-- [ ] T023 [P] [US4] 更新 `.specify/templates/tasks-template.md` 与 `.dsh/skills/speckit-tasks/SKILL.md`：移除 `Tests are OPTIONAL` 与按需写测试冲突表述
-- [ ] T024 [P] [US4] 更新 `.dsh/skills/speckit-worktree-finish/SKILL.md` 与 `.dsh/skills/release/SKILL.md`：交付门禁引用宪章原则 II 与 IV（`pnpm format && pnpm run full-check`），CI/合并/发版等待改调 `.specify/scripts/wait-pr-checks.sh`、`wait-pr-merge.sh` 与 `wait-ci-run.sh`，将 `release/SKILL.md` 包名修正为 `dsh-plugin-meta-tools`
-- [ ] T025 [P] [US4] 更新 `.dsh/skills/real-device-test/SKILL.md`、`.dsh/skills/real-device-test/references/cases.md` 与 `.dsh/skills/real-device-test/references/pitfalls.md`：同步四重隔离约束、`--export`、`gui-down.sh` 与元工具实机用例/排障说明
-- [ ] T026 [P] [US4] 更新 `docs/development.md`、`docs/i18n.md` 与 `docs/known-risks.md`：清除已删测试文件与旧实机路径引用，同步当前测试文件清单、命令与轮询脚本清单、文件地图与隔离实机风险说明
+- [X] T022 [US4] 升级 `.specify/constitution.md` 至 v3.0.0：重构原则 II 为五项测试原则；升级原则 IV 交付门禁为 `pnpm format && pnpm run full-check`；新增原则 VII「脚本输出克制」；在 Governance 增加「Spec 阶段门禁」表；按 `AGENTS.md` 写作规范润色并保留本项目名称 `dsh-plugin-meta-tools`
+- [X] T023 [P] [US4] 更新 `.specify/templates/tasks-template.md` 与 `.dsh/skills/speckit-tasks/SKILL.md`：移除 `Tests are OPTIONAL` 与按需写测试冲突表述
+- [X] T024 [P] [US4] 更新 `.dsh/skills/speckit-worktree-finish/SKILL.md` 与 `.dsh/skills/release/SKILL.md`：交付门禁引用宪章原则 II 与 IV（`pnpm format && pnpm run full-check`），CI/合并/发版等待改调 `.specify/scripts/wait-pr-checks.sh`、`wait-pr-merge.sh` 与 `wait-ci-run.sh`，将 `release/SKILL.md` 包名修正为 `dsh-plugin-meta-tools`
+- [X] T025 [P] [US4] 更新 `.dsh/skills/real-device-test/SKILL.md`、`.dsh/skills/real-device-test/references/cases.md` 与 `.dsh/skills/real-device-test/references/pitfalls.md`：同步四重隔离约束、`--export`、`gui-down.sh` 与元工具实机用例/排障说明
+- [X] T026 [P] [US4] 更新 `docs/development.md`、`docs/i18n.md` 与 `docs/known-risks.md`：清除已删测试文件与旧实机路径引用，同步当前测试文件清单、命令与轮询脚本清单、文件地图与隔离实机风险说明
 
 **Checkpoint**: 治理文档、技能与开发文档口径一致、零失效引用。
 
