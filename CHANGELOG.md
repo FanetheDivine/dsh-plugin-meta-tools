@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- 迁移模板测试与脚本优化：清理非插件脚本、静态文案与前端伪渲染测试，引入 `yaml` 依赖版本校验、全量工具无损 JSON 校验与基于 `tsdown.config.ts`/`package.json` 单一事实源的产物发布防线；新增非 TTY 克制输出轮询脚本 `wait-pr-checks.sh`、`wait-pr-merge.sh`、`wait-ci-run.sh`，修复 `release` 脚本执行顺序。
+- 重构实机测试为四重隔离并适配元工具：独立同版本 `@deepseek-ai/dsh` 宿主缓存、独立 `DSH_HOME`、独立 profile 与独立 `test-workspace`，新增 `gui-down.sh` 精确停止 GUI 进程，端到端覆盖元工具装载、开关热重载、真实宿主服务链路、配置页 14 个开关保存与浏览器控制台零报错。
+- 升级项目宪章至 v3.0.0（五项测试原则、交付门禁升级为 `full-check`、新增原则 VII「脚本输出克制」、补充 Governance Spec 阶段门禁表），同步更新模板、技能与 `docs/`。
+
 - 实机测试 `gui-up.sh` 在期望端口被占用时改由系统分配空闲端口并从启动日志导出实际端口为 `RDT_GUI_PORT`，占用进程保持运行；新增 `tests/gui-up.test.ts`，同步 `real-device-test` skill 的端口说明与 `pitfalls.md`。
 - 宪章升级至 v2.2.0：新增原则 VI（前端 UI 风格），要求涉及前端 UI 的变更符合 DSH 原生视觉与交互风格，优先在原有组件上微调并引用 DSH 自带前端组件与 CSS，偏离时在 Complexity Tracking 记录；`docs/development.md` 的「前端构建」增加原则 VI 链接。
 - 精简 `.specify/`：只保留宪章、5 个产物模板、6 个 worktree 脚本与 `worktree-config.yml`，布局改为 `constitution.md`、`worktree-config.yml`、`templates/`、`scripts/`；删除 hook 配置、上游 bash 脚本、integration 清单、workflow 与 `init-options.json`。

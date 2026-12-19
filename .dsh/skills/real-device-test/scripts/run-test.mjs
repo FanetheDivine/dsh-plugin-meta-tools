@@ -266,9 +266,10 @@ try {
   await check(
     'B4 真实宿主服务链路：list_models、list_presets、session_create、session_get 与 session_archive',
     async () => {
+      const caller = await create('rdt-host-caller');
       const exec = {
         signal: new AbortController().signal,
-        agent: { session: { id: 'rdt-host-caller' } },
+        agent: caller,
       };
       const modelsResult = await app.tools.get('list_models').execute({}, exec);
       assert(
@@ -292,7 +293,7 @@ try {
       const exported = await app.tools
         .get('session_get')
         .execute({ session_id: created.sessionId }, exec);
-      assert(existsSync(exported.mainFile), `导出的主会话日志不存在：${exported.mainFile}`);
+      assert(existsSync(exported.main), `导出的主会话日志不存在：${exported.main}`);
       rmSync(exported.directory, { recursive: true, force: true });
 
       const archived = await app.tools

@@ -94,9 +94,9 @@
 
 **Purpose**: 补充 `CHANGELOG.md`，执行全量门禁、非 TTY 轮询脚本验证与四重隔离 DSH 实机端到端验证。
 
-- [ ] T027 更新 `CHANGELOG.md` 补充本次变更条目
-- [ ] T028 运行 `pnpm format && pnpm run full-check`，确认退出码 `0` 且无公开引用违规
-- [ ] T029 按 `specs/033-tests-scripts-constitution/quickstart.md` 第 2 节执行非 TTY 轮询脚本模拟验证，并按第 3 节执行四重隔离 DSH `0.3.0-rc.1` 实机端到端验证，确认全部通过、零残留进程且本机 `~/.dsh` 与仓库零污染
+- [X] T027 更新 `CHANGELOG.md` 补充本次变更条目
+- [X] T028 运行 `pnpm format && pnpm run full-check`，确认退出码 `0` 且无公开引用违规
+- [X] T029 按 `specs/033-tests-scripts-constitution/quickstart.md` 第 2 节执行非 TTY 轮询脚本模拟验证，并按第 3 节执行四重隔离 DSH `0.3.0-rc.1` 实机端到端验证，确认全部通过、零残留进程且本机 `~/.dsh` 与仓库零污染
 
 ---
 
