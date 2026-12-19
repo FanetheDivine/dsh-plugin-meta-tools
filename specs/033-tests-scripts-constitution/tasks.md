@@ -48,9 +48,9 @@
 
 **Independent Test**: 非 TTY 管道下以模拟 `WORKTREE_GH` 验证 3 个脚本在无检查、重复 pending、状态变化、通过、失败与错误超限分支的输出与退出码。
 
-- [ ] T012 [P] [US2] 新建 `.specify/scripts/wait-pr-checks.sh`：遵循 `data-model.md` 的 `PollingScriptConfig.interval`（`>= 1`，默认 `15`）、`PollingScriptConfig.maxErrors`（默认 `5`）、`PollingScriptConfig.ghBin`（`WORKTREE_GH:-gh`）与 `PollingScriptConfig.signature` 约束；使用 `gh pr checks --json` 与 `node` 解析，支持 `no checks reported` 初始窗口、fail-fast 与三点克制输出
-- [ ] T013 [P] [US2] 新建 `.specify/scripts/wait-pr-merge.sh`：遵循 `data-model.md` 的 `PollingScriptConfig.interval`（前 300s 为 `10`，之后为 `30`）、`PollingScriptConfig.maxErrors`（默认 `5`）、`PollingScriptConfig.ghBin` 与 `PollingScriptConfig.signature` 约束；stderr 输出进度，stdout 仅输出终态令牌
-- [ ] T014 [P] [US2] 新建 `.specify/scripts/wait-ci-run.sh`：遵循 `data-model.md` 的 `PollingScriptConfig.interval`（默认 `15`）、`PollingScriptConfig.maxErrors`（默认 `5`）、`PollingScriptConfig.ghBin` 与 `PollingScriptConfig.signature` 约束；使用 `gh run view --json` 与 `node` 解析并输出终态结论与链接
+- [X] T012 [P] [US2] 新建 `.specify/scripts/wait-pr-checks.sh`：遵循 `data-model.md` 的 `PollingScriptConfig.interval`（`>= 1`，默认 `15`）、`PollingScriptConfig.maxErrors`（默认 `5`）、`PollingScriptConfig.ghBin`（`WORKTREE_GH:-gh`）与 `PollingScriptConfig.signature` 约束；使用 `gh pr checks --json` 与 `node` 解析，支持 `no checks reported` 初始窗口、fail-fast 与三点克制输出
+- [X] T013 [P] [US2] 新建 `.specify/scripts/wait-pr-merge.sh`：遵循 `data-model.md` 的 `PollingScriptConfig.interval`（前 300s 为 `10`，之后为 `30`）、`PollingScriptConfig.maxErrors`（默认 `5`）、`PollingScriptConfig.ghBin` 与 `PollingScriptConfig.signature` 约束；stderr 输出进度，stdout 仅输出终态令牌
+- [X] T014 [P] [US2] 新建 `.specify/scripts/wait-ci-run.sh`：遵循 `data-model.md` 的 `PollingScriptConfig.interval`（默认 `15`）、`PollingScriptConfig.maxErrors`（默认 `5`）、`PollingScriptConfig.ghBin` 与 `PollingScriptConfig.signature` 约束；使用 `gh run view --json` 与 `node` 解析并输出终态结论与链接
 
 **Checkpoint**: 3 个轮询脚本在非 TTY 模拟测试中零刷屏且退出码准确。
 
