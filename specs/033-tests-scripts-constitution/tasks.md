@@ -62,13 +62,13 @@
 
 **Independent Test**: 按 `quickstart.md` 第 3 节运行完整隔离实机端到端测试，确认元工具后端与浏览器用例全通、控制台 0 error、GUI 进程干净退出且 `~/.dsh` 与项目仓库零改动。
 
-- [ ] T015 [US3] 重构 `.dsh/skills/real-device-test/scripts/setup-env.sh`：支持 `--export`，按 `data-model.md` 强制校验 `IsolatedHostCache.root`、`IsolatedRun.dshHome` 与 `IsolatedRun.workspace` 不与 `~/.dsh`、当前仓库或主仓库重叠；从 `package.json` 读取锁定的 `@deepseek-ai/dsh-*` 版本安装隔离宿主；移除模板专用 `prefix: rdt` 补丁键，保留 `dsh-plugin-meta-tools` 默认配置与 HMR；克制输出安装与插件添加日志
-- [ ] T016 [P] [US3] 重构 `.dsh/skills/real-device-test/scripts/register-workspace.mjs`：强制校验 `IsolatedRun.dshHome`（profile 目录）与 `IsolatedRun.workspace` 不与 `~/.dsh` 及插件仓库/主仓库重叠，支持跨平台路径格式
-- [ ] T017 [P] [US3] 新建 `.dsh/skills/real-device-test/scripts/gui-down.sh`：校验 `IsolatedRun.dshHome` 隔离性，读取 `IsolatedRun.guiPid` 并在 Windows/POSIX 精确停止进程树、校验 `process.kill(pid, 0)` 退出并删除 `gui.pid`
-- [ ] T018 [US3] 重构 `.dsh/skills/real-device-test/scripts/gui-up.sh`：校验 `IsolatedRun.dshHome` 与 `RDT_DSH_PKG` 隔离性，以 Node `spawn(..., { detached: true })` 直接启动隔离 `@deepseek-ai/dsh` 入口并写入 `IsolatedRun.guiPid`，使用 `net.createServer()` 跨平台检测端口，剥离 ANSI 提取 URL/token，失败或超时自动调用 `gui-down.sh`
-- [ ] T019 [P] [US3] 重构 `.dsh/skills/real-device-test/scripts/mock-provider.mjs`：强制 `RDT_DSH_PKG` 禁止回退全局 `dsh`，适配 `META_CASE:<text>` 标记触发 `workspace_list` 工具调用并回显工具结果
-- [ ] T020 [P] [US3] 重构 `.dsh/skills/real-device-test/scripts/run-test.mjs`：强制 `RDT_DSH_PKG` 与 `RDT_WORKSPACE` 隔离校验、在 `IsolatedRun.workspace` 创建会话并移除 `catch` 重复执行缺陷；重写用例验证 `dsh-plugin-meta-tools` 14 个元工具装载、`workspace_list` 对话调用、开关热重载（`fiber.uid` 不变）、未知配置键错误恢复与 `session_create`/`session_get`/`session_archive`/`list_models`/`list_presets` 真实宿主服务链路
-- [ ] T021 [P] [US3] 重构 `.dsh/skills/real-device-test/scripts/browser-test.mjs`：增加隔离路径校验与 `console.error`/`pageerror` 零报错断言；重写浏览器用例验证隔离工作区 `workspace_list` 对话工具卡片、插件页「元工具 / Meta tools」启用状态、配置页 14 个开关渲染及开关保存热重载
+- [X] T015 [US3] 重构 `.dsh/skills/real-device-test/scripts/setup-env.sh`：支持 `--export`，按 `data-model.md` 强制校验 `IsolatedHostCache.root`、`IsolatedRun.dshHome` 与 `IsolatedRun.workspace` 不与 `~/.dsh`、当前仓库或主仓库重叠；从 `package.json` 读取锁定的 `@deepseek-ai/dsh-*` 版本安装隔离宿主；移除模板专用 `prefix: rdt` 补丁键，保留 `dsh-plugin-meta-tools` 默认配置与 HMR；克制输出安装与插件添加日志
+- [X] T016 [P] [US3] 重构 `.dsh/skills/real-device-test/scripts/register-workspace.mjs`：强制校验 `IsolatedRun.dshHome`（profile 目录）与 `IsolatedRun.workspace` 不与 `~/.dsh` 及插件仓库/主仓库重叠，支持跨平台路径格式
+- [X] T017 [P] [US3] 新建 `.dsh/skills/real-device-test/scripts/gui-down.sh`：校验 `IsolatedRun.dshHome` 隔离性，读取 `IsolatedRun.guiPid` 并在 Windows/POSIX 精确停止进程树、校验 `process.kill(pid, 0)` 退出并删除 `gui.pid`
+- [X] T018 [US3] 重构 `.dsh/skills/real-device-test/scripts/gui-up.sh`：校验 `IsolatedRun.dshHome` 与 `RDT_DSH_PKG` 隔离性，以 Node `spawn(..., { detached: true })` 直接启动隔离 `@deepseek-ai/dsh` 入口并写入 `IsolatedRun.guiPid`，使用 `net.createServer()` 跨平台检测端口，剥离 ANSI 提取 URL/token，失败或超时自动调用 `gui-down.sh`
+- [X] T019 [P] [US3] 重构 `.dsh/skills/real-device-test/scripts/mock-provider.mjs`：强制 `RDT_DSH_PKG` 禁止回退全局 `dsh`，适配 `META_CASE:<text>` 标记触发 `workspace_list` 工具调用并回显工具结果
+- [X] T020 [P] [US3] 重构 `.dsh/skills/real-device-test/scripts/run-test.mjs`：强制 `RDT_DSH_PKG` 与 `RDT_WORKSPACE` 隔离校验、在 `IsolatedRun.workspace` 创建会话并移除 `catch` 重复执行缺陷；重写用例验证 `dsh-plugin-meta-tools` 14 个元工具装载、`workspace_list` 对话调用、开关热重载（`fiber.uid` 不变）、未知配置键错误恢复与 `session_create`/`session_get`/`session_archive`/`list_models`/`list_presets` 真实宿主服务链路
+- [X] T021 [P] [US3] 重构 `.dsh/skills/real-device-test/scripts/browser-test.mjs`：增加隔离路径校验与 `console.error`/`pageerror` 零报错断言；重写浏览器用例验证隔离工作区 `workspace_list` 对话工具卡片、插件页「元工具 / Meta tools」启用状态、配置页 14 个开关渲染及开关保存热重载
 
 **Checkpoint**: 四重隔离实机测试在真实 DSH `0.3.0-rc.1` 宿主上全量通过且无残留进程。
 
