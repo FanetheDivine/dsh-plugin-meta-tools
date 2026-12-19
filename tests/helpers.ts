@@ -1,4 +1,4 @@
-// 单元测试公共设施：极简可编程的 ctx 模拟。测试目标是 src 的纯函数与 apply 接线。
+// 单元测试公共设施：最小可编程后端 ctx 桩、热重载引用与配置表单 scope 桩。
 import type {
   SettingsFormPathOp,
   SettingsFormScope,
@@ -7,31 +7,9 @@ import type {
 
 import type { Context } from '../src/types.ts';
 
-/** 构造一条消息（默认 role=user、空 content）。 */
-export function makeMessage({
-  role = 'user',
-  content = [],
-  id,
-}: {
-  role?: string;
-  content?: unknown[];
-  id?: string;
-} = {}) {
-  return {
-    id: id ?? `msg-${Math.random().toString(36).slice(2)}`,
-    role,
-    content,
-  };
-}
-
-/** 构造一个文本内容块。 */
-export function textBlock(text: string) {
-  return { type: 'text', text };
-}
-
 /**
- * 可编程 ctx 模拟：记录 tools.register / ctx.on / logger 调用，
- * 测试据此断言 apply 的工具注册、事件监听与日志输出。
+ * 可编程后端 ctx 模拟：记录 tools.register / ctx.on / logger 调用与可选服务注册，
+ * 供后端纯逻辑与 apply 接线测试断言。
  */
 export function makeCtx() {
   const onCallbacks = new Map<string, ((...args: unknown[]) => unknown)[]>();
@@ -83,7 +61,18 @@ export function makeCtx() {
     },
     effect(fn: () => unknown) {
       const disposer = fn();
-      if (typeof disposer === 'function') effectDisposers.push(disposer as () => void);
+      if (typeof disposer === 'function') {
+        const clean = disposer as () => void;
+        effectDisposers.push(clean);
+        return () => {
+          const index = effectDisposers.indexOf(clean);
+          if (index >= 0) {
+            effectDisposers.splice(index, 1);
+            clean();
+          }
+          return true;
+        };
+      }
       return () => true;
     },
     on(type: string, fn: (...args: unknown[]) => unknown) {
@@ -93,7 +82,14 @@ export function makeCtx() {
         onCallbacks.set(type, list);
       }
       list.push(fn);
-      return () => true;
+      return () => {
+        const current = onCallbacks.get(type);
+        if (!current) return false;
+        const index = current.indexOf(fn);
+        if (index < 0) return false;
+        current.splice(index, 1);
+        return true;
+      };
     },
     /** 读取宿主服务，未提供时返回 undefined。 */
     get(name: string) {
@@ -128,11 +124,11 @@ export function makeCtx() {
     _activeToolNames: () => [...activeTools].map((tool) => (tool as { name: string }).name),
     /** 触发某事件的全部监听。 */
     _emit: (type: string, ...args: unknown[]) => {
-      for (const fn of onCallbacks.get(type) ?? []) fn(...args);
+      for (const fn of [...(onCallbacks.get(type) ?? [])]) fn(...args);
     },
-    /** 模拟插件卸载：执行全部 effect 清理函数。 */
+    /** 模拟插件卸载：按逆序执行全部 effect 清理函数。 */
     _dispose: () => {
-      for (const fn of effectDisposers.splice(0)) fn();
+      for (const fn of effectDisposers.splice(0).reverse()) fn();
     },
     _loggerCalls: loggerCalls,
   };
@@ -168,149 +164,7 @@ export function volatile<T>(initial: T): FakeVolatile<T> {
   };
 }
 
-/** 一条客户端字典注册记录。 */
-export interface ClientLocaleRegistration {
-  ns: string;
-  dicts: Record<string, Record<string, string>>;
-}
-
-/** 一条客户端槽位注册记录。 */
-export interface ClientSlotRegistration {
-  options: Record<string, unknown>;
-  component: unknown;
-}
-
-/** 客户端 ctx 模拟的观测字段。 */
-export interface ClientMockState {
-  _localeRegistrations: ClientLocaleRegistration[];
-  _slotInjections: string[];
-  _slotRegistrations: ClientSlotRegistration[];
-  _effects: string[];
-  _configFormRequests: string[];
-  /** `configForms.get` 返回过的表单。 */
-  _configFormScopes: FakeConfigFormScope<Record<string, unknown>>[];
-  /** 订阅的远端事件。 */
-  _remoteEvents: string[];
-  /** 客户端 ctx 模拟的槽位与字典注册，以及 effect 清理。 */
-  _effectDisposers: Array<() => void>;
-}
-
-/**
- * 可编程客户端 ctx 模拟：记录 locale.register、slots.inject、slots.register 与 effect。
- * 测试据此断言前端入口的注册接线。
- */
-export function makeClientCtx() {
-  const state: ClientMockState = {
-    _localeRegistrations: [],
-    _slotInjections: [],
-    _slotRegistrations: [],
-    _effects: [],
-    _configFormRequests: [],
-    _configFormScopes: [],
-    _remoteEvents: [],
-    _effectDisposers: [],
-  };
-  const noop = () => true;
-  const ctx = {
-    effect(fn: () => unknown, label?: string) {
-      state._effects.push(label ?? '');
-      const disposer = fn();
-      if (typeof disposer === 'function') state._effectDisposers.push(disposer as () => void);
-      return typeof disposer === 'function' ? disposer : noop;
-    },
-    on(_type: string, _fn: (...args: unknown[]) => unknown) {
-      return noop;
-    },
-    inject(_names: string[], _callback: (scoped: unknown) => unknown) {
-      return noop;
-    },
-    locale: {
-      register(ns: string, dicts: Record<string, Record<string, string>>) {
-        state._localeRegistrations.push({ ns, dicts });
-        return noop;
-      },
-      bind: (ns: string) => (key: string, params?: Record<string, unknown>) =>
-        `${ns}.${key}`.replace(/\{(\w+)\}/g, (_match, name) => String(params?.[name] ?? '')),
-      resolveText: (text: unknown) => (typeof text === 'string' ? text : String(text)),
-    },
-    remote: {
-      $on(event: string, _listener: (...args: unknown[]) => unknown) {
-        state._remoteEvents.push(event);
-        return noop;
-      },
-      models: {
-        catalog: async () => ({
-          ok: true,
-          value: {
-            default: { provider: 'deepseek', model: 'deepseek-chat' },
-            routableProviders: [],
-            groups: [],
-            failures: [],
-          },
-        }),
-      },
-      agentPresets: {
-        list: async () => ({
-          ok: true,
-          value: {
-            presets: [
-              { id: 'standard', name: 'Standard', isDefault: true },
-              { id: 'cordis', name: 'Creator' },
-            ],
-          },
-        }),
-      },
-    },
-    configForms: {
-      get(entryId: string) {
-        state._configFormRequests.push(entryId);
-        const fake = makeConfigFormScope<Record<string, unknown>>({
-          status: 'ready',
-          value: {
-            workspace_list: true,
-            workspace_create: true,
-            workspace_remove: true,
-            workspace_rename: true,
-            session_list: true,
-            session_get: true,
-            session_create: true,
-            session_stop: true,
-            session_send: true,
-            session_pin: true,
-            session_archive: true,
-            list_models: true,
-            session_switch_model: true,
-            list_presets: true,
-            session_provider: '',
-            session_model: '',
-            session_effort: '',
-            session_preset: '',
-          },
-        });
-        state._configFormScopes.push(fake);
-        return fake.scope;
-      },
-    },
-    slots: {
-      inject(name: string, fn: () => unknown) {
-        state._slotInjections.push(name);
-        const disposer = fn();
-        return typeof disposer === 'function' ? disposer : noop;
-      },
-      register(options: Record<string, unknown>, component: unknown) {
-        state._slotRegistrations.push({ options, component });
-        return noop;
-      },
-    },
-    /** 模拟前端插件卸载：执行全部 effect 清理函数。 */
-    _dispose() {
-      for (const disposer of state._effectDisposers.splice(0)) disposer();
-    },
-  };
-  return Object.assign(ctx, state) as unknown as Context & ClientMockState & typeof ctx;
-}
-
-/** 宿主配置表单的假实现：可写入快照、记录写操作。 */
+/** 宿主配置表单的假实现：可写入快照、记录写操作并控制提交结果。 */
 export interface FakeConfigFormScope<T> {
   scope: SettingsFormScope<T>;
   /** 每次 `mutate` 提交的写操作。 */
@@ -323,7 +177,7 @@ export interface FakeConfigFormScope<T> {
 
 /**
  * 构造一个宿主配置表单。
- * @param initial - 初始快照字段，`status` 默认 `ready`、`writable` 默认 `true`。
+ * @param initial - 初始快照字段，`status` 默认 `ready`、`writable` 默认 `true`、`mutateResult` 默认 `true`。
  */
 export function makeConfigFormScope<T>(initial: {
   value?: T | undefined;
@@ -332,6 +186,7 @@ export function makeConfigFormScope<T>(initial: {
   status?: 'loading' | 'ready' | 'unavailable';
   writable?: boolean;
   revision?: number | undefined;
+  mutateResult?: boolean;
 }): FakeConfigFormScope<T> {
   let snapshot: SettingsFormScopeSnapshot<T> = {
     status: initial.status ?? 'ready',
@@ -343,6 +198,7 @@ export function makeConfigFormScope<T>(initial: {
   };
   const listeners = new Set<() => void>();
   const writes: SettingsFormPathOp[][] = [];
+  const mutateResult = initial.mutateResult ?? true;
   return {
     scope: {
       getSnapshot: () => snapshot,
@@ -354,7 +210,7 @@ export function makeConfigFormScope<T>(initial: {
       },
       mutate: async (ops) => {
         writes.push([...ops]);
-        return true;
+        return mutateResult;
       },
     },
     writes,

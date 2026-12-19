@@ -2,16 +2,15 @@
  * 预设选择器：右侧 select 触发器，浮窗使用宿主自带 Menu。
  * 导出 PresetSelect 与 props。
  */
-import {
-  IconChevronDownOutlineRegular,
-  Menu,
-  type MenuEntry,
-} from '@deepseek-ai/dsh-client-ui-primitives/client';
+import { IconChevronDownOutlineRegular, Menu } from '@deepseek-ai/dsh-client-ui-primitives/client';
 import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { NS } from './locales.ts';
-import type { PresetDefaultsInjected, PresetDefaultsState } from './preset-defaults.ts';
+import type { PresetDefaultsInjected } from './preset-defaults.ts';
 import css from './preset-select.module.css';
+import { currentText, menuItems } from './preset-select-model.ts';
+
+export { currentText, menuItems };
 
 /** 预设选择器 props：目录状态、动作、只读开关与字典。 */
 export interface PresetSelectProps extends PresetDefaultsInjected {
@@ -19,38 +18,6 @@ export interface PresetSelectProps extends PresetDefaultsInjected {
   locked: boolean;
   /** 本插件前端字典。 */
   t: TranslateNS<typeof NS>;
-}
-
-/** 当前选择的显示文案。 */
-export function currentText(state: PresetDefaultsState, t: TranslateNS<typeof NS>): string {
-  if (state.status === 'loading') return t('config.sessionPreset.loading');
-  if (state.status === 'noService') return t('config.sessionPreset.noService');
-  if (state.status === 'error') return t('config.sessionPreset.loadFailed');
-  if (state.current === '') return t('config.sessionPreset.followHost');
-  const row = state.rows.find((entry) => entry.id === state.current);
-  if (row === undefined) return `${state.current} · ${t('config.sessionPreset.unavailable')}`;
-  const name = row.name?.trim();
-  return name === undefined || name === '' ? row.id : name;
-}
-
-/** 菜单项：先“跟随宿主默认”，再列出可用预设，不可用的已存值以禁用项补足。 */
-export function menuItems(state: PresetDefaultsState, t: TranslateNS<typeof NS>): MenuEntry[] {
-  const items: MenuEntry[] = [
-    { id: '', label: t('config.sessionPreset.followHost') },
-    ...state.rows.map((row) => ({ id: row.id, label: row.name?.trim() || row.id })),
-  ];
-  if (
-    state.status === 'ready' &&
-    state.current !== '' &&
-    !state.rows.some((row) => row.id === state.current)
-  ) {
-    items.push({
-      id: state.current,
-      label: `${state.current} · ${t('config.sessionPreset.unavailable')}`,
-      disabled: true,
-    });
-  }
-  return items;
 }
 
 /**

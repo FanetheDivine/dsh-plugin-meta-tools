@@ -182,6 +182,24 @@ describe('配置页保存', () => {
     await actions.save();
     expect(fake.writes).toEqual([]);
   });
+
+  it('宿主拒绝写入时保留草稿并标记 failed', async () => {
+    const fake = makeConfigFormScope<ConfigFields>({
+      value: ALL_ON,
+      base: ALL_ON,
+      mutateResult: false,
+    });
+    const form = new PluginConfigForm(fake.scope);
+    const actions = form.inject();
+    actions.edit('session_get', 'false');
+
+    await actions.save();
+    expect(fake.writes).toEqual([[{ op: 'set', path: ['session_get'], value: false }]]);
+    const current = actions.hooks.configForm.getSnapshot();
+    expect(current.failed).toBe(true);
+    expect(current.dirty).toBe(true);
+    expect(current.session_get.text).toBe('false');
+  });
 });
 
 describe('配置页卸载', () => {
