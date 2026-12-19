@@ -5,7 +5,48 @@ import { Config } from '../src/config.ts';
 import { PLUGIN_LABEL } from '../src/constants.ts';
 import { apply, inject, name } from '../src/index.ts';
 import type { ToolDefinition } from '../src/types.ts';
+import { clamp, iso, isRecord, textOf } from '../src/utils.ts';
 import { makeCtx, volatile } from './helpers.ts';
+
+describe('基础工具函数 utils', () => {
+  it('isRecord 区分普通对象与原始值、null、数组', () => {
+    expect(isRecord({})).toBe(true);
+    expect(isRecord({ a: 1 })).toBe(true);
+    expect(isRecord(null)).toBe(false);
+    expect(isRecord(undefined)).toBe(false);
+    expect(isRecord([])).toBe(false);
+    expect(isRecord('text')).toBe(false);
+    expect(isRecord(123)).toBe(false);
+    expect(isRecord(true)).toBe(false);
+  });
+
+  it('iso 将 epoch 毫秒转换为 ISO-8601 字符串', () => {
+    expect(iso(0)).toBe('1970-01-01T00:00:00.000Z');
+  });
+
+  it('clamp 取整并夹在闭区间，非有限值使用回退值', () => {
+    expect(clamp(5.9, 20, 1, 100)).toBe(5);
+    expect(clamp(-10, 20, 1, 100)).toBe(1);
+    expect(clamp(999, 20, 1, 100)).toBe(100);
+    expect(clamp(Number.NaN, 20, 1, 100)).toBe(20);
+    expect(clamp(Number.POSITIVE_INFINITY, 20, 1, 100)).toBe(20);
+    expect(clamp('50', 20, 1, 100)).toBe(20);
+  });
+
+  it('textOf 拼接文本块并过滤非数组与非 text 块', () => {
+    expect(textOf(null)).toBe('');
+    expect(textOf('not-array')).toBe('');
+    expect(
+      textOf([
+        null,
+        { type: 'image', url: 'x' },
+        { type: 'text', text: 123 },
+        { type: 'text', text: '  alpha ' },
+        { type: 'text', text: 'beta  ' },
+      ]),
+    ).toBe('alpha \nbeta');
+  });
+});
 
 describe('模块契约', () => {
   it('插件入口导出 name / inject / apply / Config', () => {

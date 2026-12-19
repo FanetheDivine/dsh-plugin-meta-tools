@@ -71,15 +71,16 @@ dsh plugin add dsh-plugin-meta-tools
 | `pnpm dev` | 监听并构建 |
 | `pnpm build` | 打包、生成类型声明并运行 `test:dist` |
 | `pnpm check` | 依次运行类型检查、lint 和 `test:code` |
+| `pnpm full-check` | 依次运行 `check` 与 `build`（交付与 CI 门禁） |
 | `pnpm typecheck` | 类型检查 |
 | `pnpm lint` | biome 检查 |
 | `pnpm lint:fix` | biome 检查并自动修复 |
 | `pnpm format` | biome 格式化 |
 | `pnpm test:code` | 只运行源码测试 |
 | `pnpm test:dist` | 只运行产物测试，要求 `dist` 新鲜 |
-| `pnpm run release` | 检查并发布新版本 |
+| `pnpm run release` | 运行 `format` 与 `full-check` 后递增版本并发布 |
 
-代码质量门禁是 `pnpm full-check`；`pnpm check`、`test:code` 与 `test:dist` 用于局部验证。
+代码质量门禁与测试规则见[宪章](../.specify/constitution.md)原则 II 与原则 IV。
 
 ### 升级依赖校验
 
@@ -104,7 +105,7 @@ dsh plugin add dsh-plugin-meta-tools
 
 | 文件 | 覆盖内容 |
 | --- | --- |
-| `tests/plugin.test.ts` | 入口契约、开关注册与注销、可选服务缺失与晚到、热重载 |
+| `tests/plugin.test.ts` | 入口契约、开关注册与注销、可选服务缺失与晚到、热重载、`src/utils.ts` 纯函数边界 |
 | `tests/config.test.ts` | 十四个开关与默认配置键的默认值、严格校验、冻结与实时读取 |
 | `tests/workspace-tools.test.ts` | 四个工作区工具的成功、错误与渲染 |
 | `tests/session-tools.test.ts` | `session_list` 的筛选、分页、标题查询、调用方排除与 subagent 归并 |
@@ -112,31 +113,28 @@ dsh plugin add dsh-plugin-meta-tools
 | `tests/session-ops.test.ts` | 新建、停止、发送提醒、置顶与归档 |
 | `tests/model-tools.test.ts` | `list_models` 的目录遍历、跳过与取消，`session_model` 的路由校验、切换与归档标记 |
 | `tests/preset-tools.test.ts` | `list_presets` 的名册顺序、名称回退、损坏项、服务缺失与读取失败 |
-| `tests/contract.test.ts` | 十四个工具的名称、说明、参数与输出 schema |
-| `tests/config-form.test.ts` | 配置页草稿、保存、恢复默认与卸载 |
+| `tests/contract.test.ts` | 十四个工具的 schema 边界、DSH 归属、禁 `profile` 边界与 `assertLosslessJson` 无损 JSON 校验 |
+| `tests/config-form.test.ts` | 配置页草稿、保存、失败状态、恢复默认与卸载 |
 | `tests/model-defaults.test.ts` | 默认模型目录、草稿选择、错误状态与卸载 |
 | `tests/preset-defaults.test.ts` | 默认预设名册、草稿选择、不可用与重试状态 |
-| `tests/preset-select.test.ts` | 预设选择器文案、菜单顺序与不可用标注 |
-| `tests/client.test.ts` | 字典键集与空文案、配置页槽位注册与渲染 |
-| `tests/client-bundle.test.ts` | `dist/client.js` 的注册契约与导出（产物测试） |
-| `tests/package-pack.test.ts` | npm 包只含发布所需文件，含前端产物与元数据资源（产物测试） |
-| `tests/metadata.test.ts` | 插件元数据的结构、键集、禁用字符与清单声明 |
-| `tests/dist-freshness.test.ts` | 产物新鲜度判定的四种状态 |
-| `tests/release-archive.test.mjs` | CHANGELOG 归档计划 |
-| `tests/worktree-extension.test.ts` | worktree 脚本的创建、占号、改号、编号校验、复用、放弃清理与交付清理 |
-| `tests/sync-main.test.ts` | 主工作区 `main` 快进到 `origin/main`；`--prepare` 整理其他分支、未提交变更、未推送提交与 detached HEAD |
-| `tests/gui-up.test.ts` | 实机测试 `gui-up.sh` 的端口选择、占用回退、实际端口导出与失败退出 |
-| `tests/helpers.ts` | 模拟宿主与客户端 `ctx`，记录注册、事件、服务与日志 |
-| `tests/support/primitives.ts` | 把平台组件包解析到源码，避开已发布产物内联的依赖 |
-| `tests/support/dist-freshness.ts` | 产物新鲜度检查，产物缺失或过期时提示运行 `pnpm build` |
+| `tests/preset-select.test.ts` | 预设选择器纯逻辑文案、菜单顺序与不可用标注 |
+| `tests/dependency-versions.test.ts` | 使用 `yaml` 解析锁文件校验 `@deepseek-ai/dsh-*` 锁定版本、`peerDependencies` 与 `minimumReleaseAgeExclude` |
+| `tests/dist-freshness.test.ts` | 单一事实源派生产物清单、`exportDistTargets` 与产物新鲜度边界 |
+| `tests/pack-report.test.ts` | `npm pack --json` 报告解析与非法输入边界 |
+| `tests/package-pack.test.ts` | 基于单一事实源校验 tarball 进出包边界与 exports 一致性（产物测试） |
+| `tests/helpers.ts` | 后端最小 `ctx` 模拟、热重载引用与配置表单 scope 桩 |
+| `tests/support/primitives.ts` | 把平台表单模型包解析到 `form-model.ts` 源码 |
+| `tests/support/dist-freshness.ts` | 从 `tsdown.config.ts` 与 `package.json` 派生全量产物清单并检查新鲜度 |
+| `tests/support/lossless-json.ts` | 宿主可克隆无损 JSON 校验工具 |
+| `tests/support/pack-report.ts` | `npm pack --json` 输出归一化工具 |
 
-测试要求见[宪章](../.specify/constitution.md)原则 II。文案与元数据的规范见 [i18n.md](./i18n.md)。
+测试原则见[宪章](../.specify/constitution.md)原则 II；前端与前后端通信端到端验证见 [real-device-test](../.dsh/skills/real-device-test/SKILL.md)；文案与元数据规范见 [i18n.md](./i18n.md)。
 
 vitest 拆成 `code` 与 `dist` 两个 project。产物测试读取 `dist`，由 `build` 末尾的 `test:dist` 执行；`test:code` 不读取 `dist`。产物缺失或早于构建输入时，产物测试失败并提示运行 `pnpm build`。
 
 纯文档流程变更不新增测试文件时，仍须运行质量门禁。专项验收步骤记录在对应 spec 的 `quickstart.md`。
 
-浏览器用例由仓库内的 `playwright` 驱动无头 Chrome。`vitest.config.ts` 把 `@deepseek-ai/dsh-client-ui-primitives` 指向包的源码。
+`vitest.config.ts` 把 `@deepseek-ai/dsh-client-ui-primitives` 指向 `tests/support/primitives.ts`（纯逻辑表单模型）。浏览器交互用例由 `.dsh/skills/real-device-test/` 通过 `playwright` 驱动独立隔离 DSH 实例完成。
 
 ## Spec Kit 流程
 
@@ -176,11 +174,9 @@ DSH 从 `.dsh/skills/` 加载 `speckit-*` skill，在对话框输入 `/` 调用�
 - [speckit-implement](../.dsh/skills/speckit-implement/SKILL.md)：实现前复核与新未决项处理。
 - [speckit-intake](../.dsh/skills/speckit-intake/SKILL.md)：issue 记录、判定与分流。
 
-## 维护 worktree 脚本
+## 维护 worktree 与轮询脚本
 
-worktree 脚本在 `.specify/scripts/`，配置在 `.specify/worktree-config.yml`。
-
-脚本行为由 `tests/worktree-extension.test.ts` 与 `tests/sync-main.test.ts` 覆盖。
+worktree 与轮询脚本位于 `.specify/scripts/`，配置位于 `.specify/worktree-config.yml`；输出约束见[宪章](../.specify/constitution.md)原则 VII。
 
 - `spec-number-lib.sh`：编号解析与同号分支匹配。
 - `check-spec-number.sh`：交付前的编号唯一性校验。
@@ -188,6 +184,9 @@ worktree 脚本在 `.specify/scripts/`，配置在 `.specify/worktree-config.yml
 - `sync-main.sh`：主工作区 `main` 同步。
 - `sync-baseline.sh`：把 `origin/main` 合入当前分支。
 - `finish-worktree.sh`：清理 worktree 与分支。
+- `wait-pr-checks.sh`：非 TTY 安全的 PR CI 轮询与快速失败检查。
+- `wait-pr-merge.sh`：非 TTY 安全的 PR 合并与评审反馈等待。
+- `wait-ci-run.sh`：非 TTY 安全的 GitHub Actions workflow run 等待。
 
 ## 文件地图
 
@@ -211,6 +210,7 @@ src/
     ├── config-page.tsx     # 配置页的 summary 与 page 视图
     ├── model-defaults.ts   # 默认模型目录与草稿选择
     ├── preset-defaults.ts  # 默认预设名册与草稿选择
+    ├── preset-select-model.ts # 预设选择器纯显示与菜单推导逻辑
     ├── preset-select.tsx   # 预设选择器触发器与官方 Menu
     └── locales.ts          # 配置页中英文字典
 dist/                       # 构建产物

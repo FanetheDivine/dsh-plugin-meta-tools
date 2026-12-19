@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { NS } from '../src/client/locales.ts';
 import { zh } from '../src/client/locales.ts';
 import type { PresetDefaultsState } from '../src/client/preset-defaults.ts';
-import { currentText, menuItems } from '../src/client/preset-select.tsx';
+import { currentText, menuItems } from '../src/client/preset-select-model.ts';
 
 /** 用中文字典构造翻译函数。 */
 const t: TranslateNS<typeof NS> = (key) => zh[key];
