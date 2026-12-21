@@ -66,9 +66,9 @@ description: "Task list for migrating template spec workflow and all .dsh/skills
 
 ### Implementation for User Story 3
 
-- [ ] T009 [P] [US3] 更新 `AGENTS.md` 的「开发流程」与「提交规则」节为模板 7 步主流程与步骤/阶段提交规则
-- [ ] T010 [P] [US3] 更新 `docs/development.md` 的「Spec Kit 流程」「维护 Spec Kit 流程」与文件地图中 `.dsh/skills/`、`.specify/` 段落
-- [ ] T011 [US3] 在 `CHANGELOG.md` 的 `## Unreleased` 下追加本次 Spec 流程与全部 skill 迁移记录
+- [X] T009 [P] [US3] 更新 `AGENTS.md` 的「开发流程」与「提交规则」节为模板 7 步主流程与步骤/阶段提交规则
+- [X] T010 [P] [US3] 更新 `docs/development.md` 的「Spec Kit 流程」「维护 Spec Kit 流程」与文件地图中 `.dsh/skills/`、`.specify/` 段落
+- [X] T011 [US3] 在 `CHANGELOG.md` 的 `## Unreleased` 下追加本次 Spec 流程与全部 skill 迁移记录
 
 **Checkpoint**: 项目流程文档、文件地图与变更日志同步完成
 
