@@ -50,9 +50,9 @@ description: "Task list for migrating template spec workflow and all .dsh/skills
 
 ### Implementation for User Story 2
 
-- [ ] T006 [P] [US2] 删除 `.specify/templates/checklist-template.md`
-- [ ] T007 [P] [US2] 新增 `.specify/templates/research-template.md` 并按模板更新 `.specify/templates/spec-template.md` 与 `.specify/templates/plan-template.md`
-- [ ] T008 [US2] 使用 `diff -qr` 验证 `.specify/templates/`、`.specify/scripts/` 与 `.specify/worktree-config.yml` 与模板一致，且 `.specify/constitution.md` 保留项目定制内容
+- [X] T006 [P] [US2] 删除 `.specify/templates/checklist-template.md`
+- [X] T007 [P] [US2] 新增 `.specify/templates/research-template.md` 并按模板更新 `.specify/templates/spec-template.md` 与 `.specify/templates/plan-template.md`
+- [X] T008 [US2] 使用 `diff -qr` 验证 `.specify/templates/`、`.specify/scripts/` 与 `.specify/worktree-config.yml` 与模板一致，且 `.specify/constitution.md` 保留项目定制内容
 
 **Checkpoint**: `.specify/templates/` 与模板完全对齐
 
