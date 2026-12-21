@@ -5,7 +5,7 @@ description: 在完全隔离的同版本真实 DSH 宿主上端到端测试本�
 
 # real-device-test
 
-单元测试（`pnpm test:code`）仅验证插件纯函数与纯状态模型的输入输出及边界。前端 UI 展示、用户交互、宿主装载与真实对话链路均由本 skill 在完全隔离的真实 DSH 中加载当前插件验证。
+单元测试（`pnpm test:code`）仅验证插件纯函数的输入输出与边界。前端 UI 展示、用户交互、宿主装载与真实对话链路均由本 skill 在完全隔离的真实 DSH 中加载当前插件验证。
 
 ## 四项硬性隔离约束（不可协商）
 
@@ -18,9 +18,9 @@ description: 在完全隔离的同版本真实 DSH 宿主上端到端测试本�
 
 | 类别 | 验证内容 |
 | --- | --- |
-| A 宿主装载 | 四重隔离不变量、版本对齐、14 个元工具激活、已安装 dist 与仓库一致 |
-| B 后端链路 | mock 模型驱动真实对话、`workspace_list` 工具调用、开关热更新、配置错误恢复、真实宿主工作区与会话服务链路 |
-| C 前端交互 | 对话工具卡片、插件页启用状态、配置页 14 个开关渲染与保存热重载、控制台零报错 |
+| A 宿主装载 | 四重隔离不变量、版本对齐、插件激活、已安装 dist 与仓库一致 |
+| B 后端链路 | mock 模型驱动真实对话、`demo_echo` 工具调用、配置热更新、配置错误恢复 |
+| C 前端交互 | 对话工具卡片、输入区前端示例行交互、插件页启用状态、配置页保存与非法前缀拦截、控制台零报错 |
 | D 宿主漂移 | 宿主接口或行为与插件假设不一致 |
 
 用例随功能变化。推导方法与报告结构见 [cases.md](references/cases.md)。
@@ -53,11 +53,12 @@ eval "$(bash .dsh/skills/real-device-test/scripts/setup-env.sh --export "$(pwd)"
 
 | 用例 | 断言 |
 | --- | --- |
-| A1 隔离装载 | 隔离不变量与宿主版本对齐，插件已激活，版本和 `dist/index.mjs` 哈希与仓库一致，14 个元工具全部注册 |
-| B1 工具调用 | 请求携带 `workspace_list`，工具结果包含隔离测试工作区 |
-| B2 热重载不重启 | 关闭与恢复 `workspace_list` 后 `fiber.uid` 不变，工具注销与重新注册生效 |
-| B3 配置错误恢复 | 未知配置键使插件加载失败，恢复后重新激活 |
-| B4 真实宿主链路 | `list_models`、`list_presets`、`session_create`、`session_list`、`session_get` 与 `session_archive` 链路正常 |
+| A1 隔离装载 | 隔离不变量与宿主版本对齐，插件已激活，版本和 `dist/index.mjs` 哈希与仓库一致 |
+| B1 工具调用 | 请求携带 `demo_echo`，工具结果为 `[rdt] (session <id>) hello` |
+| B2 热更新 | 修改 `prefix` 后回显使用新前缀，插件实例不变 |
+| B3 关闭工具 | `demoEnabled: false` 时请求不含 `demo_echo` |
+| B4 配置错误 | 未知配置键使插件加载失败，恢复后重新激活 |
+| B5 热重载不重启 | 改 `prefix`、关开 `demoEnabled` 后 `fiber.uid` 不变，工具说明随新前缀重新注册 |
 
 结果写入 `$RDT_PROFILE_DIR/results.json`，全通退出码为 0。
 
@@ -70,10 +71,12 @@ node .dsh/skills/real-device-test/scripts/browser-test.mjs
 
 | 用例 | 操作 | 断言 |
 | --- | --- | --- |
-| C1 对话冒烟 | 在隔离工作区输入 `META_CASE:gui` 并发送 | 回复含 `mock：工具返回`，展开本轮后出现 `workspace_list` 工具卡片 |
-| C2 插件页 | 打开插件页 | 已安装插件列出 `dsh-plugin-meta-tools`，启用开关为开 |
-| C3 配置页保存 | 插件页 → 包详情 → 行「配置」，校验 14 个开关渲染，关闭 `workspace_list` 并保存后验证热重载，再恢复保存并验证热重载 | `cordis.patch.yml` 写入并恢复配置，对话调用同步生效，GUI 不重启 |
-| C4 控制台零报错 | 全程监听 `console.error` 与 `pageerror` | 报错条数为 0 |
+| C1 对话冒烟 | 在隔离工作区输入 `ECHO_CASE:gui` 并发送 | 回复含 `mock：工具返回 [`，展开本轮后出现 `demo_echo` 工具卡片 |
+| C2 插件页 | 打开插件页 | 已安装插件列出被测插件，启用开关为开 |
+| C3 前端示例 | 在已打开的会话中查看输入区上方 | 示例行可见，点击按钮后计数递增 |
+| C4 配置页保存 | 插件页 → 包详情 → 行「配置」，改前缀并保存，再新建会话发送 `ECHO_CASE:<新前缀>` | `cordis.patch.yml` 写入新前缀，回显使用新前缀，GUI 不重启 |
+| C5 非法前缀 | 在配置页输入空白前缀 | 提示非法前缀，保存按钮禁用，配置不变 |
+| C6 控制台零报错 | 全程监听 `console.error` 与 `pageerror` | 报错条数为 0 |
 
 结果写入 `$RDT_PROFILE_DIR/browser-results.json`，截图写入 `$RDT_PROFILE_DIR/shots/`。
 

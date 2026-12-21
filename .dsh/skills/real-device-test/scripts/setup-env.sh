@@ -209,6 +209,8 @@ const q = (s) => JSON.stringify(s);
 const lines = [
   "# 实机测试隔离配置：停用真实模型，会话与存储写入独立 profile 目录，mock provider 由末尾 insert 加载。",
   `- id: ${plugin}`,
+  "  config:",
+  "    prefix: rdt",
   "- id: hmr",
   "  config:",
   `    root: [${q(path.join(repo, "dist").replace(/\\/g, "/"))}]`,
@@ -261,7 +263,7 @@ mkdir -p "$WORKSPACE_U/notes"
 cat >"$WORKSPACE_U/README.md" <<'EOF'
 # Real Device Test Workspace
 
-Isolated sample workspace for dsh-plugin-meta-tools end-to-end verification.
+Isolated sample workspace for template plugin end-to-end verification.
 EOF
 cat >"$WORKSPACE_U/notes/hello.txt" <<'EOF'
 isolated workspace sample text

@@ -52,7 +52,7 @@ const DISPLAY_NAMES = [
     PLUGIN,
   ]),
 ];
-/** 为每个显示名拼出带前缀的按钮标签，如「查看 元工具」。 */
+/** 为每个显示名拼出带前缀的按钮标签，如「查看 插件模板」。 */
 const withNames = (prefixes) =>
   prefixes.flatMap((prefix) => DISPLAY_NAMES.map((name) => `${prefix} ${name}`));
 const shots = process.env.RDT_SHOTS ?? join(root, 'shots');
@@ -71,7 +71,11 @@ const LABELS = {
   turn: /已完成|Completed/,
   toolGroup: ['已调用工具', 'Called tools'],
   save: ['保存', 'Save'],
-  wsListLabel: ['查看工作区', 'View workspaces'],
+  prefixLabel: ['回显前缀', 'Echo prefix'],
+  invalidPrefix: [
+    '前缀需要至少一个非空白字符。',
+    'The prefix needs at least one non-blank character.',
+  ],
 };
 
 const results = [];
@@ -152,16 +156,16 @@ async function configControl(page, names, role = 'label') {
   throw new Error(`找不到控件：${names.join(' / ')}`);
 }
 
-/** 新建会话，发送消息并等待包含期望前缀的回复。 */
-async function sendMetaCase(page, marker, expectedFragment, timeout = 60000) {
+/** 新建会话，发送带前缀标记的消息，等待工具回显。 */
+async function sendEcho(page, marker, timeout = 60000) {
   if (!(await clickLabel(page, LABELS.newSession))) throw new Error('找不到新建会话入口');
   await page.waitForTimeout(2000);
   const box = composer(page);
   await box.waitFor({ state: 'visible' });
   await box.click();
-  await box.fill(`META_CASE:${marker}`);
+  await box.fill(`ECHO_CASE:${marker}`);
   await clickLabel(page, LABELS.send, false);
-  await page.getByText(expectedFragment, { exact: false }).first().waitFor({ timeout });
+  await page.getByText(`mock：工具返回 [${marker}]`, { exact: false }).first().waitFor({ timeout });
 }
 
 const browser = await chromium.launch({
@@ -185,7 +189,7 @@ try {
   const dismissed = await dismissWelcome(page);
   console.log('GUI 已加载', JSON.stringify({ welcome: dismissed }));
 
-  await check('C1 对话冒烟：workspace_list 工具卡片与回复', async () => {
+  await check('C1 对话冒烟：工具卡片与回复', async () => {
     const placeholder = await composer(page).getAttribute('placeholder');
     if (placeholder && /选择.*工作区|Choose a workspace/.test(placeholder)) {
       await clickLabel(page, LABELS.workspace, false);
@@ -195,9 +199,12 @@ try {
     }
     const box = composer(page);
     await box.click();
-    await box.fill('META_CASE:gui');
+    await box.fill('ECHO_CASE:gui');
     await clickLabel(page, LABELS.send, false);
-    await page.getByText('mock：工具返回', { exact: false }).first().waitFor({ timeout: 60000 });
+    await page
+      .getByText(/mock：工具返回 \[[^\]]+\]/)
+      .first()
+      .waitFor({ timeout: 60000 });
     await page.screenshot({ path: join(shots, 'c1-reply.png'), fullPage: true });
 
     const turn = page.getByText(LABELS.turn).last();
@@ -214,12 +221,25 @@ try {
       }
     }
     const text = await page.locator('body').innerText();
-    if (!/workspace_list/.test(text)) throw new Error('对话中没有 workspace_list 工具卡片');
+    if (!/demo_echo/.test(text)) throw new Error('对话中没有 demo_echo 工具卡片');
     await page.screenshot({ path: join(shots, 'c1-toolcard.png'), fullPage: true });
-    return { reply: true, toolCard: 'workspace_list' };
+    return { reply: true, toolCard: 'demo_echo' };
   });
 
-  await check('C2 插件页：元工具插件已安装且启用', async () => {
+  await check('C3 前端示例：输入区上方出现示例行且可交互', async () => {
+    const row = page.locator('[data-dsh-template-demo]');
+    await row.waitFor({ state: 'visible', timeout: 30000 });
+    const counter = row.locator('[data-dsh-template-demo-count]');
+    const before = (await counter.innerText()).trim();
+    await row.getByRole('button').first().click();
+    await page.waitForTimeout(500);
+    const after = (await counter.innerText()).trim();
+    if (before === after) throw new Error(`点击后计数未变化：${before}`);
+    await page.screenshot({ path: join(shots, 'c3-demo-dock.png'), fullPage: true });
+    return { before, after };
+  });
+
+  await check('C2 插件页：被测插件已安装且启用', async () => {
     await openPluginsPage(page);
     await page.getByText(LABELS.installed[0], { exact: false }).first().waitFor({ timeout: 60000 });
     const card = page.locator(`[data-plugin-package="${PLUGIN}"]`);
@@ -232,62 +252,64 @@ try {
     return { plugin: PLUGIN, listed: true, enabled };
   });
 
-  await check('C3 配置页：渲染 14 个开关、保存关闭并热重载恢复', async () => {
+  await check('C4 配置页：改前缀保存后热重载生效', async () => {
     await openRowConfig(page);
-    const panel = page.locator('[data-plugin-config]');
-    await panel.locator('[data-dsh-meta-tools-group="sessionModel"]').waitFor({ state: 'visible' });
-    await panel.locator('[data-dsh-meta-tools-preset="default"]').waitFor({ state: 'visible' });
-    const switches = panel.getByRole('switch');
-    const switchCount = await switches.count();
-    if (switchCount !== 14) {
-      throw new Error(`期望 14 个工具开关，实际 ${switchCount}`);
-    }
-
-    const wsToggle = await configControl(page, LABELS.wsListLabel, 'switch');
-    if ((await wsToggle.getAttribute('aria-checked')) !== 'true') {
-      throw new Error('workspace_list 开关初始应为开');
-    }
-    await wsToggle.click();
+    const toggle = await configControl(page, ['启用 demo 工具', 'Enable the demo tool'], 'switch');
+    if ((await toggle.getAttribute('aria-checked')) !== 'true')
+      throw new Error('demo 开关初始应为开');
+    const prefix = await configControl(page, LABELS.prefixLabel);
+    const current = await prefix.inputValue();
+    const next = current === 'gui' ? 'gui2' : 'gui';
+    await prefix.fill(next);
     const save = await configControl(page, LABELS.save, 'button');
-    if (await save.isDisabled()) throw new Error('修改开关后保存按钮应可用');
+    if (await save.isDisabled()) throw new Error('改前缀后保存按钮应可用');
     await save.click();
-
     let patch = '';
     for (let waited = 0; waited < 15000; waited += 500) {
       await page.waitForTimeout(500);
       patch = readFileSync(join(root, 'cordis.patch.yml'), 'utf8');
-      if (patch.includes('workspace_list: false')) break;
+      if (patch.includes(`prefix: ${next}`)) break;
     }
-    if (!patch.includes('workspace_list: false')) {
-      throw new Error('cordis.patch.yml 未写入 workspace_list: false');
-    }
-    await page.screenshot({ path: join(shots, 'c3-config-off.png'), fullPage: true });
+    if (!patch.includes(`prefix: ${next}`)) throw new Error(`cordis.patch.yml 未写入 ${next}`);
+    await page.screenshot({ path: join(shots, 'c4-config.png'), fullPage: true });
 
-    await sendMetaCase(page, 'off', 'mock：工具不可用');
-
-    await openRowConfig(page);
-    const restoreToggle = await configControl(page, LABELS.wsListLabel, 'switch');
-    await restoreToggle.click();
-    const restoreSave = await configControl(page, LABELS.save, 'button');
-    await restoreSave.click();
-    for (let waited = 0; waited < 15000; waited += 500) {
-      await page.waitForTimeout(500);
-      patch = readFileSync(join(root, 'cordis.patch.yml'), 'utf8');
-      if (!patch.includes('workspace_list: false')) break;
-    }
-    if (patch.includes('workspace_list: false')) {
-      throw new Error('cordis.patch.yml 未恢复 workspace_list');
-    }
-    await page.screenshot({ path: join(shots, 'c3-config-restored.png'), fullPage: true });
-
-    await sendMetaCase(page, 'restored', 'mock：工具返回');
-    return { switchCount, savedOff: true, restoredAndReloaded: true };
+    await sendEcho(page, next);
+    await page.screenshot({ path: join(shots, 'c4-echo.png'), fullPage: true });
+    return { prefix: next, patch: 'cordis.patch.yml' };
   });
 
-  await check('C4 浏览器控制台与未捕获页面异常为零', async () => {
+  await check('C5 空白前缀被拒绝，无效草稿不写入', async () => {
+    const storedPrefix = () => {
+      const patch = readFileSync(join(root, 'cordis.patch.yml'), 'utf8');
+      return /^\s*prefix:\s*(.*)$/m.exec(patch)?.[1] ?? '';
+    };
+    await openRowConfig(page);
+    const before = storedPrefix();
+    const prefix = await configControl(page, LABELS.prefixLabel);
+    await prefix.fill('   ');
+    await page.waitForTimeout(500);
+    const save = await configControl(page, LABELS.save, 'button');
+    if (!(await save.isDisabled())) throw new Error('空白前缀时保存按钮应禁用');
+    const text = await page.locator('[data-plugin-config]').innerText();
+    const shown = LABELS.invalidPrefix.some((message) => text.includes(message));
+    if (!shown) throw new Error('没有显示非法前缀提示');
+    if (storedPrefix() !== before)
+      throw new Error(`空白草稿改变了配置：${before} -> ${storedPrefix()}`);
+    await page.screenshot({ path: join(shots, 'c5-invalid.png'), fullPage: true });
+
+    await prefix.fill('rdt');
+    await save.click();
+    await page.waitForTimeout(2500);
+    return { invalidRejected: true, restored: 'rdt' };
+  });
+
+  await check('C6 浏览器控制台与页面零报错', async () => {
     if (consoleErrors.length > 0 || pageErrors.length > 0) {
       throw new Error(
-        `控制台存在报错：consoleErrors=${JSON.stringify(consoleErrors)} pageErrors=${JSON.stringify(pageErrors)}`,
+        `控制台报错 ${consoleErrors.length} 条，pageerror ${pageErrors.length} 条：${[
+          ...consoleErrors,
+          ...pageErrors,
+        ].join(' | ')}`,
       );
     }
     return { consoleErrors: 0, pageErrors: 0 };
