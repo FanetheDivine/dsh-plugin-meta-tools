@@ -78,8 +78,8 @@ description: "Task list for migrating template spec workflow and all .dsh/skills
 
 **Purpose**: 公开引用自检、格式化与全量质量门禁验证
 
-- [ ] T012 检查本分支全部变更文件，确认不包含本机盘符绝对路径（符合 `.specify/constitution.md` 原则 V）且无敏感信息
-- [ ] T013 运行 `pnpm format && pnpm run full-check` 并确认退出码为 0（覆盖类型检查、lint、`test:code`、构建与 `test:dist`）
+- [X] T012 检查本分支全部变更文件，确认不包含本机盘符绝对路径（符合 `.specify/constitution.md` 原则 V）且无敏感信息
+- [X] T013 运行 `pnpm format && pnpm run full-check` 并确认退出码为 0（覆盖类型检查、lint、`test:code`、构建与 `test:dist`）
 
 ---
 
