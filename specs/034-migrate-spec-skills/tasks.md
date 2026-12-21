@@ -33,10 +33,10 @@ description: "Task list for migrating template spec workflow and all .dsh/skills
 
 ### Implementation for User Story 1
 
-- [ ] T002 [US1] 删除模板已移除的技能目录 `.dsh/skills/speckit-checklist/`
-- [ ] T003 [P] [US1] 将插件模板 `.dsh/skills/speckit-*` 全部 11 个技能完整覆盖到 `.dsh/skills/`
-- [ ] T004 [P] [US1] 将插件模板 `.dsh/skills/release/` 与 `.dsh/skills/real-device-test/` 完整覆盖到 `.dsh/skills/`
-- [ ] T005 [US1] 使用 `diff -qr` 验证 `.dsh/skills/` 与模板 `.dsh/skills/` 完全一致
+- [X] T002 [US1] 删除模板已移除的技能目录 `.dsh/skills/speckit-checklist/`
+- [X] T003 [P] [US1] 将插件模板 `.dsh/skills/speckit-*` 全部 11 个技能完整覆盖到 `.dsh/skills/`
+- [X] T004 [P] [US1] 将插件模板 `.dsh/skills/release/` 与 `.dsh/skills/real-device-test/` 完整覆盖到 `.dsh/skills/`
+- [X] T005 [US1] 使用 `diff -qr` 验证 `.dsh/skills/` 与模板 `.dsh/skills/` 完全一致
 
 **Checkpoint**: `.dsh/skills/` 与模板完全对齐，差异数为 0
 
