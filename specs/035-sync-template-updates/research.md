@@ -31,4 +31,20 @@
 
 ## Technical Decisions
 
-*待 `/speckit-plan` Phase 0 补充。*
+### Decision 1: 脚本归位与差异化最小增量同步
+
+- **Decision**: 仅将 `.specify/scripts/wait-ci-run.sh` 移入 `.dsh/skills/release/scripts/wait-ci-run.sh`、新增 `.dsh/skills/release/scripts/wait-npm-version.sh`、完整同步 `.dsh/skills/release/SKILL.md`、精准移除 `docs/development.md` 的 `- wait-ci-run.sh：...` 行，并在 `package.json` 的 `scripts.dev` 与 `scripts.build` 增加 `--logLevel warn`。
+- **Rationale**: 本仓库已由模板实例化为 `dsh-plugin-meta-tools`，在 `package.json`、`docs/development.md`、`CHANGELOG.md` 存在大量项目定制内容；最小增量同步能完整引入两个模板 commit 的有效改进，同时零风险保留项目专属配置与文档。
+- **Alternatives considered**: 整文件覆盖 `docs/development.md` 或 `package.json`；会破坏包名、React 19 / `dsh-*@0.3.0-rc.1` 依赖、测试清单与发布流程，故否决。
+
+### Decision 2: `CHANGELOG.md` 格式对齐与模板 Spec 排除
+
+- **Decision**: 在 `CHANGELOG.md` 的 `## Unreleased` 下按本仓库平铺列表格式追加 1–2 条变更说明（不引入 `### Changed` 子标题）；不复制模板 `f6e419f` 中的 `specs/038-quiet-build-dev/`，也不修改历史归档 `specs/033-tests-scripts-constitution/`。
+- **Rationale**: 遵循本仓库既有 `CHANGELOG.md` 结构，确保 `scripts/release-archive.mjs` 归档与人类阅读一致性；各仓库独立维护自身 `specs/` 编号与流程。
+- **Alternatives considered**: 引入 `### Changed` 小节或同步模板 `specs/038-*`；会割裂本仓库 `CHANGELOG.md` 与 spec 编号序列，故否决。
+
+### Decision 3: 脚本与构建验证方式
+
+- **Decision**: 不新增测试 `.sh` 或静态文案的 Vitest 测试文件（遵守宪章原则 II 禁止条款）；改用临时 `NPM_BIN` 桩脚本在非 TTY 下实测 `wait-npm-version.sh` 与 `wait-ci-run.sh`（`WORKTREE_GH`），并运行 `pnpm format && pnpm run full-check` 覆盖全量源码测试、安静级别 `tsdown` 构建、`tsc` 类型声明生成与 `test:dist` 包内容防线。
+- **Rationale**: 既满足宪章原则 II 对脚本/文案测试的禁令，又能实证 Windows Git Bash 下 `wait-npm-version.sh` 的路径解析、`--logLevel warn` 的 CLI 兼容性与整体构建产物正确性。
+- **Alternatives considered**: 新增 `tests/*.test.ts` 调用 shell 脚本或正则匹配 `package.json`；违反宪章原则 II「禁止测试仓库或工作流 shell 脚本、静态文案」，故否决。
