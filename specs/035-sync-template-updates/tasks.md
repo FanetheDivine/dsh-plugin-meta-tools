@@ -51,8 +51,8 @@ description: "Task list for syncing template release polling scripts and quiet t
 
 ### Implementation for User Story 2
 
-- [ ] T007 [US2] 更新 `package.json` 的 `scripts.dev` 为 `tsdown --watch --logLevel warn` 与 `scripts.build` 为 `tsdown --logLevel warn && tsc -p tsconfig.build.json && pnpm run test:dist --reporter=minimal --silent=passed-only`
-- [ ] T008 [US2] 运行 `pnpm build` 验证 `tsdown --logLevel warn` 正常完成构建与 `test:dist` 产物测试
+- [X] T007 [US2] 更新 `package.json` 的 `scripts.dev` 为 `tsdown --watch --logLevel warn` 与 `scripts.build` 为 `tsdown --logLevel warn && tsc -p tsconfig.build.json && pnpm run test:dist --reporter=minimal --silent=passed-only`
+- [X] T008 [US2] 运行 `pnpm build` 验证 `tsdown --logLevel warn` 正常完成构建与 `test:dist` 产物测试
 
 **Checkpoint**: 构建与开发监听脚本均已启用 `--logLevel warn` 并通过构建验证
 
