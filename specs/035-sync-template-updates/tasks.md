@@ -62,9 +62,9 @@ description: "Task list for syncing template release polling scripts and quiet t
 
 **Purpose**: 同步 `CHANGELOG.md`、自检公开引用与交付门禁验证
 
-- [ ] T009 更新 `CHANGELOG.md`：在 `## Unreleased` 下按本仓库平铺列表格式记录本次模板同步更新
-- [ ] T010 检查本分支全部变更文件，确认不含本机盘符绝对路径（符合 `.specify/constitution.md` 原则 V）且无敏感信息
-- [ ] T011 运行 `pnpm format && pnpm run full-check` 并确认退出码为 `0`（覆盖类型检查、biome lint、`test:code`、构建与 `test:dist`）
+- [X] T009 更新 `CHANGELOG.md`：在 `## Unreleased` 下按本仓库平铺列表格式记录本次模板同步更新
+- [X] T010 检查本分支全部变更文件，确认不含本机盘符绝对路径（符合 `.specify/constitution.md` 原则 V）且无敏感信息
+- [X] T011 运行 `pnpm format && pnpm run full-check` 并确认退出码为 `0`（覆盖类型检查、biome lint、`test:code`、构建与 `test:dist`）
 
 ---
 
