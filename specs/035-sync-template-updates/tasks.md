@@ -33,11 +33,11 @@ description: "Task list for syncing template release polling scripts and quiet t
 
 ### Verification & Implementation for User Story 1
 
-- [ ] T002 [US1] 创建 `.dsh/skills/release/scripts/` 目录并通过 `git mv` 将 `.specify/scripts/wait-ci-run.sh` 移至 `.dsh/skills/release/scripts/wait-ci-run.sh`
-- [ ] T003 [P] [US1] 新增 `.dsh/skills/release/scripts/wait-npm-version.sh` 并保持可执行权限（与模板 `e139547` 一致）
-- [ ] T004 [P] [US1] 更新 `.dsh/skills/release/SKILL.md`：步骤 4 改为 `./scripts/wait-ci-run.sh <run-id>`，步骤 5 改为 `./scripts/wait-npm-version.sh`，失败处理表更新为「npm 版本轮询超时」
-- [ ] T005 [P] [US1] 更新 `docs/development.md`：从「维护 worktree 与轮询脚本」节移除 `- wait-ci-run.sh：...` 条目，保留本仓库全部专属章节与文件地图
-- [ ] T006 [US1] 使用隔离临时 `NPM_BIN` 桩脚本在非 TTY 下运行 `.dsh/skills/release/scripts/wait-npm-version.sh`（覆盖匹配成功与超时失败场景）并验证 `.dsh/skills/release/scripts/wait-ci-run.sh --help`
+- [X] T002 [US1] 创建 `.dsh/skills/release/scripts/` 目录并通过 `git mv` 将 `.specify/scripts/wait-ci-run.sh` 移至 `.dsh/skills/release/scripts/wait-ci-run.sh`
+- [X] T003 [P] [US1] 新增 `.dsh/skills/release/scripts/wait-npm-version.sh` 并保持可执行权限（与模板 `e139547` 一致）
+- [X] T004 [P] [US1] 更新 `.dsh/skills/release/SKILL.md`：步骤 4 改为 `./scripts/wait-ci-run.sh <run-id>`，步骤 5 改为 `./scripts/wait-npm-version.sh`，失败处理表更新为「npm 版本轮询超时」
+- [X] T005 [P] [US1] 更新 `docs/development.md`：从「维护 worktree 与轮询脚本」节移除 `- wait-ci-run.sh：...` 条目，保留本仓库全部专属章节与文件地图
+- [X] T006 [US1] 使用隔离临时 `NPM_BIN` 桩脚本在非 TTY 下运行 `.dsh/skills/release/scripts/wait-npm-version.sh`（覆盖匹配成功与超时失败场景）并验证 `.dsh/skills/release/scripts/wait-ci-run.sh --help`
 
 **Checkpoint**: 发布技能与轮询脚本同步完成，CLI 行为验证通过
 
