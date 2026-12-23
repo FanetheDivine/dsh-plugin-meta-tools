@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 发布流程由 `.dsh/skills/release/scripts/` 提供 `wait-ci-run.sh` 与 `wait-npm-version.sh` 轮询 CI 与 npm 版本，`release` skill 通过相对路径 `./scripts/` 调用；`pnpm dev` 与 `pnpm build` 为 `tsdown` 传入 `--logLevel warn` 抑制常规构建与热重建的 info 级输出。
 - 迁移插件模板 `dsh-plugin-template` 的精简 Spec 流程与全部 `.dsh/skills/`：主流程收敛为 7 步，`speckit-clarify` 改造为通用提问规则，补齐 `speckit-*` 安全护栏与 `.specify/templates/research-template.md`，移除 `speckit-checklist` 与 `checklist-template.md`，`.dsh/skills/` 全量 13 个技能与模板版本对齐，同步更新 `AGENTS.md` 与 `docs/development.md`。
 - 迁移模板测试与脚本优化：清理非插件脚本、静态文案与前端伪渲染测试，引入 `yaml` 依赖版本校验、全量工具无损 JSON 校验与基于 `tsdown.config.ts`/`package.json` 单一事实源的产物发布防线；新增非 TTY 克制输出轮询脚本 `wait-pr-checks.sh`、`wait-pr-merge.sh`、`wait-ci-run.sh`，修复 `release` 脚本执行顺序。
 - 重构实机测试为四重隔离并适配元工具：独立同版本 `@deepseek-ai/dsh` 宿主缓存、独立 `DSH_HOME`、独立 profile 与独立 `test-workspace`，新增 `gui-down.sh` 精确停止 GUI 进程，端到端覆盖元工具装载、开关热重载、真实宿主服务链路、配置页 14 个开关保存与浏览器控制台零报错。
