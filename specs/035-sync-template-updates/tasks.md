@@ -21,7 +21,7 @@ description: "Task list for syncing template release polling scripts and quiet t
 
 **Purpose**: 核对当前分支工作区、模板源差异与现有工具链版本
 
-- [ ] T001 核对当前位于 `chore/035-sync-template-updates` worktree，确认 `.specify/scripts/wait-ci-run.sh` 存在且 `tsdown` 支持 `--logLevel warn`
+- [X] T001 核对当前位于 `chore/035-sync-template-updates` worktree，确认 `.specify/scripts/wait-ci-run.sh` 存在且 `tsdown` 支持 `--logLevel warn`
 
 ---
 
