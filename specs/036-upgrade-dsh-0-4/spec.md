@@ -4,13 +4,15 @@
 
 **Created**: 2026-12-24
 
-**Status**: Draft
+**Status**: Approved
 
 **Input**: User description: "调查 deepseek-harness 的 dsh-v0.4.0-alpha.1 升级是否有破坏性变更" -> "需要升级"
 
-## Open Questions
+## Clarifications
 
-- **Q1**: 在 `dsh-v0.4.0-alpha.1` 中工作区环境支持配置多个本地目录，工作区工具（`workspace_list`、`workspace_create`、`workspace_rename`）的返回视图是仅保持现有单主目录字段（`path` 与 `status`），还是同时在视图中补充全部目录列表？
+### Session 2026-12-24
+
+- Q: 在 `dsh-v0.4.0-alpha.1` 中工作区支持配置多个本地目录，本插件工作区工具（`workspace_list`、`workspace_create`、`workspace_rename`）的返回视图应采用哪种契约范围？ → A: Option A - 仅保持现有字段（`path` 返回默认环境主目录，`status` 检查主目录是否存在），不改动既有 14 个工具的参数与输出结构。
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -106,6 +108,5 @@
 
 ## Assumptions
 
-- 本次升级保持既有 14 个元工具的名称与既有核心参数契约不变，不新增未请求的新工具或管理动作。
-- 若用户未在 `Q1` 选择扩展多目录输出字段，则 `WorkspaceView` 保持现有字段结构（`path` 与 `status` 对应默认环境主目录）。
+- 本次升级保持既有 14 个元工具的名称、参数与输出字段结构不变（`WorkspaceView` 保持现有 `path` 与 `status` 字段对应默认环境主目录），不新增未请求的工具、字段或管理动作。
 - 本机需具备可从 npm 拉取 `@deepseek-ai/dsh@0.4.0-alpha.1` 的网络环境及 Chrome 浏览器以完成隔离实机验证。
