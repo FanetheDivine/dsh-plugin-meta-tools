@@ -1,7 +1,8 @@
 /**
  * 工作区工具：workspace_list、workspace_create、workspace_remove 与 workspace_rename。
- * 导出 buildWorkspaceTool 与结果视图类型。
+ * 导出 buildWorkspaceTool、checkDirectoryStatus 与结果视图类型。
  */
+import { stat } from 'node:fs/promises';
 import { isAbsolute } from 'node:path';
 
 import { defineTool, ToolArgsError } from '@deepseek-ai/dsh-tools';
@@ -18,12 +19,17 @@ import type {
 /** 工作区工具名。 */
 export type WorkspaceToolName = (typeof WORKSPACE_TOOL_NAMES)[number];
 
+/** 目录存在性检查函数签名。 */
+export type DirectoryStatusChecker = (directory: string) => Promise<'ok' | 'missing-dir'>;
+
 /** 工具执行所需的上下文与服务。 */
 export interface WorkspaceToolDeps {
   /** 插件作用域上下文。 */
   ctx: Context;
   /** 工作区注册表。 */
   registry: WorkspaceRegistryLike;
+  /** 可选目录检查函数；默认通过文件系统检查。 */
+  checkDirectoryStatus?: DirectoryStatusChecker;
 }
 
 /** 单个工作区的 JSON 视图。 */
@@ -76,18 +82,30 @@ function navigationState(ctx: Context): { archived: Set<string>; pinned: Set<str
   };
 }
 
+/** 通过文件系统检查工作区目录是否存在且为目录。 */
+export async function checkDirectoryStatus(directory: string): Promise<'ok' | 'missing-dir'> {
+  try {
+    return (await stat(directory)).isDirectory() ? 'ok' : 'missing-dir';
+  } catch {
+    return 'missing-dir';
+  }
+}
+
 /** 把工作区记录投影成工具视图，含实时目录检查。 */
 async function workspaceView(
   workspace: WorkspaceLike,
+  registry: WorkspaceRegistryLike,
+  checkDir: DirectoryStatusChecker,
   archived: Set<string>,
   pinned: Set<string>,
 ): Promise<WorkspaceView> {
   const sessionIds = workspace.sessionIds;
+  const path = registry.environments.mainDirectory(workspace.defaultEnvironmentId);
   return {
     id: workspace.id,
     title: workspace.title,
-    path: workspace.path,
-    status: await workspace.status(),
+    path,
+    status: await checkDir(path),
     sessionCount: sessionIds.length,
     archivedSessionCount: sessionIds.filter((id) => archived.has(id)).length,
     pinnedSessionCount: sessionIds.filter((id) => pinned.has(id)).length,
@@ -139,7 +157,7 @@ export function buildWorkspaceTool(
   name: WorkspaceToolName,
   deps: WorkspaceToolDeps,
 ): ToolDefinition {
-  const { ctx, registry } = deps;
+  const { ctx, registry, checkDirectoryStatus: checkDir = checkDirectoryStatus } = deps;
 
   switch (name) {
     case 'workspace_list':
@@ -152,7 +170,9 @@ export function buildWorkspaceTool(
         async execute() {
           const { archived, pinned } = navigationState(ctx);
           const workspaces = await Promise.all(
-            registry.list().map((workspace) => workspaceView(workspace, archived, pinned)),
+            registry
+              .list()
+              .map((workspace) => workspaceView(workspace, registry, checkDir, archived, pinned)),
           );
           return { count: workspaces.length, workspaces } as unknown as ToolJsonValue;
         },
@@ -198,13 +218,19 @@ export function buildWorkspaceTool(
           if (existing !== undefined) {
             return {
               created: false,
-              workspace: await workspaceView(existing, archived, pinned),
+              workspace: await workspaceView(existing, registry, checkDir, archived, pinned),
               note: 'The directory was already registered; its workspace is unchanged.',
             } as unknown as ToolJsonValue;
           }
           return {
             created: true,
-            workspace: await workspaceView(created as WorkspaceLike, archived, pinned),
+            workspace: await workspaceView(
+              created as WorkspaceLike,
+              registry,
+              checkDir,
+              archived,
+              pinned,
+            ),
           } as unknown as ToolJsonValue;
         },
       });
@@ -243,8 +269,9 @@ export function buildWorkspaceTool(
           if (workspace === undefined) {
             throw new Error(`No workspace with id '${id}'. Call workspace_list for current ids.`);
           }
+          const path = registry.environments.mainDirectory(workspace.defaultEnvironmentId);
           const removed = await registry.delete(id);
-          return { removed, removedId: id, path: workspace.path } as unknown as ToolJsonValue;
+          return { removed, removedId: id, path } as unknown as ToolJsonValue;
         },
       });
 
@@ -277,7 +304,7 @@ export function buildWorkspaceTool(
           await workspace.setTitle(title);
           const { archived, pinned } = navigationState(ctx);
           return {
-            workspace: await workspaceView(workspace, archived, pinned),
+            workspace: await workspaceView(workspace, registry, checkDir, archived, pinned),
           } as unknown as ToolJsonValue;
         },
       });

@@ -31,22 +31,26 @@ export type ToolJsonValue =
   | ToolJsonValue[]
   | { [key: string]: ToolJsonValue };
 
-/** 工作区注册表暴露的单个工作区。字段与宿主 0.3.0-rc.1 一致。 */
+/** 工作区环境存储中本插件用到的部分。 */
+export interface WorkspaceEnvironmentStoreLike {
+  /** 读取环境的主目录路径。 */
+  mainDirectory(id: string): string;
+}
+
+/** 工作区注册表暴露的单个工作区。字段与宿主 0.4.0-alpha.1 一致。 */
 export interface WorkspaceLike {
   /** 稳定的注册 id。 */
   readonly id: string;
   /** 显示标题。 */
   readonly title: string;
-  /** 规范化的绝对路径。 */
-  readonly path: string;
+  /** 默认环境 id。 */
+  readonly defaultEnvironmentId: string;
   /** 按手动顺序排列的会话 id。 */
   readonly sessionIds: readonly string[];
   /** 创建时间，ISO-8601。 */
   readonly createdAt: string;
   /** 最近一次持久化修改时间，ISO-8601。 */
   readonly updatedAt: string;
-  /** 实时检查目录是否存在。 */
-  status(): Promise<'ok' | 'missing-dir'>;
   /** 持久化替换显示标题。 */
   setTitle(title: string): Promise<void>;
 }
@@ -63,6 +67,8 @@ export interface WorkspaceRegistryLike {
   create(path: string, title?: string): Promise<WorkspaceLike>;
   /** 移除注册记录。 */
   delete(id: string): Promise<boolean>;
+  /** 工作区环境目录服务。 */
+  readonly environments: WorkspaceEnvironmentStoreLike;
   /** 归档一个会话。 */
   archiveSession(id: string, options?: { readonly stopActivity?: boolean }): Promise<void>;
   /** 解除归档。 */
@@ -92,7 +98,7 @@ export interface SessionHeaderLike {
   /** 父会话引用；subagent 会话带此字段。 */
   readonly parentSession?: string;
   /** 会话来源。 */
-  readonly origin?: 'subagent';
+  readonly origin?: 'subagent' | 'side' | 'rewind';
   /** 是否为种子会话。 */
   readonly isSeeded?: boolean;
   /** 委派深度。 */
