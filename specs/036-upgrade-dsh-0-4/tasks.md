@@ -44,13 +44,13 @@ description: "Task list for upgrading DSH dependencies and adapting dsh-v0.4.0-a
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T006 [US2] 更新 `tests/workspace-tools.test.ts` 中的工作区桩与边界用例（覆盖 `WorkspaceLike.defaultEnvironmentId`、`WorkspaceRegistryLike.environments.mainDirectory`、真实隔离 `mkdtemp` 临时目录与普通文件的 `checkDirectoryStatus` 边界、`workspace_remove` 在 `registry.delete` 前读取主目录），并验证在未适配实现下失败
+- [X] T006 [US2] 更新 `tests/workspace-tools.test.ts` 中的工作区桩与边界用例（覆盖 `WorkspaceLike.defaultEnvironmentId`、`WorkspaceRegistryLike.environments.mainDirectory`、真实隔离 `mkdtemp` 临时目录与普通文件的 `checkDirectoryStatus` 边界、`workspace_remove` 在 `registry.delete` 前读取主目录），并验证在未适配实现下失败
 
 ### Implementation for User Story 2
 
-- [ ] T007 [P] [US2] 更新 `src/types.ts` 中 `WorkspaceLike`（新增 `defaultEnvironmentId`，移除 `path` 与 `status()`）、`WorkspaceRegistryLike`（新增 `environments`）与 `SessionHeaderLike.origin`（扩展为 `'subagent' | 'side' | 'rewind'`），引用 `specs/036-upgrade-dsh-0-4/data-model.md` `WorkspaceLike.defaultEnvironmentId`、`WorkspaceRegistryLike.environments` 与 `SessionHeaderLike.origin`
-- [ ] T008 [US2] 更新 `src/workspace-tools.ts`，新增可注入纯异步函数 `checkDirectoryStatus(directory)`（基于 `node:fs/promises` `stat`），将 `workspaceView`（`WorkspaceView.path`、`WorkspaceView.status`）与 `workspace_remove` 迁移为通过 `registry.environments.mainDirectory(workspace.defaultEnvironmentId)` 读取主目录并在 `delete` 前读取路径
-- [ ] T009 [US2] 运行 `pnpm test:code -- tests/workspace-tools.test.ts tests/contract.test.ts tests/plugin.test.ts` 验证工作区工具行为与 14 个工具契约通过
+- [X] T007 [P] [US2] 更新 `src/types.ts` 中 `WorkspaceLike`（新增 `defaultEnvironmentId`，移除 `path` 与 `status()`）、`WorkspaceRegistryLike`（新增 `environments`）与 `SessionHeaderLike.origin`（扩展为 `'subagent' | 'side' | 'rewind'`），引用 `specs/036-upgrade-dsh-0-4/data-model.md` `WorkspaceLike.defaultEnvironmentId`、`WorkspaceRegistryLike.environments` 与 `SessionHeaderLike.origin`
+- [X] T008 [US2] 更新 `src/workspace-tools.ts`，新增可注入纯异步函数 `checkDirectoryStatus(directory)`（基于 `node:fs/promises` `stat`），将 `workspaceView`（`WorkspaceView.path`、`WorkspaceView.status`）与 `workspace_remove` 迁移为通过 `registry.environments.mainDirectory(workspace.defaultEnvironmentId)` 读取主目录并在 `delete` 前读取路径
+- [X] T009 [US2] 运行 `pnpm test:code -- tests/workspace-tools.test.ts tests/contract.test.ts tests/plugin.test.ts` 验证工作区工具行为与 14 个工具契约通过
 
 **Checkpoint**: 工作区工具全部通过源码测试与契约测试
 
