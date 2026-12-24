@@ -76,10 +76,10 @@ description: "Task list for upgrading DSH dependencies and adapting dsh-v0.4.0-a
 
 **Independent Test**: `[Real-Device: DSH]` 隔离实例运行后端用例与浏览器配置页用例全部通过且控制台零报错。
 
-- [ ] T013 [P] [US4] 更新 `docs/known-risks.md`（当前对齐宿主版本 `0.4.0-alpha.1`）与 `docs/how-it-works.md`（工作区接口读取 `environments.mainDirectory` 说明）
-- [ ] T014 [P] [US4] 更新 `CHANGELOG.md` 的 `## Unreleased` 节，记录升级至 `dsh-v0.4.0-alpha.1` 与适配变更
-- [ ] T015 [US4] 运行 `pnpm format && pnpm run full-check` 确认静态检查、全部源码单测、构建与产物测试通过
-- [ ] T016 [US4] 使用 `.dsh/skills/real-device-test/` 在四重隔离的 `@deepseek-ai/dsh@0.4.0-alpha.1` 宿主上执行实机后端（激活装载、工作区与会话工具调用、热更新）与浏览器测试（插件页、配置页 `<ModelSelect />` 展开选择与开关保存、控制台零报错），清理运行目录并在 `specs/036-upgrade-dsh-0-4/rdt-report.md` 记录脱敏报告
+- [X] T013 [P] [US4] 更新 `docs/known-risks.md`（当前对齐宿主版本 `0.4.0-alpha.1`）与 `docs/how-it-works.md`（工作区接口读取 `environments.mainDirectory` 说明）
+- [X] T014 [P] [US4] 更新 `CHANGELOG.md` 的 `## Unreleased` 节，记录升级至 `dsh-v0.4.0-alpha.1` 与适配变更
+- [X] T015 [US4] 运行 `pnpm format && pnpm run full-check` 确认静态检查、全部源码单测、构建与产物测试通过
+- [X] T016 [US4] 使用 `.dsh/skills/real-device-test/` 在四重隔离的 `@deepseek-ai/dsh@0.4.0-alpha.1` 宿主上执行实机后端（激活装载、工作区与会话工具调用、热更新）与浏览器测试（插件页、配置页 `<ModelSelect />` 展开选择与开关保存、控制台零报错），清理运行目录并在 `specs/036-upgrade-dsh-0-4/rdt-report.md` 记录脱敏报告
 
 **Checkpoint**: 隔离实机测试通过且报告归档完成
 
@@ -89,7 +89,7 @@ description: "Task list for upgrading DSH dependencies and adapting dsh-v0.4.0-a
 
 **Purpose**: 最终宪章合规审查与全量质量门禁
 
-- [ ] T017 审查全部测试边界、脚本输出与公开引用（无本机绝对路径），再运行一次 `pnpm format && pnpm run full-check` 确认退出码为 0
+- [X] T017 审查全部测试边界、脚本输出与公开引用（无本机绝对路径），再运行一次 `pnpm format && pnpm run full-check` 确认退出码为 0
 
 ---
 

@@ -92,7 +92,8 @@ DSH 插件是一个 npm 包。宿主按约定的入口加载宿主部分，按 `
 
 ### 工作区
 
-- 读取 `ctx.workspaceRegistry`：`list`、`get`、`resolveByPath`、`create`、`delete`，以及归档与置顶集合。
+- 读取 `ctx.workspaceRegistry`：`list`、`get`、`resolveByPath`、`create`、`delete`、`environments.mainDirectory`，以及归档与置顶集合。
+- 视图通过 `workspace.defaultEnvironmentId` 与 `environments.mainDirectory` 取得主目录，并使用文件系统检查目录状态。
 - `workspace_create` 先按路径查重，已注册时返回 `created: false`。
 - `workspace_remove` 只调用注册表的 `delete`，不触碰目录与会话日志。
 

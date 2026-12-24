@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 升级 DSH 宿主与前端依赖至 `0.4.0-alpha.1`（对齐 `@deepseek-ai/cordis` `~4.2.2-alpha.3`、`@deepseek-ai/cordis-plugin-loader` `~1.2.2-alpha.3` 与 `@deepseek-ai/schemastery` `~3.20.2-alpha.3`）；工作区工具适配默认环境模型（通过 `defaultEnvironmentId` 与 `environments.mainDirectory` 读取主目录并用文件系统检查目录状态），客户端配置页为 `ModelSelect` 补齐 `useProjection` 属性，关联服务键名迁移为 `remote:models` 与 `remote:agentPresets`。
 - 发布流程由 `.dsh/skills/release/scripts/` 提供 `wait-ci-run.sh` 与 `wait-npm-version.sh` 轮询 CI 与 npm 版本，`release` skill 通过相对路径 `./scripts/` 调用；`pnpm dev` 与 `pnpm build` 为 `tsdown` 传入 `--logLevel warn` 抑制常规构建与热重建的 info 级输出。
 - 迁移插件模板 `dsh-plugin-template` 的精简 Spec 流程与全部 `.dsh/skills/`：主流程收敛为 7 步，`speckit-clarify` 改造为通用提问规则，补齐 `speckit-*` 安全护栏与 `.specify/templates/research-template.md`，移除 `speckit-checklist` 与 `checklist-template.md`，`.dsh/skills/` 全量 13 个技能与模板版本对齐，同步更新 `AGENTS.md` 与 `docs/development.md`。
 - 迁移模板测试与脚本优化：清理非插件脚本、静态文案与前端伪渲染测试，引入 `yaml` 依赖版本校验、全量工具无损 JSON 校验与基于 `tsdown.config.ts`/`package.json` 单一事实源的产物发布防线；新增非 TTY 克制输出轮询脚本 `wait-pr-checks.sh`、`wait-pr-merge.sh`、`wait-ci-run.sh`，修复 `release` 脚本执行顺序。
