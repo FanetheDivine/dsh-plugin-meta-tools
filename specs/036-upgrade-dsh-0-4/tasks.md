@@ -62,9 +62,9 @@ description: "Task list for upgrading DSH dependencies and adapting dsh-v0.4.0-a
 
 **Independent Test**: `[Unit: Function I/O]` 运行 `pnpm typecheck`、`pnpm test:code` 与 `pnpm build` 通过；`[Real-Device: DSH]` 在 Phase 5 隔离实例中完成配置页浏览器验证。
 
-- [ ] T010 [P] [US3] 更新 `src/client/index.ts` 中 `inject` 与 `ctx.inject` 的关联服务键名为 `'remote:models'` 与 `'remote:agentPresets'`（引用 `specs/036-upgrade-dsh-0-4/data-model.md` 第 3 节）
-- [ ] T011 [P] [US3] 更新 `src/client/config-page.tsx`，定义模块级 `NO_SESSION_PROJECTION` 并向 `<ModelSelect />` 传入 `useProjection={NO_SESSION_PROJECTION}`（引用 `specs/036-upgrade-dsh-0-4/data-model.md` 第 3 节 `<ModelSelect />`）
-- [ ] T012 [US3] 运行 `pnpm typecheck`、`pnpm test:code -- tests/config-form.test.ts tests/model-defaults.test.ts tests/preset-defaults.test.ts tests/preset-select.test.ts` 与 `pnpm build` 验证客户端类型、单测及打包产物测试通过
+- [X] T010 [P] [US3] 更新 `src/client/index.ts` 中 `inject` 与 `ctx.inject` 的关联服务键名为 `'remote:models'` 与 `'remote:agentPresets'`（引用 `specs/036-upgrade-dsh-0-4/data-model.md` 第 3 节）
+- [X] T011 [P] [US3] 更新 `src/client/config-page.tsx`，定义模块级 `NO_SESSION_PROJECTION` 并向 `<ModelSelect />` 传入 `useProjection={NO_SESSION_PROJECTION}`（引用 `specs/036-upgrade-dsh-0-4/data-model.md` 第 3 节 `<ModelSelect />`）
+- [X] T012 [US3] 运行 `pnpm typecheck`、`pnpm test:code -- tests/config-form.test.ts tests/model-defaults.test.ts tests/preset-defaults.test.ts tests/preset-select.test.ts` 与 `pnpm build` 验证客户端类型、单测及打包产物测试通过
 
 **Checkpoint**: 前后端代码与单元测试全部编译通过且产物新鲜
 

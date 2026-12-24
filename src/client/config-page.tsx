@@ -73,6 +73,12 @@ function formLabels(t: ConfigPageProps['t']): SettingsFormLabels {
   };
 }
 
+/** 会话外配置页使用的空投影查询函数。 */
+const NO_SESSION_PROJECTION = ((_key: string, selector?: (value: undefined) => unknown) =>
+  selector === undefined ? undefined : selector(undefined)) as ComponentProps<
+  typeof ModelSelect
+>['useProjection'];
+
 /** 模型标签：在 trigger、根菜单与选项中显示 provider，且不追加团队协作控制。 */
 export const renderModelSlot: ComponentProps<typeof ModelSelect>['renderSlot'] = (name, owner) => {
   if (name === 'conversation.input.model.label') {
@@ -112,6 +118,7 @@ export function ConfigPage(props: ConfigPageProps) {
               {...props.modelDefaults}
               locked={disabled}
               available={state.available}
+              useProjection={NO_SESSION_PROJECTION}
               useMobile={props.useMobile}
               useDocumentPortal={props.useDocumentPortal}
               renderSlot={renderModelSlot}

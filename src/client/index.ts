@@ -18,7 +18,7 @@ import { ModelDefaults } from './model-defaults.ts';
 import { PresetDefaults, type PresetRemoteLike } from './preset-defaults.ts';
 
 /** 需要宿主注入的客户端服务。 */
-export const inject = ['slots', 'locale', 'configForms', 'remote', 'remote.models', 'uiResponsive'];
+export const inject = ['slots', 'locale', 'configForms', 'remote', 'remote:models', 'uiResponsive'];
 
 /** 插件在前端启用时调用：注册字典与面板配置页。 */
 export function apply(ctx: Context): void {
@@ -30,7 +30,7 @@ export function apply(ctx: Context): void {
   const models = new ModelDefaults(ctx, injected.hooks.configForm, injected.edit);
   const presets = new PresetDefaults(ctx, injected.hooks.configForm, injected.edit);
   // 预设服务是可选依赖：就绪后接入，缺失时选择器保持禁用。
-  ctx.inject(['remote.agentPresets'], (scoped) => {
+  ctx.inject(['remote:agentPresets'], (scoped) => {
     const remote = (scoped.remote as unknown as { agentPresets?: PresetRemoteLike }).agentPresets;
     if (remote !== undefined && typeof remote.list === 'function') presets.attach(remote);
   });
