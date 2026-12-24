@@ -25,10 +25,10 @@ description: "Task list for upgrading DSH dependencies and adapting dsh-v0.4.0-a
 
 **Independent Test**: `[Unit: Function I/O]` 运行 `pnpm peers check`、`pnpm dedupe --check` 与 `pnpm test:code -- tests/dependency-versions.test.ts` 全部通过。
 
-- [ ] T002 [US1] 更新 `package.json` 中全部 `@deepseek-ai/dsh-*` devDependencies 为 `0.4.0-alpha.1`，对齐 `@deepseek-ai/cordis` (`~4.2.2-alpha.3`)、`@deepseek-ai/cordis-plugin-loader` (`~1.2.2-alpha.3`)、`@deepseek-ai/schemastery` (`~3.20.2-alpha.3`)，遵循 `specs/036-upgrade-dsh-0-4/data-model.md` 第 1 节实体约束
-- [ ] T003 [US1] 更新 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude` 以放行 `@deepseek-ai/dsh-*@0.4.0-alpha.1` 及核心配套包并运行 `pnpm install` 刷新 `pnpm-lock.yaml`，遵循 `specs/036-upgrade-dsh-0-4/data-model.md` `minimumReleaseAgeExclude` 规则
-- [ ] T004 [US1] 将 `pnpm-lock.yaml` 中新解析的全部 `@deepseek-ai/*` 传递依赖版本补充至 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude`，运行 `pnpm peers check`、`pnpm dedupe --check` 与 `pnpm test:code -- tests/dependency-versions.test.ts` 校验版本唯一性与 peer 一致性
-- [ ] T005 [US1] 对照 `node_modules/@deepseek-ai/dsh-client-web/src/platform.ts` 核对并同步更新 `tsdown.config.ts` 的 `PLATFORM_MODULES`（引用 `specs/036-upgrade-dsh-0-4/data-model.md` `PLATFORM_MODULES`）
+- [X] T002 [US1] 更新 `package.json` 中全部 `@deepseek-ai/dsh-*` devDependencies 为 `0.4.0-alpha.1`，对齐 `@deepseek-ai/cordis` (`~4.2.2-alpha.3`)、`@deepseek-ai/cordis-plugin-loader` (`~1.2.2-alpha.3`)、`@deepseek-ai/schemastery` (`~3.20.2-alpha.3`)，遵循 `specs/036-upgrade-dsh-0-4/data-model.md` 第 1 节实体约束
+- [X] T003 [US1] 更新 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude` 以放行 `@deepseek-ai/dsh-*@0.4.0-alpha.1` 及核心配套包并运行 `pnpm install` 刷新 `pnpm-lock.yaml`，遵循 `specs/036-upgrade-dsh-0-4/data-model.md` `minimumReleaseAgeExclude` 规则
+- [X] T004 [US1] 将 `pnpm-lock.yaml` 中新解析的全部 `@deepseek-ai/*` 传递依赖版本补充至 `pnpm-workspace.yaml` 的 `minimumReleaseAgeExclude`，运行 `pnpm peers check`、`pnpm dedupe --check` 与 `pnpm test:code -- tests/dependency-versions.test.ts` 校验版本唯一性与 peer 一致性
+- [X] T005 [US1] 对照 `node_modules/@deepseek-ai/dsh-client-web/src/platform.ts` 核对并同步更新 `tsdown.config.ts` 的 `PLATFORM_MODULES`（引用 `specs/036-upgrade-dsh-0-4/data-model.md` `PLATFORM_MODULES`）
 
 **Checkpoint**: 全部 `@deepseek-ai/*` 依赖安装、锁定与 peer 校验均已对齐 `0.4.0-alpha.1`
 
