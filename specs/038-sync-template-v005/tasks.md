@@ -43,12 +43,12 @@ description: "Task list for syncing dsh-plugin-template v0.0.4 to v0.0.5 updates
 
 ### Implementation for User Story 1
 
-- [ ] T004 [P] [US1] 同步 `create-worktree.sh` 在推送远程占号前检查目标 `worktrees/<NNN>-<slug>` 存在性并回收失败占号 in `.specify/scripts/create-worktree.sh`
-- [ ] T005 [P] [US1] 同步 `finish-worktree.sh` 的已注册 worktree 校验、`core.longpaths=true`、重试回退删除与先本地后远程清理顺序 in `.specify/scripts/finish-worktree.sh`
-- [ ] T006 [P] [US1] 同步 `wait-pr-checks.sh` 单次 Node 进程解析与 `100755` 权限位 in `.specify/scripts/wait-pr-checks.sh`
-- [ ] T007 [P] [US1] 同步 `wait-pr-merge.sh` bot 评论过滤、初始 `CHANGES_REQUESTED` 基线、单次 Node 解析与 `100755` 权限位 in `.specify/scripts/wait-pr-merge.sh`
-- [ ] T008 [P] [US1] 同步 `wait-ci-run.sh` 单次 Node 进程解析与 `100755` 权限位 in `.dsh/skills/release/scripts/wait-ci-run.sh`
-- [ ] T009 [US1] 使用隔离临时 Git 仓库与 `WORKTREE_GH` 桩脚本验证 `.specify/scripts/create-worktree.sh`、`.specify/scripts/finish-worktree.sh`、`.specify/scripts/wait-pr-checks.sh`、`.specify/scripts/wait-pr-merge.sh` 与 `.dsh/skills/release/scripts/wait-ci-run.sh`（depends on T004–T008）
+- [X] T004 [P] [US1] 同步 `create-worktree.sh` 在推送远程占号前检查目标 `worktrees/<NNN>-<slug>` 存在性并回收失败占号 in `.specify/scripts/create-worktree.sh`
+- [X] T005 [P] [US1] 同步 `finish-worktree.sh` 的已注册 worktree 校验、`core.longpaths=true`、重试回退删除与先本地后远程清理顺序 in `.specify/scripts/finish-worktree.sh`
+- [X] T006 [P] [US1] 同步 `wait-pr-checks.sh` 单次 Node 进程解析与 `100755` 权限位 in `.specify/scripts/wait-pr-checks.sh`
+- [X] T007 [P] [US1] 同步 `wait-pr-merge.sh` bot 评论过滤、初始 `CHANGES_REQUESTED` 基线、单次 Node 解析与 `100755` 权限位 in `.specify/scripts/wait-pr-merge.sh`
+- [X] T008 [P] [US1] 同步 `wait-ci-run.sh` 单次 Node 进程解析与 `100755` 权限位 in `.dsh/skills/release/scripts/wait-ci-run.sh`
+- [X] T009 [US1] 使用隔离临时 Git 仓库与 `WORKTREE_GH` 桩脚本验证 `.specify/scripts/create-worktree.sh`、`.specify/scripts/finish-worktree.sh`、`.specify/scripts/wait-pr-checks.sh`、`.specify/scripts/wait-pr-merge.sh` 与 `.dsh/skills/release/scripts/wait-ci-run.sh`（depends on T004–T008）
 
 **Checkpoint**: 工作流与 PR/CI 轮询脚本加固完成并独立通过验证。
 
