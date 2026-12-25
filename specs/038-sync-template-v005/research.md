@@ -24,3 +24,26 @@
   - 原则 IV：交付门禁为 `pnpm format && pnpm run full-check`。
   - 原则 V：全部跟踪文件仅引用仓库内相对路径或公开 GitHub URL。
   - 原则 VII：轮询脚本维持单行克制输出与状态未变化周期 0 行输出契约。
+
+## Technical Decisions
+
+### Decision 1: 同步边界与定制保留范围
+
+- **Decision**: 仅同步模板 `v0.0.4..v0.0.5` 中来自 `63a545e` 与 `d2e96d6` 的 13 个目标文件（`.dsh/skills/real-device-test/` 6 个、`.dsh/skills/release/scripts/` 2 个、`.specify/scripts/` 5 个），同时将 `.specify/scripts/check-spec-number.sh` 与 `spec-number-lib.sh` 的索引 mode 一并统一为 `100755`。
+- **Rationale**: 目标文件在本仓库与模板 `v0.0.4` 完全一致，直接同步等价于无损合并；模板 `c92912b`、`58c9c98` 与 `specs/` 属于模板自身发布和记录，不能覆盖本仓库 `package.json`、`changelogs/` 与历史 `specs/`。
+- **Alternatives considered**:
+  - 同步改写本仓库历史 `specs/*/quickstart.md`：本仓库历史 `specs/` 在过往同步（`035`、`037`）中均作为历史归档保持只读，改写历史归档收益低且易破坏既有验收追溯。
+
+### Decision 2: `CHANGELOG.md` 记录方式
+
+- **Decision**: 保留 `CHANGELOG.md` 中 `## Unreleased` 下的既有 `e3f9322` 同步条目，在其后追加本次同步模板 `v0.0.5` 的条目，保持平铺列表格式与 `changelogs/` 只读归档。
+- **Rationale**: 符合 `.specify/constitution.md` 原则 III 的分支维护规则，与提交 `4a964ef` 的做法一致。
+- **Alternatives considered**:
+  - 引入模板 `### Changed`/`### Fixed` 子标题：会破坏本仓库既有平铺列表格式。
+
+### Decision 3: 脚本验证方式
+
+- **Decision**: 使用隔离临时 Git 仓库（含本地 bare 远端）与 `WORKTREE_GH` / 模拟参数验证工作流脚本和轮询脚本，再运行 `pnpm format && pnpm run full-check`。
+- **Rationale**: `.specify/constitution.md` 原则 II 禁止在 `tests/` 中测试工作流 shell 脚本，隔离临时目录与桩脚本可确定性覆盖所有新增分支且不触碰真实仓库与 `~/.dsh`。
+- **Alternatives considered**:
+  - 仅做静态 diff 与 `--help` 检查：无法验证 `finish-worktree.sh` 路径注册拦截、`create-worktree.sh` 占号防残留、`wait-pr-merge.sh` bot/基线过滤及 `gui-down.sh --clean` 隔离保护逻辑。
