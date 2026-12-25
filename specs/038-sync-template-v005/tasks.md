@@ -20,7 +20,7 @@ description: "Task list for syncing dsh-plugin-template v0.0.4 to v0.0.5 updates
 
 **Purpose**: 确认待同步目标文件与插件定制现状
 
-- [ ] T001 核对 `.specify/scripts/`、`.dsh/skills/release/scripts/` 与 `.dsh/skills/real-device-test/` 目标文件现状及 `package.json`、`CHANGELOG.md` 定制基线
+- [X] T001 核对 `.specify/scripts/`、`.dsh/skills/release/scripts/` 与 `.dsh/skills/real-device-test/` 目标文件现状及 `package.json`、`CHANGELOG.md` 定制基线
 
 ---
 
