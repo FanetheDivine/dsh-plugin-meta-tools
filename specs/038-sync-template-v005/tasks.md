@@ -28,8 +28,8 @@ description: "Task list for syncing dsh-plugin-template v0.0.4 to v0.0.5 updates
 
 **Purpose**: 统一全部工作流与技能 `.sh` 脚本的可执行权限基线
 
-- [ ] T002 [P] 将 `.specify/scripts/check-spec-number.sh`、`.specify/scripts/spec-number-lib.sh` 与 `.specify/scripts/sync-baseline.sh` 的 Git 索引权限设为 `100755`
-- [ ] T003 [P] 将 `.dsh/skills/release/scripts/wait-npm-version.sh` 的 Git 索引权限设为 `100755`
+- [X] T002 [P] 将 `.specify/scripts/check-spec-number.sh`、`.specify/scripts/spec-number-lib.sh` 与 `.specify/scripts/sync-baseline.sh` 的 Git 索引权限设为 `100755`
+- [X] T003 [P] 将 `.dsh/skills/release/scripts/wait-npm-version.sh` 的 Git 索引权限设为 `100755`
 
 **Checkpoint**: 基础可执行权限基线就绪，可并行开展各用户故事同步。
 
