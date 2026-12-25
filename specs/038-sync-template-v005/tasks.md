@@ -92,8 +92,8 @@ description: "Task list for syncing dsh-plugin-template v0.0.4 to v0.0.5 updates
 
 **Purpose**: 宪章审查、按 `quickstart.md` 复核与全量交付门禁
 
-- [ ] T018 对照 `.specify/constitution.md` 原则 I–VII 审查全部同步文件、`CHANGELOG.md` 与 `specs/038-sync-template-v005/` 的合规性（含原则 II 与原则 V 公开引用审查）
-- [ ] T019 运行 `pnpm format && pnpm run full-check` 确认全部格式化、类型检查、lint、源码单测、构建与产物测试通过（退出码 `0`）
+- [X] T018 对照 `.specify/constitution.md` 原则 I–VII 审查全部同步文件、`CHANGELOG.md` 与 `specs/038-sync-template-v005/` 的合规性（含原则 II 与原则 V 公开引用审查）
+- [X] T019 运行 `pnpm format && pnpm run full-check` 确认全部格式化、类型检查、lint、源码单测、构建与产物测试通过（退出码 `0`）
 
 ---
 
