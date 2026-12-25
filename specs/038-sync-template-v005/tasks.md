@@ -62,12 +62,12 @@ description: "Task list for syncing dsh-plugin-template v0.0.4 to v0.0.5 updates
 
 ### Implementation for User Story 2
 
-- [ ] T010 [P] [US2] 同步 `setup-env.sh` 的 `#!/usr/bin/env bash`、`--help`、`--profile`、缺省当前仓库路径与直接调用提示 in `.dsh/skills/real-device-test/scripts/setup-env.sh`
-- [ ] T011 [P] [US2] 同步 `gui-up.sh` 的 `#!/usr/bin/env bash`、`--help`、缺省 `RDT_PROFILE` 与直接调用 `gui-down.sh` in `.dsh/skills/real-device-test/scripts/gui-up.sh`
-- [ ] T012 [P] [US2] 同步 `gui-down.sh` 的 `#!/usr/bin/env bash`、`--help`、缺省 `RDT_PROFILE`、`--clean` 隔离校验删除与 `100755` 权限位 in `.dsh/skills/real-device-test/scripts/gui-down.sh`
-- [ ] T013 [P] [US2] 同步 `browser-test.mjs` 中的 `RDT_GUI_URL` 直接调用提示 in `.dsh/skills/real-device-test/scripts/browser-test.mjs`
-- [ ] T014 [P] [US2] 同步 `SKILL.md` 与 `references/pitfalls.md` 的简化直接调用示例及 `--clean` 说明 in `.dsh/skills/real-device-test/SKILL.md` 和 `.dsh/skills/real-device-test/references/pitfalls.md`
-- [ ] T015 [US2] 验证 `.dsh/skills/real-device-test/scripts/setup-env.sh`、`gui-up.sh`、`gui-down.sh` 的 `--help`、`--clean` 隔离保护及全仓无 `bash <script>.sh` 调用（depends on T010–T014）
+- [X] T010 [P] [US2] 同步 `setup-env.sh` 的 `#!/usr/bin/env bash`、`--help`、`--profile`、缺省当前仓库路径与直接调用提示 in `.dsh/skills/real-device-test/scripts/setup-env.sh`
+- [X] T011 [P] [US2] 同步 `gui-up.sh` 的 `#!/usr/bin/env bash`、`--help`、缺省 `RDT_PROFILE` 与直接调用 `gui-down.sh` in `.dsh/skills/real-device-test/scripts/gui-up.sh`
+- [X] T012 [P] [US2] 同步 `gui-down.sh` 的 `#!/usr/bin/env bash`、`--help`、缺省 `RDT_PROFILE`、`--clean` 隔离校验删除与 `100755` 权限位 in `.dsh/skills/real-device-test/scripts/gui-down.sh`
+- [X] T013 [P] [US2] 同步 `browser-test.mjs` 中的 `RDT_GUI_URL` 直接调用提示 in `.dsh/skills/real-device-test/scripts/browser-test.mjs`
+- [X] T014 [P] [US2] 同步 `SKILL.md` 与 `references/pitfalls.md` 的简化直接调用示例及 `--clean` 说明 in `.dsh/skills/real-device-test/SKILL.md` 和 `.dsh/skills/real-device-test/references/pitfalls.md`
+- [X] T015 [US2] 验证 `.dsh/skills/real-device-test/scripts/setup-env.sh`、`gui-up.sh`、`gui-down.sh` 的 `--help`、`--clean` 隔离保护及全仓无 `bash <script>.sh` 调用（depends on T010–T014）
 
 **Checkpoint**: 实机测试脚本 CLI 简化与直接调用文档同步完成并独立通过验证。
 
