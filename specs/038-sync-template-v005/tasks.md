@@ -81,8 +81,8 @@ description: "Task list for syncing dsh-plugin-template v0.0.4 to v0.0.5 updates
 
 ### Implementation for User Story 3
 
-- [ ] T016 [US3] 保留既有 `e3f9322` 条目并在 `## Unreleased` 追加模板 `v0.0.5` 同步条目 in `CHANGELOG.md`
-- [ ] T017 [US3] 核对 `package.json`、`src/`、`tests/`、`docs/`、`locale/`、`changelogs/` 与历史 `specs/` 未引入模板覆盖或本机路径（depends on T016）
+- [X] T016 [US3] 保留既有 `e3f9322` 条目并在 `## Unreleased` 追加模板 `v0.0.5` 同步条目 in `CHANGELOG.md`
+- [X] T017 [US3] 核对 `package.json`、`src/`、`tests/`、`docs/`、`locale/`、`changelogs/` 与历史 `specs/` 未引入模板覆盖或本机路径（depends on T016）
 
 **Checkpoint**: 插件定制完整性与变更日志核对通过。
 
